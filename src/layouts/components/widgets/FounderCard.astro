@@ -1,18 +1,21 @@
 ---
 /**
- * Short personal note from the founder, with a round photo.
- * Until the photo file exists in src/assets/images, a placeholder circle is shown.
+ * Short personal note from the founders: avatars with name and role on top, the text below.
+ * `images` shows several side by side, slightly overlapping; `image` shows one.
+ * Until an image file exists in src/assets/images, a placeholder circle is shown.
  */
 import Icons from "@/helpers/Icons.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { ready } from "@/lib/utils/todo";
 import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
+import DarkCard from "@/components/cards/DarkCard.astro";
 
 interface Props {
   name?: string;
   role?: string;
   text?: string;
   image?: string;
+  images?: string[];
   appearance?: "light" | "dark";
   class?: string;
 }
@@ -21,60 +24,90 @@ const {
   role,
   text,
   image,
+  images: imageList,
   appearance = "dark",
   class: className,
 } = Astro.props;
 const name = ready(Astro.props.name);
 
-// Only use the photo when the file is really there
-const images = import.meta.glob("/src/assets/images/**/*.{jpeg,jpg,png,webp}");
-const hasImage = !!image && !!images[`/src/assets${image}`];
+// Only use the images that are really there
+const files = import.meta.glob(
+  "/src/assets/images/**/*.{jpeg,jpg,png,webp,svg}",
+);
+const avatars = (imageList?.length ? imageList : image ? [image] : []).filter(
+  (path) => !!files[`/src/assets${path}`],
+);
 const isDark = appearance === "dark";
+
+// Dark: the same card as the "What we do" featured card (DarkCard: background, glow, padding)
+const Wrapper = isDark ? DarkCard : "figure";
+const wrapperProps = isDark ? { as: "figure" as const } : {};
 ---
 
 {
   text && (
-    <figure
+    <Wrapper
+      {...wrapperProps}
       class:list={[
-        "flex items-start gap-5 border-s-4 border-accent p-6",
-        isDark ? "text-light bg-white/5" : "bg-theme-light",
+        "border-accent space-y-4 border-s-4",
+        !isDark &&
+          "bg-card-soft border-border-light border-s-accent text-text-default border-y border-e p-6",
         className,
       ]}>
-      {hasImage ? (
-        <OptimizedImage
-          src={image as string}
-          alt={name || ""}
-          width={128}
-          height={128}
-          loading="lazy"
-          class="size-16 shrink-0 rounded-full object-cover"
-        />
-      ) : (
-        <span
-          class="bg-accent-soft text-accent-light flex size-16 shrink-0 items-center justify-center rounded-full"
-          aria-hidden="true">
-          <Icons icon="UserRound" class="size-7" />
-        </span>
-      )}
-      <div class="space-y-3">
-        <blockquote>
-          <p class:list={[!isDark && "text-dark"]} set:html={markdownify(text)} />
-        </blockquote>
+      {/* Top row: avatars (fixed 44px, overlapping by 12px), then name and role */}
+      <figcaption class="flex items-center gap-4">
+        {avatars.length > 0 ? (
+          <div class="flex shrink-0" aria-hidden="true">
+            {avatars.map((src, index) => (
+              <OptimizedImage
+                src={src}
+                alt=""
+                width={88}
+                height={88}
+                loading="lazy"
+                class:list={[
+                  "size-[44px] max-w-none shrink-0 rounded-full object-cover",
+                  index > 0 && "-ms-[12px]",
+                  // Dark card: a thin light ring so the dark avatars don't blend into the card.
+                  // Light card: a ring in the card color, so the overlap looks clean.
+                  isDark ? "ring-1 ring-white/50" : "ring-card-soft ring-2",
+                ]}
+              />
+            ))}
+          </div>
+        ) : (
+          <span
+            class="bg-accent-soft text-accent-light flex size-[44px] shrink-0 items-center justify-center rounded-full"
+            aria-hidden="true">
+            <Icons icon="UserRound" class="size-5" />
+          </span>
+        )}
         {(name || role) && (
-          <figcaption class="text-sm">
+          <span class="text-sm">
             {name && (
               <span
                 class:list={[
                   "font-secondary block font-semibold",
-                  isDark ? "text-light" : "text-dark",
+                  isDark ? "text-white" : "text-dark",
                 ]}>
                 {name}
               </span>
             )}
-            {role && <span class="opacity-80">{role}</span>}
-          </figcaption>
+            {role && (
+              <span
+                class:list={["block", isDark ? "opacity-70" : "opacity-80"]}>
+                {role}
+              </span>
+            )}
+          </span>
         )}
-      </div>
-    </figure>
+      </figcaption>
+      <blockquote>
+        <p
+          class:list={[isDark ? "opacity-80" : "text-dark"]}
+          set:html={markdownify(text)}
+        />
+      </blockquote>
+    </Wrapper>
   )
 }

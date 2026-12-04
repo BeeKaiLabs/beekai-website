@@ -40,12 +40,16 @@ const {
   <nav class="xl:container-12xl relative max-xl:container">
     <div
       class="hs-dropdown relative flex items-center justify-between py-6 [--auto-close:inside] [--gpu-acceleration:false] [--strategy:absolute] lg:[--strategy:static]">
-      {/* The logo stays on one line, so the compact button and menu button fit beside it on phones */}
-      {hasDarkBackground ? (
-        <Logo src={logoAlternate} class="shrink-0 whitespace-nowrap" />
-      ) : (
-        <Logo class="shrink-0 whitespace-nowrap" />
-      )}
+      {
+        /* The logo stays on one line, so the compact button and menu button fit beside it on phones */
+      }
+      {
+        hasDarkBackground ? (
+          <Logo src={logoAlternate} class="shrink-0 whitespace-nowrap" />
+        ) : (
+          <Logo class="shrink-0 whitespace-nowrap" />
+        )
+      }
 
       <!-- Navbar For Header -->
       <Navbar />
@@ -78,7 +82,9 @@ const {
                 label={navigationButton.label || t("navigation.buttonLabel")}
                 class:list={[
                   "btn-accent",
-                  hasDarkBackground ? "effect-color-light" : "effect-color-dark",
+                  hasDarkBackground
+                    ? "effect-color-light"
+                    : "effect-color-dark",
                 ]}
               />
             )}
@@ -86,7 +92,9 @@ const {
         )
       }
 
-      {/* Compact navigation button for small devices, next to the menu button */}
+      {
+        /* Compact navigation button for small devices, next to the menu button */
+      }
       {
         navigationButton.enable && (
           <CustomButton
@@ -142,6 +150,22 @@ const {
     import "@/plugins/preline/dropdown";
     import "@preline/overlay";
     import "@preline/accordion";
+
+    // Mobile menu: "Services" is a disclosure button. It toggles aria-expanded and the list's
+    // `hidden` attribute, so the closed list's links are skipped by Tab and screen readers.
+    document.addEventListener("click", (event) => {
+      const toggle = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        "[data-submenu-toggle]",
+      );
+      if (!toggle) return;
+      const list = document.getElementById(
+        toggle.getAttribute("aria-controls") || "",
+      );
+      if (!list) return;
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      list.hidden = !open;
+    });
 
     function stickyHeader(): void {
       const header = document.querySelector(

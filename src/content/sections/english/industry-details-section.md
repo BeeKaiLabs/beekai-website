@@ -3,7 +3,7 @@
 enable: true
 eyebrow: "Who we work with"
 title: "Built for your industry"
-description: "Websites and tools shaped around the way your business runs, with the features your customers ask for most."
+description: "Websites and tools shaped around the way your business runs. Pay once, or start with our [Website Subscription](/services/website-subscription/) and no big upfront cost."
 blockLinkLabel: "See how we help" # Link under each block, goes to the industry page
 # solutionsLimit: 4 # Optional: show only the first few bullets per industry
 ---

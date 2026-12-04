@@ -3,6 +3,7 @@ import type { z } from "astro/zod";
 import { getSectionContent } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import CustomButton from "@/components/CustomButton.astro";
+import Icons from "@/helpers/Icons.astro";
 import type { bannerAgencySectionSchema } from "@/sections.schema";
 import HeroMockup from "@/components/widgets/HeroMockup.astro";
 
@@ -52,8 +53,7 @@ if (!enable) {
     <div
       class="grid grid-cols-1 items-center gap-x-12 gap-y-16 lg:grid-cols-11 xl:gap-x-16">
       <!-- Text: centered on small screens, right-aligned toward the mockup from lg -->
-      <div
-        class="space-y-7 text-center md:space-y-8 lg:col-span-6 lg:text-end">
+      <div class="space-y-7 text-center md:space-y-8 lg:col-span-6 lg:text-end">
         {
           title && (
             <h1
@@ -81,7 +81,11 @@ if (!enable) {
             (button?.enable || secondaryButton?.enable) && (
               <div class="flex flex-wrap items-center justify-center gap-4 lg:justify-end">
                 {button?.enable && (
-                  <CustomButton class="btn-light-accent" {...button} />
+                  <CustomButton
+                    hoverEffect="creative-fill"
+                    class="btn-light-accent effect-color-accent"
+                    {...button}
+                  />
                 )}
                 {secondaryButton?.enable && (
                   <CustomButton
@@ -103,11 +107,67 @@ if (!enable) {
 
       <!-- Visual: below the text on small screens, on the right from lg.
            From md it is laid out at 420px / 520px and shown at 88% (hero-visual-zoom). -->
-      <HeroMockup
-        image={image}
-        {...mockup}
-        class="hero-visual-zoom mx-auto w-full max-w-sm md:w-105 md:max-w-none lg:col-span-5 lg:w-130"
-      />
+      <div class="flex flex-col items-center gap-4 lg:col-span-5">
+        <HeroMockup
+          image={image}
+          {...mockup}
+          class="hero-visual-zoom mx-auto w-full max-w-sm md:w-105 md:max-w-none lg:w-130"
+        />
+        {
+          /* The floating cards and glowing hexagons loop, so people can stop them (WCAG 2.2.2).
+            Hidden when the device already asks for reduced motion (they don't move then). */
+        }
+        <button
+          type="button"
+          class="motion-toggle font-secondary text-light/80 hover:text-light mt-20 inline-flex items-center gap-2 self-center text-xs uppercase motion-reduce:hidden sm:mt-16 lg:mt-0 lg:self-end"
+          aria-pressed="false"
+          data-motion-toggle>
+          <Icons
+            icon="Pause"
+            class="motion-toggle-pause size-4"
+            aria-hidden="true"
+          />
+          <Icons
+            icon="Play"
+            class="motion-toggle-play hidden size-4"
+            aria-hidden="true"
+          />
+          <span>Pause animation</span>
+        </button>
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  // Pause / play the looping hero animations. The choice is kept for later visits.
+  const KEY = "beekai-motion";
+  const root = document.documentElement;
+  const apply = (paused: boolean) => {
+    root.classList.toggle("motion-paused", paused);
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-motion-toggle]")
+      .forEach((button) => {
+        button.setAttribute("aria-pressed", String(paused));
+        const label = button.querySelector("span");
+        if (label)
+          label.textContent = paused ? "Play animation" : "Pause animation";
+        button
+          .querySelector(".motion-toggle-pause")
+          ?.classList.toggle("hidden", paused);
+        button
+          .querySelector(".motion-toggle-play")
+          ?.classList.toggle("hidden", !paused);
+      });
+  };
+  apply(localStorage.getItem(KEY) === "paused");
+  document.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest(
+      "[data-motion-toggle]",
+    );
+    if (!button) return;
+    const paused = !root.classList.contains("motion-paused");
+    localStorage.setItem(KEY, paused ? "paused" : "playing");
+    apply(paused);
+  });
+</script>

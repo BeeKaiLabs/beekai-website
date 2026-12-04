@@ -1,0 +1,14 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+import { generatePaths } from "@/lib/utils/i18nUtils";
+import { getEntryCTM } from "@/lib/contentParser.astro";
+
+export function getStaticPaths() {
+  return generatePaths();
+}
+
+// Content: src/content/pages/english/terms.md (update `date` there when the terms change)
+const page = await getEntryCTM("pages", "terms", Astro.currentLocale);
+---
+
+<LegalPage page={page} />

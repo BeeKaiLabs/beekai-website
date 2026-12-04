@@ -28,15 +28,16 @@ if (!enable || !config.settings.showStats) {
 ---
 
 <section id="stats">
-  <div class="bg-theme-darker text-light py-20 md:py-32">
+  <!-- Light band, so it doesn't sit dark next to dark "How we work" when enabled -->
+  <div class="bg-theme-light py-20 md:py-32">
     <div class="container space-y-14">
-      <SectionHeader title={title} appearance="dark" />
+      <SectionHeader title={title} />
       <dl class="grid grid-cols-2 gap-10 text-center lg:grid-cols-4">
         {
           stats.map((stat) => (
             <div class="flex flex-col-reverse gap-2">
               <dt class="opacity-80">{stat.data.label}</dt>
-              <dd class="font-secondary text-accent text-display-6 font-bold">
+              <dd class="font-secondary text-accent-hover text-display-6 font-bold">
                 {stat.data.value}
               </dd>
             </div>

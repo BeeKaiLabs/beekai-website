@@ -10,13 +10,17 @@
   @apply font-secondary inline-flex h-44 w-44 items-center justify-center rounded-full px-8 py-3 text-center text-sm;
 }
 
+/* Filled buttons have a 1px border in their own fill colour. It looks the same by default, and it
+   keeps the button's outline visible while the hover fill is the same colour as the section behind
+   (e.g. a dark button that fills light on a white section). The hover fill stays inside the border. */
 @utility btn-accent {
-  @apply bg-accent text-dark hover:bg-accent-hover;
+  @apply bg-accent text-dark border-accent hover:bg-accent-hover border;
 }
 
-/* White button that turns orange on hover and keyboard focus (homepage hero) */
+/* White button (homepage hero). Use with hoverEffect="creative-fill" + effect-color-accent,
+   so it fills orange on hover and keyboard focus like the other CTAs */
 @utility btn-light-accent {
-  @apply text-theme-darker hover:bg-accent hover:text-dark focus-visible:bg-accent focus-visible:text-dark bg-white transition-colors duration-200 focus-visible:outline-white motion-reduce:transition-none;
+  @apply text-theme-darker border border-white bg-white focus-visible:outline-white;
 }
 
 @utility btn-outline {
@@ -28,22 +32,31 @@
 }
 
 @utility btn-primary {
-  @apply bg-primary text-light;
+  @apply bg-primary text-light border-primary border;
 }
 
 .creative-hover-anim:not([disabled="true"]) {
   @apply relative z-10 overflow-hidden delay-100;
 
   .hover-bg {
-    @apply translate-centered absolute start-[var(--creative-hover-left)] top-[var(--creative-hover-top)] -z-10 block h-0 w-0 rounded-full;
+    /* Grows from the cursor; from the centre for keyboard focus (no cursor position yet) */
+    @apply translate-centered absolute start-[var(--creative-hover-left,50%)] top-[var(--creative-hover-top,50%)] -z-10 block h-0 w-0 rounded-full;
     transition:
       width 0.6s ease,
       height 0.6s ease;
   }
 
-  &:hover .hover-bg {
+  /* Keyboard focus looks the same as hover */
+  &:hover .hover-bg,
+  &:focus-visible .hover-bg {
     width: 56.25rem;
     height: 56.25rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-bg {
+      transition: none;
+    }
   }
 
   &.effect-color-primary .hover-bg {
@@ -59,7 +72,8 @@
     background: var(--color-accent);
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     &.effect-color-primary,
     &.effect-color-dark {
       color: var(--color-light) !important;

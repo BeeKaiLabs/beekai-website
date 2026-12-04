@@ -11,7 +11,7 @@ type Props = {
   content?: ToolsContent;
 };
 
-const { enable = true, title } = await getSectionContent<ToolsContent>(
+const { enable = true, title, description } = await getSectionContent<ToolsContent>(
   "tools-section",
   Astro.props.content,
   Astro.currentLocale,
@@ -28,11 +28,18 @@ if (!enable || tools.length === 0) {
 <!-- A thin strip right under the hero, so it uses a smaller top gap than full sections -->
 <section id="tools" class="pt-12 md:pt-16">
   <div class="container">
-    <div
-      class="border-border-light flex flex-col items-center gap-6 border-y py-8 lg:flex-row lg:justify-between lg:gap-10">
-      {title && <h2 class="text-h6 shrink-0">{title}</h2>}
+    <div class="border-border-light space-y-6 border-y py-8 text-center">
+      {
+        (title || description) && (
+          <div class="space-y-1">
+            {title && <h2 class="text-h6">{title}</h2>}
+            {description && <p class="text-sm">{description}</p>}
+          </div>
+        )
+      }
+      {/* 2 columns on phones, 3 from sm, then one centered row that wraps neatly */}
       <ul
-        class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:justify-end">
+        class="mx-auto grid max-w-xs grid-cols-2 gap-x-6 gap-y-4 text-start sm:max-w-lg sm:grid-cols-3 md:flex md:max-w-none md:flex-wrap md:items-center md:justify-center md:gap-x-7 xl:gap-x-6">
         {
           tools.map((tool) => (
             <li

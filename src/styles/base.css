@@ -1,5 +1,5 @@
 html {
-  @apply max-md:text-base-sm scroll-smooth;
+  @apply max-md:text-base-sm motion-safe:scroll-smooth;
 }
 
 /* Keep the header steady while the page content cross-fades */
@@ -19,8 +19,9 @@ body {
   @apply bg-accent text-dark;
 }
 
+/* Darker brand orange: at least 3:1 against both the light and the dark backgrounds (WCAG 1.4.11) */
 :focus-visible {
-  @apply outline-accent outline-2 outline-offset-2;
+  @apply outline-accent-hover outline-2 outline-offset-2;
 }
 
 /* Global Section Spacing */

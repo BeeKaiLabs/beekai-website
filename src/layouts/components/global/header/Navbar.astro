@@ -5,7 +5,7 @@ import { useTranslations } from "@/lib/utils/i18nUtils";
 import type { NavigationLink } from "@/types";
 import { filteredEnabled } from "@/lib/utils/filteredEnabled";
 import CustomButton from "@/components/CustomButton.astro";
-import { getServiceGroups } from "@/lib/utils/siteData";
+import { getServiceGroups, getServices } from "@/lib/utils/siteData";
 
 interface Props {
   isMobile?: boolean;
@@ -17,15 +17,26 @@ main = filteredEnabled(main);
 
 // Menu items with `childrenFrom` get their dropdown items from a data file
 const serviceGroups = await getServiceGroups();
+// Services marked `inMenu: true` in services.yml are listed after the groups
+const menuServices = (await getServices()).filter(
+  (service) => service.data.inMenu,
+);
 main = main.map((menu) =>
   menu.childrenFrom === "serviceGroups"
     ? {
         ...menu,
-        children: serviceGroups.map((group) => ({
-          enable: true,
-          name: group.data.title,
-          url: `/services/#${group.id}`,
-        })),
+        children: [
+          ...serviceGroups.map((group) => ({
+            enable: true,
+            name: group.data.title,
+            url: `/services/#${group.id}`,
+          })),
+          ...menuServices.map((service) => ({
+            enable: true,
+            name: service.data.title,
+            url: `/services/${service.id}/`,
+          })),
+        ],
       }
     : menu,
 );
@@ -35,14 +46,13 @@ const { navigationButton } = config.settings;
 ---
 
 <ul
-  id="nav-menu"
-  class:list={["navbar", isMobile && "navbar-mobile"]}
-  role="menu">
+  id={isMobile ? "nav-menu-mobile" : "nav-menu"}
+  class:list={["navbar", isMobile && "navbar-mobile"]}>
   {main.map((menu) => <NavMenuItem isMobile={isMobile} menu={menu} />)}
   {/* Navigation Button For Small Devices */}
   {
     navigationButton.enable && (
-      <li class="max-lg:pt-2 lg:hidden" role="menuitem">
+      <li class="max-lg:pt-2 lg:hidden">
         <CustomButton
           hoverEffect="creative-fill"
           class="btn-accent effect-color-dark"

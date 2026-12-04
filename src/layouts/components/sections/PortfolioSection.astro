@@ -83,10 +83,18 @@ if (!enable) {
           <div class="space-y-14">
             {categories.map((category) => (
               <div class="space-y-6" data-filter-group={category.id}>
-                <h3 class="text-h4-sm md:text-h4">{category.title}</h3>
+                {/* Without a section title (the /portfolio page), groups are h2 so levels don't skip */}
+                {title ? (
+                  <h3 class="text-h4-sm md:text-h4">{category.title}</h3>
+                ) : (
+                  <h2 class="text-h4-sm md:text-h4">{category.title}</h2>
+                )}
                 <div class={gridClass}>
                   {category.projects.map((project) => (
-                    <PortfolioCard content={project} headingTag="h4" />
+                    <PortfolioCard
+                      content={project}
+                      headingTag={title ? "h4" : "h3"}
+                    />
                   ))}
                 </div>
               </div>

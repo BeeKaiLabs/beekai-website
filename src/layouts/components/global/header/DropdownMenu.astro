@@ -15,11 +15,17 @@ const ownUrl = hasOwnLink
   ? getLocaleUrlCTM(menu.url as string, Astro.currentLocale)
   : undefined;
 const Toggle = isHoverLink ? "a" : "span";
+
+// Mobile menu: a real button that shows/hides the list (see the script in Header.astro).
+// The list stays `hidden` while closed, so its links can't receive focus.
+const isMobileDisclosure = isMobile && !recursive && !menu.hasMegaMenu;
+const submenuId = `mobile-submenu-${(menu.name || "menu").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
 <li
   class:list={[
-    "hs-dropdown nav-dropdown group [--auto-close:inside]",
+    // The mobile disclosure is not a Preline dropdown (no `hs-dropdown`), so the script below controls it alone
+    isMobileDisclosure ? "nav-dropdown" : "hs-dropdown nav-dropdown group [--auto-close:inside]",
     recursive ? "nav-dropdown-item [--placement:right-start]" : "nav-item",
     menu.hasMegaMenu || menu.hasChildren ? "relative" : "",
     isHoverLink && "lg:[--trigger:hover]",
@@ -28,30 +34,48 @@ const Toggle = isHoverLink ? "a" : "span";
       : menu.hasChildren
         ? "lg:[--strategy:absolute]"
         : "",
-  ]}
-  role="menuitem">
-  <Toggle
-    {...(isHoverLink ? { href: ownUrl } : {})}
-    class:list={[
-      "hs-dropdown-toggle nav-toggle",
-      {
-        active:
-          menu.children?.map(({ url }) => url).includes(pathname) ||
-          menu.children?.map(({ url }) => `${url}/`).includes(pathname),
-      },
-      recursive ? "nav-dropdown-link" : "nav-link",
-    ]}>
-    {menu.name}
+  ]}>
+  {
+    isMobileDisclosure ? (
+      <button
+        type="button"
+        class="nav-toggle nav-link w-full"
+        aria-expanded="false"
+        aria-controls={submenuId}
+        data-submenu-toggle>
+        {menu.name}
+        <Icons class="nav-toggle-icon" icon="ChevronDown" aria-hidden="true" />
+      </button>
+    ) : (
+      <Toggle
+        {...(isHoverLink ? { href: ownUrl } : {})}
+        class:list={[
+          "hs-dropdown-toggle nav-toggle",
+          {
+            active:
+              menu.children?.map(({ url }) => url).includes(pathname) ||
+              menu.children?.map(({ url }) => `${url}/`).includes(pathname),
+          },
+          recursive ? "nav-dropdown-link" : "nav-link",
+        ]}>
+        {menu.name}
 
-    <Icons class="nav-toggle-icon" icon="ChevronDown" />
-  </Toggle>
+        <Icons class="nav-toggle-icon" icon="ChevronDown" aria-hidden="true" />
+      </Toggle>
+    )
+  }
   {
     !menu.hasMegaMenu && menu.hasChildren && (
       <ul
-        class="nav-dropdown-list hs-dropdown-menu"
+        class={
+          isMobileDisclosure
+            ? "nav-submenu"
+            : "nav-dropdown-list hs-dropdown-menu"
+        }
+        {...(isMobileDisclosure ? { id: submenuId, hidden: true } : {})}
         {...(recursive ? { "aria-orientation": "vertical" } : {})}>
         {hasOwnLink && isMobile && (
-          <li class="nav-dropdown-item" role="menuitem">
+          <li class="nav-dropdown-item">
             <a href={ownUrl} class="nav-dropdown-link block">
               {menu.overviewLabel || menu.name}
             </a>
@@ -61,7 +85,7 @@ const Toggle = isHoverLink ? "a" : "span";
           child.hasChildren ? (
             child.hasChildren && <Astro.self recursive menu={child} />
           ) : (
-            <li class="nav-dropdown-item" role="menuitem">
+            <li class="nav-dropdown-item">
               <a
                 href={getLocaleUrlCTM(
                   child.url || Astro.url.origin,

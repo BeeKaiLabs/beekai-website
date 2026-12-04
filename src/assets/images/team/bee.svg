@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224" role="img" aria-label="Illustrated avatar of Bee">
+  <defs>
+    <clipPath id="bee-c"><circle cx="112" cy="112" r="112"/></clipPath>
+    <pattern id="bee-hex" width="28" height="48.5" patternUnits="userSpaceOnUse" patternTransform="translate(4 6)">
+      <path d="M14 0l14 8.08v16.17L14 32.33 0 24.25V8.08zM0 24.25v24.25M28 24.25v24.25" fill="none" stroke="#ff6a1a" stroke-opacity=".12" stroke-width="1.5"/>
+    </pattern>
+    <radialGradient id="bee-glow" cx="50%" cy="100%" r="70%">
+      <stop offset="0" stop-color="#ff6a1a" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#bee-c)">
+    <rect width="224" height="224" fill="#262625"/>
+    <rect width="224" height="224" fill="url(#bee-hex)"/>
+    <rect width="224" height="224" fill="url(#bee-glow)"/>
+    <!-- Shoulders: orange top with dark stripe (bee colours) -->
+    <path d="M28 232c0-50 38-78 84-78s84 28 84 78z" fill="#ff6a1a"/>
+    <path d="M40 196c20-8 44-12 72-12s52 4 72 12v14c-20-8-44-12-72-12s-52 4-72 12z" fill="#0a0c00"/>
+    <path d="M94 154h36v10c0 10-8 17-18 17s-18-7-18-17z" fill="#e8b48f"/>
+    <!-- Head -->
+    <circle cx="112" cy="104" r="44" fill="#f0c3a0"/>
+    <!-- Antennae -->
+    <path d="M96 64c-6-18-14-28-26-32M128 64c6-18 14-28 26-32" fill="none" stroke="#0a0c00" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="68" cy="31" r="8" fill="#ff6a1a"/>
+    <circle cx="156" cy="31" r="8" fill="#ff6a1a"/>
+    <!-- Face -->
+    <circle cx="97" cy="104" r="5" fill="#0a0c00"/>
+    <circle cx="127" cy="104" r="5" fill="#0a0c00"/>
+    <circle cx="88" cy="118" r="6" fill="#ff8a4c" opacity=".45"/>
+    <circle cx="136" cy="118" r="6" fill="#ff8a4c" opacity=".45"/>
+    <path d="M100 122c7 7 17 7 24 0" fill="none" stroke="#0a0c00" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

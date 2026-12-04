@@ -22,7 +22,6 @@ const fieldId = (input: z.infer<typeof inputFieldSchema>) =>
   input.id ||
   `contact-${toLowerCase(input.name || input.label || "field").replace(/[^a-z0-9]+/g, "-")}`;
 
-
 // Combine same group radio to show them together without space
 const combineRadio = (list: z.infer<typeof inputFieldSchema>[]) => {
   const groupMap: Record<
@@ -69,6 +68,7 @@ const combineRadio = (list: z.infer<typeof inputFieldSchema>[]) => {
 
 let { form, appearance = "light" } = Astro.props;
 const thankYou = form.thankYou;
+const formName = form.formName || "contact";
 const isDark = appearance === "dark";
 form = {
   ...form,
@@ -85,308 +85,336 @@ const noteStyles = {
 ---
 
 <div>
-<form
-  id="contact-form"
-  name="contact"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
-  data-action="/"
-  method="post"
-  class:list={[
-    "grid grid-cols-2 gap-x-4 gap-y-6",
-    isDark && "form-dark",
-    Astro.props.class,
-  ]}>
-  {/* Netlify Forms (https://docs.netlify.com/forms/setup/). Netlify finds this form in the built
-      HTML by its name; notification emails are set up in the Netlify dashboard. */}
-  <input type="hidden" name="form-name" value="contact" />
-  {/* Subject of Netlify's notification email; {name} is filled in when the form is sent */}
-  {
-    form.emailSubject && (
-      <input
-        type="hidden"
-        name="subject"
-        value={form.emailSubject}
-        data-template={form.emailSubject}
-      />
-    )
-  }
+  <form
+    id="contact-form"
+    name={formName}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    data-action="/"
+    method="post"
+    class:list={[
+      "grid grid-cols-2 gap-x-4 gap-y-6",
+      isDark && "form-dark",
+      Astro.props.class,
+    ]}>
+    {
+      /* Netlify Forms (https://docs.netlify.com/forms/setup/). Netlify finds this form in the built
+      HTML by its name; notification emails are set up in the Netlify dashboard. */
+    }
+    <input type="hidden" name="form-name" value={formName} />
+    {
+      /* Subject of Netlify's notification email; {name} is filled in when the form is sent */
+    }
+    {
+      form.emailSubject && (
+        <input
+          type="hidden"
+          name="subject"
+          value={form.emailSubject}
+          data-template={form.emailSubject}
+        />
+      )
+    }
 
-  {/* Honeypot spam protection: hidden from people and screen readers, so only bots fill it in */}
-  <div class="hidden" aria-hidden="true">
-    <label>
-      Leave this field empty
-      <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
-    </label>
-  </div>
+    {
+      /* Honeypot spam protection: hidden from people and screen readers, so only bots fill it in */
+    }
+    <div class="hidden" aria-hidden="true">
+      <label>
+        Leave this field empty
+        <input type="text" name="bot-field" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
 
-  {
-    form.inputs.map((input) => (
-      <div
-        input-wrapper
-        class:list={[
-          "flex flex-col",
-          // Side-by-side fields keep their own height, so an error under one doesn't stretch the other
-          input.halfWidth ? "self-start max-sm:col-span-2" : "col-span-2",
-          input.parentClass,
-        ]}>
-        {!input.note &&
-          input.type !== "checkbox" &&
-          input.type !== "radio" &&
-          (input.groupLabel || input.label) && (
-            <label for={fieldId(input)} class="form-label">
-              {input.groupLabel || input.label || "Please set label"}
-              {input.required && <span class="text-primary">*</span>}
-            </label>
-          )}
-        {input.dropdown ? (
-          <div id="validation-target">
-            <select
-              {...(input.id && { id: input.id })}
-              data-name={input.name || input.label || "Please set name value"}
-              data-hs-select={JSON.stringify(
-                getPrelineSelectConfig({
-                  placeholder: input.placeholder || "Please set placeholder",
-                  searchPlaceholder: input.dropdown?.search?.placeholder,
-                  hasSearch: input.dropdown?.type === "search",
-                }),
-              )}
-              class="hidden">
-              <option value="">Choose</option>
-              {input.dropdown?.items?.map((option) => (
-                <option
-                  {...(option.selected && { selected: true })}
-                  value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <p class="hs-error:block mt-2 hidden text-sm text-red-600">
-              Please select a valid state.
-            </p>
-            <p class="hs-success:flex text-dark mt-2 hidden text-sm">
-              Perfect!
-            </p>
-          </div>
-        ) : input.tag === "textarea" ? (
-          <textarea
-            id={fieldId(input)}
-            rows={input.rows || "4"}
-            name={input.name || input.label || "Please set name value"}
-            placeholder={input.placeholder || "Please set placeholder"}
-            class="form-input"
-            {...(input.required && { required: true })}
-            set:html={input.defaultValue || ""}
-          />
-        ) : input.items ? (
-          <div class="form-check-wrapper">
-            {input.items?.map((input) => (
-              <div class="form-check">
-                <input
-                  {...{
-                    value:
-                      typeof input.value === "boolean"
-                        ? String(input.value)
-                        : input.value || input.label,
-                    checked: input.checked ? true : undefined,
-                  }}
-                  type={input.type || "text"}
-                  name={
-                    input.name || input.groupLabel || "Please set name value"
-                  }
-                  id={input.id || genIdFromLabel(input.label || "example-id")}
-                  class:list={[
-                    input.type === "radio" ? "form-radio" : "form-checkbox",
-                  ]}
-                  {...(input.required && { required: true })}
-                />
-                <label
-                  for={input.id || genIdFromLabel(input.label || "example-id")}
-                  class="form-check-label"
-                  set:html={markdownify(input.label) || "Example Label"}
-                />
-              </div>
-            ))}
-          </div>
-        ) : input.type === "checkbox" || input.type === "radio" ? (
-          <div class="form-check">
-            <input
-              {...{
-                value:
-                  typeof input.value === "boolean"
-                    ? String(input.value)
-                    : input.value || input.label,
-                checked: input.checked ? true : undefined,
-              }}
-              type={input.type || "text"}
-              name={input.name || "Please set name value"}
-              id={input.id || genIdFromLabel(input.label || "example-id")}
-              placeholder={input.placeholder || "Please set placeholder"}
-              class:list={[
-                input.type === "radio" ? "form-radio" : "form-checkbox",
-              ]}
-              {...(input.required && { required: true })}
-            />
-            <label
-              for={input.id || genIdFromLabel(input.label || "example-id")}
-              class="form-check-label"
-              set:html={
-                (input.label && markdownify(input.label)) ||
-                input.label ||
-                "Example Label"
-              }
-            />
-          </div>
-        ) : input.note ? (
-          <div
-            {...{ "data-default": input.content }}
-            class:list={[
-              "prose-styles border px-4 py-2 [font-size:inherit]",
-              noteStyles[input.note] || "border-gray-200 bg-gray-50/25",
-            ]}
-            set:html={markdownify(input.content || "", true)}
-          />
-        ) : (
-          <>
-            <input
-              {...(input.defaultValue && {
-                value: input.defaultValue,
-              })}
+    {/* Explains the star on required fields */}
+    {
+      form.inputs.some((input) => input.required) && (
+        <p class="col-span-2 -mb-4 text-sm">
+          <span class="text-primary" aria-hidden="true">
+            *
+          </span>{" "}
+          Required
+        </p>
+      )
+    }
+
+    {
+      form.inputs.map((input) => (
+        <div
+          input-wrapper
+          class:list={[
+            "flex flex-col",
+            // Side-by-side fields keep their own height, so an error under one doesn't stretch the other
+            input.halfWidth ? "self-start max-sm:col-span-2" : "col-span-2",
+            input.parentClass,
+          ]}>
+          {!input.note &&
+            input.type !== "checkbox" &&
+            input.type !== "radio" &&
+            (input.groupLabel || input.label) && (
+              <label for={fieldId(input)} class="form-label">
+                {input.groupLabel || input.label || "Please set label"}
+                {/* The field's `required` attribute tells screen readers; the star is visual only */}
+                {input.required && (
+                  <span class="text-primary" aria-hidden="true">
+                    *
+                  </span>
+                )}
+              </label>
+            )}
+          {input.dropdown ? (
+            <div id="validation-target">
+              <select
+                {...(input.id && { id: input.id })}
+                data-name={input.name || input.label || "Please set name value"}
+                data-hs-select={JSON.stringify(
+                  getPrelineSelectConfig({
+                    placeholder: input.placeholder || "Please set placeholder",
+                    searchPlaceholder: input.dropdown?.search?.placeholder,
+                    hasSearch: input.dropdown?.type === "search",
+                  }),
+                )}
+                class="hidden">
+                <option value="">Choose</option>
+                {input.dropdown?.items?.map((option) => (
+                  <option
+                    {...(option.selected && { selected: true })}
+                    value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <p class="hs-error:block mt-2 hidden text-sm text-red-600">
+                Please select a valid state.
+              </p>
+              <p class="hs-success:flex text-dark mt-2 hidden text-sm">
+                Perfect!
+              </p>
+            </div>
+          ) : input.tag === "textarea" ? (
+            <textarea
               id={fieldId(input)}
-              type={input.type || "text"}
-              autocomplete={input.autocomplete}
-              inputmode={input.type === "tel" ? "tel" : undefined}
-              data-validate={
-                input.type === "email"
-                  ? "email"
-                  : input.type === "tel"
-                    ? "phone"
-                    : undefined
-              }
+              rows={input.rows || "4"}
               name={input.name || input.label || "Please set name value"}
               placeholder={input.placeholder || "Please set placeholder"}
               class="form-input"
               {...(input.required && { required: true })}
+              set:html={input.defaultValue || ""}
             />
-            {/* Inline error for email and phone, filled in by the validation script below */}
-            {(input.type === "email" || input.type === "tel") && (
-              <p
-                id={`${fieldId(input)}-error`}
-                class="mt-2 hidden text-sm text-red-600"
-                aria-live="polite"
+          ) : input.items ? (
+            <div class="form-check-wrapper">
+              {input.items?.map((input) => (
+                <div class="form-check">
+                  <input
+                    {...{
+                      value:
+                        typeof input.value === "boolean"
+                          ? String(input.value)
+                          : input.value || input.label,
+                      checked: input.checked ? true : undefined,
+                    }}
+                    type={input.type || "text"}
+                    name={
+                      input.name || input.groupLabel || "Please set name value"
+                    }
+                    id={input.id || genIdFromLabel(input.label || "example-id")}
+                    class:list={[
+                      input.type === "radio" ? "form-radio" : "form-checkbox",
+                    ]}
+                    {...(input.required && { required: true })}
+                  />
+                  <label
+                    for={
+                      input.id || genIdFromLabel(input.label || "example-id")
+                    }
+                    class="form-check-label"
+                    set:html={markdownify(input.label) || "Example Label"}
+                  />
+                </div>
+              ))}
+            </div>
+          ) : input.type === "checkbox" || input.type === "radio" ? (
+            <div class="form-check">
+              <input
+                {...{
+                  value:
+                    typeof input.value === "boolean"
+                      ? String(input.value)
+                      : input.value || input.label,
+                  checked: input.checked ? true : undefined,
+                }}
+                type={input.type || "text"}
+                name={input.name || "Please set name value"}
+                id={input.id || genIdFromLabel(input.label || "example-id")}
+                placeholder={input.placeholder || "Please set placeholder"}
+                class:list={[
+                  input.type === "radio" ? "form-radio" : "form-checkbox",
+                ]}
+                {...(input.required && { required: true })}
               />
-            )}
-          </>
-        )}
-      </div>
-    ))
-  }
-
-  {
-    form.submitButton && (
-      <div class="col-span-2 mt-4 flex flex-col">
-        <CustomButton
-          tag="button"
-          type="submit"
-          hoverEffect="creative-fill"
-          class:list={[
-            "text-base-sm effect-color-light w-fit md:text-base",
-            isDark && "btn-accent",
-          ]}
-          {...form.submitButton}
-        />
-      </div>
-    )
-  }
-  {
-    form.note && (
-      <div
-        class="prose-a:text-primary prose-a:underline prose-a:underline-offset-2 col-span-2 flex flex-col text-sm/normal"
-        set:html={markdownify(form.note, true)}
-      />
-    )
-  }
-</form>
-
-{/* Thank-you panel: replaces the form after a successful submission (see the script below) */}
-{
-  thankYou && (
-    <div id="contact-thanks" class="hidden scroll-mt-32" aria-live="polite">
-      <div class="bg-theme-light flex h-full flex-col justify-center gap-6 rounded-xl p-8 md:p-10">
-        <span
-          class="animate-pop-in flex size-14 items-center justify-center rounded-full bg-green-600 text-white ring-8 ring-green-600/15 motion-reduce:animate-none"
-          aria-hidden="true">
-          <Icons icon="Check" class="size-7" />
-        </span>
-
-        <div class="space-y-3">
-          <h3
-            id="contact-thanks-heading"
-            tabindex="-1"
-            class="text-h4-sm md:text-h4 outline-none">
-            {thankYou.title}
-          </h3>
-          <p class="text-lg">{thankYou.text}</p>
-          {thankYou.linksText && (
-            <p data-thanks-links class="hidden">
-              {thankYou.linksText}
-            </p>
+              <label
+                for={input.id || genIdFromLabel(input.label || "example-id")}
+                class="form-check-label"
+                set:html={
+                  (input.label && markdownify(input.label)) ||
+                  input.label ||
+                  "Example Label"
+                }
+              />
+            </div>
+          ) : input.note ? (
+            <div
+              {...{ "data-default": input.content }}
+              class:list={[
+                "prose-styles border px-4 py-2 [font-size:inherit]",
+                noteStyles[input.note] || "border-gray-200 bg-gray-50/25",
+              ]}
+              set:html={markdownify(input.content || "", true)}
+            />
+          ) : (
+            <>
+              <input
+                {...(input.defaultValue && {
+                  value: input.defaultValue,
+                })}
+                id={fieldId(input)}
+                type={input.type || "text"}
+                autocomplete={input.autocomplete}
+                inputmode={input.type === "tel" ? "tel" : undefined}
+                data-validate={
+                  input.type === "email"
+                    ? "email"
+                    : input.type === "tel"
+                      ? "phone"
+                      : undefined
+                }
+                name={input.name || input.label || "Please set name value"}
+                placeholder={input.placeholder || "Please set placeholder"}
+                class="form-input"
+                {...(input.required && { required: true })}
+              />
+              {/* Inline error for email and phone, filled in by the validation script below */}
+              {(input.type === "email" || input.type === "tel") && (
+                <p
+                  id={`${fieldId(input)}-error`}
+                  class="mt-2 hidden text-sm text-red-600"
+                  aria-live="polite"
+                />
+              )}
+            </>
           )}
         </div>
+      ))
+    }
 
-        {thankYou.nextSteps && thankYou.nextSteps.length > 0 && (
+    {
+      form.submitButton && (
+        <div class="col-span-2 mt-4 flex flex-col">
+          <CustomButton
+            tag="button"
+            type="submit"
+            hoverEffect="creative-fill"
+            class:list={[
+              "text-base-sm effect-color-light w-fit md:text-base",
+              isDark && "btn-accent",
+            ]}
+            {...form.submitButton}
+          />
+        </div>
+      )
+    }
+    {
+      form.note && (
+        <div
+          class="prose-a:text-primary prose-a:underline prose-a:underline-offset-2 col-span-2 flex flex-col text-sm/normal"
+          set:html={markdownify(form.note, true)}
+        />
+      )
+    }
+  </form>
+
+  {
+    /* Thank-you panel: replaces the form after a successful submission (see the script below) */
+  }
+  {
+    thankYou && (
+      <div id="contact-thanks" class="hidden scroll-mt-32" aria-live="polite">
+        <div class="bg-theme-light flex h-full flex-col justify-center gap-6 rounded-xl p-8 md:p-10">
+          <span
+            class="animate-pop-in flex size-14 items-center justify-center rounded-full bg-green-600 text-white ring-8 ring-green-600/15 motion-reduce:animate-none"
+            aria-hidden="true">
+            <Icons icon="Check" class="size-7" />
+          </span>
+
           <div class="space-y-3">
-            {thankYou.nextTitle && (
-              <p class="font-secondary text-dark font-semibold">
-                {thankYou.nextTitle}
+            <h3
+              id="contact-thanks-heading"
+              tabindex="-1"
+              class="text-h4-sm md:text-h4 outline-none">
+              {thankYou.title}
+            </h3>
+            <p class="text-lg">{thankYou.text}</p>
+            {thankYou.linksText && (
+              <p data-thanks-links class="hidden">
+                {thankYou.linksText}
               </p>
             )}
-            <ol class="space-y-2">
-              {thankYou.nextSteps.map((step, index) => (
-                <li class="flex items-start gap-3">
-                  <span
-                    class="bg-accent font-secondary text-dark mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
-                    aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
           </div>
-        )}
 
-        <div class="flex flex-wrap gap-3">
-          {thankYou.primaryButton?.enable !== false && thankYou.primaryButton && (
-            <CustomButton
-              hoverEffect="creative-fill"
-              class="btn-accent effect-color-dark"
-              {...thankYou.primaryButton}
-            />
+          {thankYou.nextSteps && thankYou.nextSteps.length > 0 && (
+            <div class="space-y-3">
+              {thankYou.nextTitle && (
+                <p class="font-secondary text-dark font-semibold">
+                  {thankYou.nextTitle}
+                </p>
+              )}
+              <ol class="space-y-2">
+                {thankYou.nextSteps.map((step, index) => (
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="bg-accent font-secondary text-dark mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
+                      aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           )}
-          {thankYou.secondaryButton?.enable !== false &&
-            thankYou.secondaryButton && (
-              <CustomButton
-                variant="outline"
-                hoverEffect="creative-fill"
-                class="effect-color-dark"
-                {...thankYou.secondaryButton}
-              />
-            )}
-        </div>
 
-        {thankYou.resetLabel && (
-          <button
-            type="button"
-            data-thanks-reset
-            class="font-secondary text-dark hover:text-accent-hover w-fit text-sm underline underline-offset-4">
-            {thankYou.resetLabel}
-          </button>
-        )}
+          <div class="flex flex-wrap gap-3">
+            {thankYou.primaryButton?.enable !== false &&
+              thankYou.primaryButton && (
+                <CustomButton
+                  hoverEffect="creative-fill"
+                  class="btn-accent effect-color-dark"
+                  {...thankYou.primaryButton}
+                />
+              )}
+            {thankYou.secondaryButton?.enable !== false &&
+              thankYou.secondaryButton && (
+                <CustomButton
+                  variant="outline"
+                  hoverEffect="creative-fill"
+                  class="effect-color-dark"
+                  {...thankYou.secondaryButton}
+                />
+              )}
+          </div>
+
+          {thankYou.resetLabel && (
+            <button
+              type="button"
+              data-thanks-reset
+              class="font-secondary text-dark hover:text-accent-text w-fit text-sm underline underline-offset-4">
+              {thankYou.resetLabel}
+            </button>
+          )}
+        </div>
       </div>
-    </div>
-  )
-}
+    )
+  }
 </div>
 
 <script>
@@ -416,7 +444,9 @@ const noteStyles = {
   const formatPhone = (value: string) => {
     const { plus, digits } = readPhone(value);
     if (plus && !digits.startsWith("1")) {
-      return ("+" + digits.slice(0, 15).replace(/(\d{3})(?=\d)/g, "$1 ")).trim();
+      return (
+        "+" + digits.slice(0, 15).replace(/(\d{3})(?=\d)/g, "$1 ")
+      ).trim();
     }
     const hasCountryCode = plus || digits.startsWith("1");
     const national = (hasCountryCode ? digits.slice(1) : digits).slice(0, 10);
@@ -434,7 +464,8 @@ const noteStyles = {
   const isValidPhone = (value: string) => {
     if (!value.trim()) return true; // Optional field
     const { plus, digits } = readPhone(value);
-    if (plus && !digits.startsWith("1")) return digits.length >= 8 && digits.length <= 15;
+    if (plus && !digits.startsWith("1"))
+      return digits.length >= 8 && digits.length <= 15;
     if (plus || digits.startsWith("1")) return digits.length === 11;
     return digits.length === 10;
   };
@@ -503,7 +534,11 @@ const noteStyles = {
             const formatted = formatPhone(input.value);
             input.value = formatted;
             let position = 0;
-            for (let kept = 0; position < formatted.length && kept < keptBeforeCaret; position++) {
+            for (
+              let kept = 0;
+              position < formatted.length && kept < keptBeforeCaret;
+              position++
+            ) {
               if (/[\d+]/.test(formatted[position])) kept++;
             }
             input.setSelectionRange(position, position);
@@ -678,7 +713,7 @@ const noteStyles = {
           if (sent) showThanks(sharedLinks);
         } catch (error) {
           setMessage(
-            error + "! Please try again later or contact us by email.",
+            error + "! Please try again in a few minutes.",
             false,
             false,
             form,
