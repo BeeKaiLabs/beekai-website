@@ -2,9 +2,11 @@
 import Icons from "@/helpers/Icons.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
+import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
 
 interface Props {
   icon?: string;
+  illustration?: string; // Illustrated SVG path (src/assets), shown instead of the icon
   title: string;
   description?: string;
   link?: { label: string; url: string };
@@ -17,6 +19,7 @@ interface Props {
 
 const {
   icon,
+  illustration,
   title,
   description,
   link,
@@ -39,23 +42,29 @@ const isDark = appearance === "dark";
     className,
   ]}>
   {
-    icon && (
-      <span
-        class:list={[
-          "bg-accent-soft inline-flex size-14 items-center justify-center",
-          isDark ? "text-accent-light" : "text-accent-hover",
-        ]}>
-        <Icons icon={icon as any} class="size-7" aria-hidden="true" />
-      </span>
+    illustration ? (
+      <OptimizedImage
+        src={illustration}
+        alt=""
+        width={72}
+        height={72}
+        class="size-[72px] shrink-0"
+      />
+    ) : (
+      icon && (
+        <span
+          class:list={[
+            "bg-accent-soft inline-flex size-14 items-center justify-center",
+            isDark ? "text-accent-light" : "text-accent-hover",
+          ]}>
+          <Icons icon={icon as any} class="size-7" aria-hidden="true" />
+        </span>
+      )
     )
   }
   {badge && <span class="status-badge self-start">{badge}</span>}
   <Heading class:list={["text-h5", isDark && "text-light"]}>{title}</Heading>
-  {
-    description && (
-      <p class="opacity-80" set:html={markdownify(description)} />
-    )
-  }
+  {description && <p class="opacity-80" set:html={markdownify(description)} />}
   {note && <p class="font-secondary text-dark text-sm font-semibold">{note}</p>}
   {
     link && (
@@ -65,7 +74,7 @@ const isDark = appearance === "dark";
           "font-secondary mt-auto inline-flex items-center gap-2 pt-2 text-sm uppercase",
           isDark
             ? "text-light hover:text-accent"
-            : "text-dark hover:text-accent-hover",
+            : "text-dark hover:text-accent-text",
         ]}>
         {link.label}
         <span class="sr-only">: {title}</span>

@@ -99,6 +99,7 @@ export const inputFieldSchema = z.object({
 
 export const contactFormSchema = z.object({
   action: z.string().optional(),
+  formName: z.string().optional(), // Netlify form name (default "contact"); each name is a separate form in Netlify
   emailSubject: z.string().optional(),
   note: z.string().optional(),
   submitButton: z.object({
@@ -170,7 +171,8 @@ export const whyUsSectionSchema = baseSectionSchema
         name: z.string(),
         role: z.string(),
         text: z.string(),
-        image: z.string(),
+        image: z.string(), // Single photo (kept for backward compatibility)
+        images: z.array(z.string()), // Several avatars, shown side by side and slightly overlapping
       })
       .partial()
       .optional(),
@@ -181,6 +183,7 @@ export const industryDetailsSectionSchema = baseSectionSchema
   .extend({
     blockLinkLabel: z.string().optional(),
     solutionsLimit: z.number().int().optional(), // Show only the first few bullets per industry
+    appearance: AppearanceEnum.optional(), // "dark" for a dark band (homepage), default light
   })
   .optional();
 
@@ -188,6 +191,7 @@ export const servicesSectionSchema = baseSectionSchema
   .extend({
     cardLinkLabel: z.string().optional(),
     featuredGroup: z.string().optional(),
+    featuredMore: z.string().optional(), // Line after the listed services on the large card
   })
   .optional();
 
@@ -240,14 +244,36 @@ export const ctaSectionSchema = baseSectionSchema
   .optional();
 
 export const pricingSectionSchema = baseSectionSchema
-  .extend({ popularLabel: z.string().optional() })
+  .extend({
+    callout: z.string().optional(), // Highlighted box above the first block
+    publicSector: z
+      .object({
+        title: z.string().optional(),
+        text: z.string(),
+        button: sharedButton.optional(),
+      })
+      .optional(),
+    faq: z
+      .array(z.object({ question: z.string(), answer: z.string() }))
+      .optional(),
+  })
   .optional();
 
 export const serviceGroupsSectionSchema = baseSectionSchema
   .extend({
     jumpMenuLabel: z.string().optional(),
     learnMoreLabel: z.string().optional(),
-    comingSoonLabel: z.string().optional(),
+    // Featured banner above the group tabs
+    featured: z
+      .object({
+        label: z.string().optional(),
+        title: z.string(),
+        text: z.string(),
+        price: z.string().optional(),
+        buttons: z.array(sharedButton).default([]),
+      })
+      .optional(),
+    roadmap: z.string().optional(), // Line at the bottom of the page
   })
   .optional();
 

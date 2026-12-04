@@ -1,0 +1,28 @@
+---
+import Base from "@/layouts/Base.astro";
+import { generatePaths } from "@/lib/utils/i18nUtils";
+import { getEntryCTM } from "@/lib/contentParser.astro";
+import ContactSection from "@/components/sections/ContactSection.astro";
+
+export function getStaticPaths() {
+  return generatePaths();
+}
+
+// Free preview form only (src/content/sections/english/free-preview-section.md), no dark page header.
+// The navbar gets its own solid dark background instead, and is sticky so the form starts below it.
+// Title/description in src/content/pages/english/free-preview.md are used for SEO.
+const page = await getEntryCTM("pages", "free-preview", Astro.currentLocale);
+const { contactSection } = page.data;
+---
+
+<Base
+  {...page.data}
+  headerPosition="sticky"
+  hasHeaderDarkBackground={true}
+  hasHeaderSolidBackground={true}>
+  <ContactSection
+    section="free-preview-section"
+    content={contactSection}
+    isPage={true}
+  />
+</Base>

@@ -1,0 +1,22 @@
+---
+/**
+ * Dark card with the orange corner glow: the "What we do" featured card and the team note.
+ * Styling lives in the `.card-dark` class (src/styles/components.css); add layout,
+ * border or hover classes with `class`.
+ */
+interface Props {
+  as?: "div" | "figure" | "article" | "aside";
+  class?: string;
+  [key: string]: any;
+}
+
+const { as: Tag = "div", class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={["card-dark", className]} {...rest}>
+  <div
+    class="accent-glow start-auto -end-40 -bottom-64 translate-x-0"
+    aria-hidden="true">
+  </div>
+  <slot />
+</Tag>

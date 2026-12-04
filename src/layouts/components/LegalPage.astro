@@ -1,0 +1,52 @@
+---
+// Shared layout for Privacy, Terms and Accessibility: page banner, a date line
+// under it, and the markdown content in one readable column.
+import Base from "@/layouts/Base.astro";
+import { render } from "astro:content";
+import PageHeader from "@/components/widgets/PageHeader.astro";
+import type { CollectionEntry } from "astro:content";
+
+type Props = {
+  page: CollectionEntry<"pages">;
+  // Text before the date, e.g. "Last updated" or "Last reviewed"
+  dateLabel?: string;
+  // "day": December 4, 2026 / "month": December 2026
+  datePrecision?: "day" | "month";
+};
+
+const { page, dateLabel = "Last updated", datePrecision = "day" } = Astro.props;
+const { title, description, date } = page.data;
+const { Content } = await render(page);
+
+const formattedDate = date?.toLocaleDateString("en-US", {
+  month: "long",
+  ...(datePrecision === "day" && { day: "numeric" }),
+  year: "numeric",
+  timeZone: "UTC",
+});
+const isoDate = date
+  ?.toISOString()
+  .slice(0, datePrecision === "day" ? 10 : 7);
+---
+
+<Base {...page.data} headerPosition="fixed" hasHeaderDarkBackground={true}>
+  <PageHeader title={title} description={description} />
+  <section>
+    <div class="container">
+      <div class="mx-auto max-w-[720px]">
+        {
+          formattedDate && (
+            <p class="text-text-default mb-8 text-sm">
+              {dateLabel}: <time datetime={isoDate}>{formattedDate}</time>
+            </p>
+          )
+        }
+        {/* Section headings (h2) at a reading size, bold lead-ins at body size */}
+        <div
+          class="prose-styles [&_h2]:text-h4-sm md:[&_h2]:text-h4 [&_h2]:mt-12 [&_strong]:text-dark [&_strong]:font-[inherit] [&_strong]:text-[1em] [&_strong]:font-semibold">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -27,14 +27,14 @@ if (!enable) {
 ---
 
 <div
-  class="text-light h-screen space-y-10 overflow-auto bg-theme-darker px-8 pt-20 pb-5 md:px-16 md:pt-32 md:pb-10">
+  class="text-light bg-theme-darker h-screen space-y-10 overflow-auto px-8 pt-20 pb-5 md:px-16 md:pt-32 md:pb-10">
   <button
     type="button"
     data-hs-overlay={`#${offcanvas}`}
-    title="Close offcanvas"
-    class="border-border-light text-light hover:border-border-dark absolute end-7 top-5 z-20 inline-flex h-14 w-14 items-center justify-center gap-x-2 rounded-full border-2 bg-theme-darker text-sm font-medium transition-all duration-500 ease-out hover:rotate-90 hover:bg-white/25"
+    aria-label="Close menu"
+    class="border-border-light text-light hover:border-border-dark bg-theme-darker absolute end-7 top-5 z-20 inline-flex h-14 w-14 items-center justify-center gap-x-2 rounded-full border-2 text-sm font-medium transition-all duration-500 ease-out hover:rotate-90 hover:bg-white/25"
     aria-expanded="true">
-    <Icons icon="X" class="text-2xl" />
+    <Icons icon="X" class="text-2xl" aria-hidden="true" />
   </button>
 
   <Logo class="justify-start" width="11.25rem" height="3.125rem" src={logo} />
@@ -64,7 +64,7 @@ if (!enable) {
   <Social
     linkType="follow"
     size="md"
-    list={social.main.filter((social) => social.enable)}
+    list={social.main.filter((social) => social.enable && social.url)}
   />
 
   <CustomButton

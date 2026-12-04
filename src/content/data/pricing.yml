@@ -1,45 +1,157 @@
 # Pricing. All prices, timelines and notes on the /pricing page come from this file.
-# Each top-level key is one block on the page.
-plans:
+# Each top-level key is one block on the page, shown in `order`.
+#
+# layout:
+#   cards  (default) one card per item, with a "Get a Free Preview" button
+#   wide   one wide card per item (button on the right on desktop)
+#   table  a table. `columns` are the header labels; each item fills `price`,
+#          or `setup` and `monthly` when there are three columns
+#
+# Card items:
+#   badge        small label on top of the card (also highlights the card)
+#   description  short line under the price
+#   includesLead bold line above the list, e.g. "Everything in Starter, plus:"
+#   includes     bullet list
+#   link         text link under the description, e.g. to the service page
+# Table items:
+#   description  small line under the service name
+#   priceNote    small line under the price
+
+website-packages:
   order: 1
   title: Website packages
-  note: Domain, hosting and third-party subscriptions are paid by the client.
+  layout: cards
   items:
+    - name: Landing Page
+      price: $600–$1,000
+      timeline: About 1 week
+      description: One focused page for a campaign, event or new service.
     - name: Starter Site
-      price: From $750
-      timeline: About 2 weeks
+      price: $1,200–$2,000
+      timeline: 2–3 weeks
       includes:
-        - "[TODO: list what is included in Starter Site]"
-    - name: Online Presence
-      price: From $1,500
-      timeline: About 3–4 weeks
-      popular: true
+        - Up to 5 pages
+        - Custom, mobile-first design
+        - Click-to-call, map and contact form
+        - Basic SEO and AI-search setup
+        - Google Business Profile check
+        - 2 revision rounds
+        - 14 days of support
+    - name: Booking & Ordering Site
+      price: $2,200–$3,800
+      timeline: 3–5 weeks
+      badge: Most popular
+      includesLead: "Everything in Starter, plus:"
       includes:
-        - "[TODO: list what is included in Online Presence]"
+        - Up to 8 pages
+        - Online booking, ordering or payments
+        - Listings cleanup
+        - Full QA test report
+        - Edit-it-yourself editor + training
+        - 30 days of support
     - name: Connected Business
-      price: From $2,500
-      timeline: About 4–6 weeks
+      price: $3,500–$6,500
+      timeline: 5–8 weeks
+      includesLead: "Everything in Booking & Ordering, plus:"
       includes:
-        - "[TODO: list what is included in Connected Business]"
-care-plans:
+        - AI chat assistant
+        - Automations (reminders, follow-ups, review requests)
+        - Analytics setup
+  note: Domain and booking tools are paid directly to the provider, in your name. Hosting is usually free.
+
+monthly:
   order: 2
-  title: Care Plans
+  title: Prefer to pay monthly?
+  layout: wide
   items:
-    - name: Basic
-      price: From $50/mo
-      includes:
-        - "[TODO: list what is included in the Basic care plan]"
-    - name: Plus
-      price: From $125/mo
-      includes:
-        - "[TODO: list what is included in the Plus care plan]"
-add-ons:
+    - name: Website Subscription
+      price: $0–$300 setup + from $129/mo
+      description: A Starter site with hosting, domain, monitoring and small edits included. No big upfront cost. 12-month minimum.
+      link:
+        label: See how the Website Subscription works
+        url: /services/website-subscription/
+
+care-plans:
   order: 3
-  title: Add-ons
+  title: Care plans
+  layout: cards
   items:
+    - name: Essential Care
+      price: from $79/mo
+      includes:
+        - Monitoring
+        - Backups
+        - Security updates
+        - Small edits each month
+    - name: Standard Care
+      price: from $149/mo
+      badge: Recommended
+      includes:
+        - More editing time
+        - Google profile updates
+        - Monthly report
+    - name: Growth Care
+      price: from $299/mo
+      includes:
+        - Even more editing time
+        - Local SEO
+        - Review automation
+        - Quarterly strategy call
+  note: 3-month minimum. Save 10% when paid yearly.
+
+growth-ai:
+  order: 4
+  title: Growth & AI services
+  layout: table
+  columns: [Service, Setup, Monthly]
+  items:
+    - name: Local SEO + AI search (GEO)
+      description: Help customers find you on Google, ChatGPT and Perplexity
+      setup: "—"
+      monthly: from $300/mo
+    - name: AI phone receptionist
+      description: Answers missed calls and texts you the details
+      setup: from $350
+      monthly: from $129/mo
+    - name: AI website chat assistant
+      setup: from $350
+      monthly: from $59/mo
+    - name: Review-request automation
+      setup: from $300
+      monthly: from $39/mo
+    - name: Workflow automation
+      description: Forms, CRM, reminders
+      setup: from $750
+      monthly: Custom
+
+add-ons:
+  order: 5
+  title: Add-ons & one-time services
+  layout: table
+  columns: [Service, Price]
+  items:
+    - name: Free mini digital audit
+      price: Free
+    - name: Full digital audit + written plan
+      price: from $350
+      priceNote: Credited toward your project
+    - name: Google Business Profile setup
+      price: Free with a website
     - name: Extra page
-      price: From $100
+      price: from $150
+    - name: Copywriting
+      price: from $100/page
+    - name: Logo refresh
+      price: from $400
+    - name: Move from Wix, Squarespace or GoDaddy
+      price: from $500
+    - name: Accessibility audit (WCAG 2.2 AA)
+      price: from $400
+    - name: Accessibility fixes
+      price: Quoted after audit
+    - name: Hourly work (outside a care plan)
+      price: from $85/hr
+    - name: Consulting & AI training
+      price: from $125/hr
     - name: Rush delivery
       price: +25%
-    - name: Extra revision
-      price: $100
