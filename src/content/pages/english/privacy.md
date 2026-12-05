@@ -1,7 +1,7 @@
 ---
 title: "Privacy Policy"
 description: "How we collect, use and protect your information."
-metaDescription: "How BeeKai Labs collects, uses and protects the information you share with us."
+metaDescription: "How BeeKai Labs collects, uses and protects the information you share through our contact and free preview forms, and the choices you have about it."
 date: 2026-12-03 # "Last updated" date shown under the banner. Change it whenever this policy changes.
 customPage: true # This page has its own route file in src/pages
 categories: []
