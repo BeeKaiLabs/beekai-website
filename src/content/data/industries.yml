@@ -1,15 +1,20 @@
 # Industries. This is the single source for the footer Industries column, the homepage
 # industry cards and detail blocks, the /industries pages and the contact form dropdown.
 #   id:        URL slug, for example /industries/beauty-wellness/
-#   icon:      Lucide icon name (https://lucide.dev/icons), written in PascalCase
+#   icon:      Lucide icon name (https://lucide.dev/icons), written in PascalCase. Fallback when there is no illustration
+#   illustration: illustrated SVG on the "Built for your industry" cards (src/assets/images/industries/<id>.svg)
 #   benefit:   one-line benefit shown on the homepage card
 #   problems:  common problems, shown on the industry page
-#   solutions: 4–6 tailored services, shown on the homepage block and the industry page
+#   solutions: 4–6 tailored services, shown on the homepage block and the industry page.
+#              `link` (optional) is a service page, linked on the industry page only, not on the homepage cards
 - id: beauty-wellness
   order: 1
   title: Beauty & Wellness
+  metaTitle: "Websites & Online Booking for Salons and Spas"
+  metaDescription: "Websites with online booking, deposits, reviews and AI receptionists for salons, spas, barbers and wellness studios in Syracuse, Central NY and Queens, NY."
   audience: Salons, spas and barbers
   icon: Scissors
+  illustration: /images/industries/beauty-wellness.svg
   benefit: Fill your calendar with online booking that works around the clock.
   problems:
     - Clients can only book by calling or sending a message
@@ -17,16 +22,21 @@
     - Calls go unanswered while you are with a client
     - Online listings show different hours and details
   solutions:
-    - Online booking with automatic confirmations and reminders
-    - Service menu with prices and a photo gallery
-    - Google and Yelp profile cleanup
-    - Automatic review requests after each visit
-    - AI phone booking assistant for calls you can't answer
+    - text: Online booking with automatic confirmations and reminders
+    - text: AI Phone Receptionist that books appointments when you can't answer
+      link: /services/ai-phone-receptionist-booking/
+    - text: Service menu with prices and a photo gallery
+    - text: Automatic Google review requests after each visit
+      link: /services/review-reputation-automation/
+    - text: Google, Yelp and Facebook listings that match everywhere
 - id: cafes-restaurants
   order: 2
   title: Cafés & Restaurants
+  metaTitle: "Restaurant & Café Websites, Online Ordering"
+  metaDescription: "Restaurant and café websites with menus, online ordering, reservations and Google profile updates for local spots in Syracuse, Central NY, Queens and NYC."
   audience: Cafés, coffee shops and restaurants
   icon: Coffee
+  illustration: /images/industries/cafes-restaurants.svg
   benefit: Put your menu, hours and events where hungry customers can find them.
   problems:
     - The menu only exists as a photo or a social media post
@@ -34,16 +44,21 @@
     - Events and specials are hard to find
     - Orders can only be placed by phone or in person
   solutions:
-    - Photo menu that is easy to update
-    - Online ordering with pickup and delivery options
-    - Events and specials page
-    - Google Business Profile and Maps listing cleanup
-    - Click-to-call, hours and directions on every page
+    - text: Online ordering with pickup and delivery options
+    - text: Photo menu you can update yourself
+    - text: Events and specials page
+    - text: AI Chat Assistant that answers questions about hours, menu and allergens
+      link: /services/ai-chat-assistant/
+    - text: Google Business Profile and Maps listing cleanup
+    - text: Click-to-call, hours and directions on every page
 - id: home-services
   order: 3
   title: Home Services
+  metaTitle: "Websites for Contractors & Home Services"
+  metaDescription: "Websites for HVAC, plumbing, cleaning and other home service pros, with click-to-call, request forms and local SEO in Syracuse, Central NY and Queens, NY."
   audience: HVAC, cleaning and contractors
   icon: Wrench
+  illustration: /images/industries/home-services.svg
   benefit: Turn local searches into service calls with click-to-call and request forms.
   problems:
     - Customers can't tell which areas you serve
@@ -51,17 +66,22 @@
     - There is no quick way to request service or a quote online
     - Licensing and insurance details are hard to find
   solutions:
-    - Click-to-call and request-service forms
-    - Service area section with a map
-    - Licensing and trust section
-    - Emergency call-to-action for urgent jobs
-    - Local SEO and Google Business Profile setup
-    - Automatic follow-ups and review requests
-- id: nonprofits-government
+    - text: AI Phone Receptionist that answers missed calls and books jobs
+      link: /services/ai-phone-receptionist-booking/
+    - text: Click-to-call and request-a-quote forms
+    - text: Automatic Google review requests and follow-ups
+      link: /services/review-reputation-automation/
+    - text: Service area section with a map
+    - text: Licensing, insurance and trust section
+    - text: Emergency call-to-action for urgent jobs
+- id: public-nonprofits
   order: 4
-  title: Nonprofits & Government
-  audience: Nonprofits and public organizations
+  title: Public & Nonprofits
+  metaTitle: "Accessible Nonprofit & Public Sector Websites"
+  metaDescription: "Accessible WCAG 2.2 AA websites, donation and event tools and automations for nonprofits, libraries and public organizations in Syracuse, CNY and NYC."
+  audience: Public and nonprofit organizations
   icon: Landmark
+  illustration: /images/industries/public-nonprofits.svg
   benefit: Share your mission clearly with an accessible website your team can update.
   problems:
     - The website is outdated and hard for staff to update
@@ -69,9 +89,10 @@
     - Donation and volunteer sign-ups are handled by hand
     - Accessibility requirements are not being met
   solutions:
-    - Programs and events pages
-    - Donation and volunteer forms
-    - Accessibility-focused design (WCAG)
-    - Form and email automation
-    - QA testing with a written report
-    - Training so your team can update the site
+    - text: Built and tested to WCAG 2.2 AA, with an accessibility statement page
+      link: /services/accessibility-audits-fixes/
+    - text: Programs and events pages your staff can update
+    - text: Donation and volunteer forms
+    - text: Form and email automation
+    - text: QA testing with a written report
+    - text: Formal quotes that fit your procurement process, with nonprofit discounts

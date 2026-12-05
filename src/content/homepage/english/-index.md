@@ -1,11 +1,13 @@
 ---
 title: "Home"
-metaTitle: "BeeKai Labs"
-metaDescription: "Websites, AI and automation for small businesses, nonprofits and public organizations. Serving Central New York, NYC and remote clients nationwide."
+disableTagline: true
+metaTitle: "BeeKai Labs | Web Design & AI in Syracuse & Queens, NY"
+metaDescription: "Websites, AI tools and automation for small businesses and nonprofits in Syracuse, Central New York, Queens and NYC. Clear prices and a free homepage preview."
 
 # Homepage-only overrides of the section defaults in src/content/sections/english/
+# Section backgrounds alternate: What we do (light) · Portfolio · Built for your industry (dark)
+# · Why work with us (light) · How we work (dark, its default)
 industryDetailsSection:
   solutionsLimit: 4 # Keep the homepage short; the industry pages list everything
-processSection:
-  appearance: "light" # The section above ("Why work with us") is dark, so this one is light here
+  appearance: "dark"
 ---

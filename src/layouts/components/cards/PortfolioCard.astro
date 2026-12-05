@@ -76,7 +76,7 @@ const statusClass = {
 }[data.status];
 
 const linkClass =
-  "font-secondary text-dark hover:text-accent-hover inline-flex items-center gap-2 text-sm uppercase";
+  "font-secondary text-dark hover:text-accent-text inline-flex items-center gap-2 text-sm uppercase";
 ---
 
 <article
@@ -147,7 +147,7 @@ const linkClass =
     </div>
 
     <Heading class={featured ? "text-h4-sm md:text-h4" : "text-h5"}>
-      <a href={slug} class="hover:text-accent-hover">{data.title}</a>
+      <a href={slug} class="hover:text-accent-text">{data.title}</a>
     </Heading>
 
     {

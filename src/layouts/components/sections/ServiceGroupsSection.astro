@@ -5,6 +5,7 @@ import { getSectionContent } from "@/lib/contentParser.astro";
 import { getServiceGroups, getServices } from "@/lib/utils/siteData";
 import type { serviceGroupsSectionSchema } from "@/sections.schema";
 import FeatureCard from "@/components/cards/FeatureCard.astro";
+import CustomButton from "@/components/CustomButton.astro";
 
 type ServiceGroupsContent = NonNullable<
   z.infer<typeof serviceGroupsSectionSchema>
@@ -18,7 +19,8 @@ const {
   enable = true,
   jumpMenuLabel = "Jump to a service group",
   learnMoreLabel = "Learn more",
-  comingSoonLabel = "Coming soon",
+  featured,
+  roadmap,
 } = await getSectionContent<ServiceGroupsContent>(
   "service-groups-section",
   Astro.props.content,
@@ -39,6 +41,56 @@ if (!enable) {
 
 <section id="service-groups">
   <div class="container space-y-20 md:space-y-28">
+    {
+      featured && (
+        <aside
+          aria-labelledby="featured-service-title"
+          class="bg-theme-darker text-light border-accent relative overflow-hidden border-t-4 p-8 md:p-12">
+          <div
+            class="accent-glow start-auto -end-40 -bottom-64 translate-x-0"
+            aria-hidden="true"
+          />
+          <div class="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+            <div class="max-w-3xl space-y-5">
+              {featured.label && (
+                <span class="status-badge status-badge-live">
+                  {featured.label}
+                </span>
+              )}
+              <h2
+                id="featured-service-title"
+                class="text-h3-sm md:text-h3 text-light text-balance">
+                {featured.title}
+              </h2>
+              <p class="text-lg opacity-80">{featured.text}</p>
+              {featured.price && (
+                <p class="font-secondary text-accent-light text-h6 font-semibold">
+                  {featured.price}
+                </p>
+              )}
+            </div>
+            {featured.buttons.length > 0 && (
+              <div class="flex flex-col gap-4 sm:flex-row lg:flex-col">
+                {featured.buttons.map((button, index) => (
+                  <CustomButton
+                    hoverEffect="creative-fill"
+                    {...(button as any)}
+                    variant={index === 0 ? undefined : "outline"}
+                    class:list={[
+                      "text-center",
+                      index === 0
+                        ? "btn-accent effect-color-light"
+                        : "btn-outline-light effect-color-accent",
+                    ]}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+      )
+    }
+
     <nav aria-label={jumpMenuLabel}>
       <ul class="flex flex-wrap justify-center gap-3">
         {
@@ -57,7 +109,7 @@ if (!enable) {
       groups.map((group) => (
         <div id={group.id} class="scroll-mt-32 space-y-10">
           <div class="flex max-w-3xl flex-col gap-5">
-            <p class="font-secondary text-accent-hover flex items-center gap-3 text-sm uppercase">
+            <p class="font-secondary text-accent-text flex items-center gap-3 text-sm uppercase">
               <Icons
                 icon={group.data.icon as any}
                 class="size-5"
@@ -69,31 +121,31 @@ if (!enable) {
             <p class="text-lg opacity-80">{group.data.intro}</p>
           </div>
           <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {group.services.map((service) => {
-              const isAvailable = service.data.status === "available";
-              return (
-                <li>
-                  <FeatureCard
-                    title={service.data.title}
-                    description={service.data.summary}
-                    note={service.data.priceNote}
-                    badge={isAvailable ? undefined : comingSoonLabel}
-                    class={isAvailable ? "" : "bg-theme-light"}
-                    link={
-                      isAvailable
-                        ? {
-                            label: learnMoreLabel,
-                            url: `/services/${service.id}/`,
-                          }
-                        : undefined
-                    }
-                  />
-                </li>
-              );
-            })}
+            {group.services.map((service) => (
+              <li>
+                <FeatureCard
+                  title={service.data.title}
+                  description={service.data.cardText || service.data.summary}
+                  note={service.data.priceNote}
+                  badge={service.data.badge}
+                  link={{
+                    label: learnMoreLabel,
+                    url: `/services/${service.id}/`,
+                  }}
+                />
+              </li>
+            ))}
           </ul>
         </div>
       ))
+    }
+
+    {
+      roadmap && (
+        <p class="border-border-light border-t pt-10 text-center text-lg">
+          {roadmap}
+        </p>
+      )
     }
   </div>
 </section>

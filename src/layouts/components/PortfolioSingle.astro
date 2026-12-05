@@ -51,8 +51,12 @@ const screenshotFiles = import.meta.glob(
 );
 const hasFile = (path?: string) =>
   !!path && !!screenshotFiles[`/src/assets/${path.replace(/^\/+/, "")}`];
-const desktopScreenshot = hasFile(data.coverImage) ? data.coverImage : undefined;
-const mobileScreenshot = hasFile(data.mobileImage) ? data.mobileImage : undefined;
+const desktopScreenshot = hasFile(data.coverImage)
+  ? data.coverImage
+  : undefined;
+const mobileScreenshot = hasFile(data.mobileImage)
+  ? data.mobileImage
+  : undefined;
 
 // The card's photo cover (laptop + phone), shown large under the header.
 // Without the file, the page keeps the screenshots in the browser and phone frames below.
@@ -81,7 +85,7 @@ const details = [
   {
     data.liveUrl && (
       <CustomButton
-        label={t("common.viewLiveSite")}
+        label={`${t("common.viewLiveSite")}<span class="sr-only"> (${t("common.opensInNewTab")})</span>`}
         url={data.liveUrl}
         hoverEffect="creative-fill"
         class="btn-accent effect-color-light"
@@ -107,42 +111,44 @@ const details = [
         />
       </div>
     </section>
-  ) : desktopScreenshot && (
-    <section>
-      <div class="container">
-        <div class="bg-theme-darker flex flex-col items-end justify-center gap-8 p-6 md:flex-row md:p-10">
-          <div class="w-full border border-white/15 md:w-3/4">
-            <div
-              class="flex gap-1.5 bg-white/10 px-3 py-2.5"
-              aria-hidden="true">
-              <span class="size-2 rounded-full bg-white/40" />
-              <span class="size-2 rounded-full bg-white/40" />
-              <span class="size-2 rounded-full bg-white/40" />
-            </div>
-            <OptimizedImage
-              src={desktopScreenshot}
-              alt={`${t("common.desktopScreenshot")} ${data.title}`}
-              width={1440}
-              height={900}
-              loading="eager"
-              class="w-full"
-            />
-          </div>
-          {mobileScreenshot && (
-            <div class="w-1/2 border-4 border-white/15 md:w-1/5">
+  ) : (
+    desktopScreenshot && (
+      <section>
+        <div class="container">
+          <div class="bg-theme-darker flex flex-col items-end justify-center gap-8 p-6 md:flex-row md:p-10">
+            <div class="w-full border border-white/15 md:w-3/4">
+              <div
+                class="flex gap-1.5 bg-white/10 px-3 py-2.5"
+                aria-hidden="true">
+                <span class="size-2 rounded-full bg-white/40" />
+                <span class="size-2 rounded-full bg-white/40" />
+                <span class="size-2 rounded-full bg-white/40" />
+              </div>
               <OptimizedImage
-                src={mobileScreenshot}
-                alt={`${t("common.mobileScreenshot")} ${data.title}`}
-                width={390}
-                height={844}
-                loading="lazy"
+                src={desktopScreenshot}
+                alt={`${t("common.desktopScreenshot")} ${data.title}`}
+                width={1440}
+                height={900}
+                loading="eager"
                 class="w-full"
               />
             </div>
-          )}
+            {mobileScreenshot && (
+              <div class="w-1/2 border-4 border-white/15 md:w-1/5">
+                <OptimizedImage
+                  src={mobileScreenshot}
+                  alt={`${t("common.mobileScreenshot")} ${data.title}`}
+                  width={390}
+                  height={844}
+                  loading="lazy"
+                  class="w-full"
+                />
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    )
   )
 }
 
@@ -174,7 +180,7 @@ const details = [
               <dt class="text-sm opacity-80">{t("common.industryLabel")}</dt>
               <dd class="font-secondary text-dark font-semibold">
                 <a
-                  class="hover:text-accent-hover underline underline-offset-4"
+                  class="hover:text-accent-text underline underline-offset-4"
                   href={getLocaleUrlCTM(
                     `/industries/${industry.id}/`,
                     Astro.currentLocale,
@@ -191,18 +197,14 @@ const details = [
               <dt class="text-sm opacity-80">{t("common.servicesLabel")}</dt>
               {services.map((service) => (
                 <dd class="font-secondary text-dark font-semibold">
-                  {service.data.status === "available" ? (
-                    <a
-                      class="hover:text-accent-hover underline underline-offset-4"
-                      href={getLocaleUrlCTM(
-                        `/services/${service.id}/`,
-                        Astro.currentLocale,
-                      )}>
-                      {service.data.title}
-                    </a>
-                  ) : (
-                    service.data.title
-                  )}
+                  <a
+                    class="hover:text-accent-text underline underline-offset-4"
+                    href={getLocaleUrlCTM(
+                      `/services/${service.id}/`,
+                      Astro.currentLocale,
+                    )}>
+                    {service.data.title}
+                  </a>
                 </dd>
               ))}
             </div>

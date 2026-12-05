@@ -1,0 +1,94 @@
+---
+// Extra block on a service page (`sections` in src/content/data/services.yml):
+//   callout  highlighted box (brand accent)
+//   note     neutral box with an info icon, for promises and disclaimers
+//   cards    a row of cards with an optional line underneath
+import Icons from "@/helpers/Icons.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+
+type Props = {
+  block: {
+    type: "callout" | "note" | "cards";
+    title: string;
+    text?: string;
+    note?: string;
+    items: {
+      title: string;
+      text: string;
+      label?: string;
+      badge?: string;
+      highlight?: boolean;
+    }[];
+  };
+};
+
+const { block } = Astro.props;
+const { type, title, text, note, items } = block;
+---
+
+{
+  type === "callout" && (
+    <div class="bg-accent-soft border-accent text-dark border-s-4 p-8 md:p-10">
+      <div class="max-w-3xl space-y-4">
+        <h2 class="text-h4-sm md:text-h4">{title}</h2>
+        {text && (
+          <p
+            class="text-lg [&_strong]:font-semibold"
+            set:html={markdownify(text)}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
+{
+  type === "note" && (
+    <div class="border-dark/20 flex flex-col gap-4 border p-8 sm:flex-row sm:gap-6 md:p-10">
+      <Icons
+        icon="Info"
+        class="text-accent-hover size-7 shrink-0"
+        aria-hidden="true"
+      />
+      <div class="max-w-3xl space-y-3">
+        <h2 class="text-h5">{title}</h2>
+        {text && <p set:html={markdownify(text)} />}
+      </div>
+    </div>
+  )
+}
+
+{
+  type === "cards" && (
+    <div class="space-y-8">
+      <h2 class="section-title">{title}</h2>
+      <ul
+        class:list={[
+          "grid grid-cols-1 gap-6",
+          items.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2",
+        ]}>
+        {items.map((item) => (
+          <li
+            class:list={[
+              "bg-theme-light flex flex-col gap-3 border p-8",
+              item.highlight ? "border-accent" : "border-transparent",
+            ]}>
+            {item.badge && (
+              <span class="status-badge status-badge-live self-start">
+                {item.badge}
+              </span>
+            )}
+            {item.label && (
+              <p class="font-secondary text-accent-text text-sm font-semibold uppercase">
+                {item.label}
+              </p>
+            )}
+            <h3 class="text-h5">{item.title}</h3>
+            <p set:html={markdownify(item.text)} />
+          </li>
+        ))}
+      </ul>
+      {note && <p class="text-dark text-lg font-medium">{note}</p>}
+    </div>
+  )
+}

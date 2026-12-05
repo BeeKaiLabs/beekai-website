@@ -9,7 +9,11 @@ import { markdownify } from "@/lib/utils/textConverter";
 import { filteredEnabled } from "@/lib/utils/filteredEnabled";
 import { splitProtectedText } from "@/lib/utils/splitProtectedText";
 import { getLocaleUrlCTM, useTranslations } from "@/lib/utils/i18nUtils";
-import { getIndustries, getServiceGroups } from "@/lib/utils/siteData";
+import {
+  getIndustries,
+  getServiceGroups,
+  getServices,
+} from "@/lib/utils/siteData";
 
 const t = await useTranslations(Astro.currentLocale as string);
 
@@ -27,16 +31,26 @@ const copyrightText = splitProtectedText(
 ).join(" / ");
 
 const serviceGroups = await getServiceGroups();
+// Services marked `inMenu: true` in services.yml are listed after the groups
+const menuServices = (await getServices()).filter(
+  (service) => service.data.inMenu,
+);
 const industries = await getIndustries();
 
 // Link columns: Services and Industries come from the data files, Company from the menu file
 const columns = [
   {
     title: t("footer.servicesTitle"),
-    links: serviceGroups.map((group) => ({
-      name: group.data.title,
-      url: `/services/#${group.id}`,
-    })),
+    links: [
+      ...serviceGroups.map((group) => ({
+        name: group.data.title,
+        url: `/services/#${group.id}`,
+      })),
+      ...menuServices.map((service) => ({
+        name: service.data.title,
+        url: `/services/${service.id}/`,
+      })),
+    ],
   },
   {
     title: t("footer.industriesTitle"),
@@ -52,7 +66,7 @@ const columns = [
 ];
 
 const legalLinks = filteredEnabled(t("footerLegal") as NavigationLink[]);
-const socialLinks = social.main.filter((item) => item.enable);
+const socialLinks = social.main.filter((item) => item.enable && item.url);
 ---
 
 <footer class:list={["text-light bg-theme-darker", !footerSpaceTop && "mt-0"]}>
@@ -63,22 +77,29 @@ const socialLinks = social.main.filter((item) => item.enable);
         <Logo />
         {
           description && (
-            <p class="max-w-sm opacity-80" set:html={markdownify(description)} />
+            <p
+              class="max-w-sm opacity-80"
+              set:html={markdownify(description)}
+            />
           )
         }
         <ul
           class="prose-a:hover:text-accent space-y-1 text-sm"
           aria-label={t("footer.contactTitle")}>
-          {/* Email and phone disabled for now. To restore them, uncomment these two lines,
+          {
+            /* Email and phone disabled for now. To restore them, uncomment these two lines,
               the `ready` import and `email, phone` in contactInfo above.
           {ready(email) && <li set:html={markdownify(email)} />}
           {ready(phone) && <li set:html={markdownify(phone)} />}
-          */}
+          */
+          }
           {
             (footerServiceArea || serviceArea) && (
               <li>
                 <span class="sr-only">{t("footer.serviceAreaLabel")}: </span>
-                <span set:html={markdownify(footerServiceArea || serviceArea)} />
+                <span
+                  set:html={markdownify(footerServiceArea || serviceArea)}
+                />
               </li>
             )
           }
@@ -107,7 +128,11 @@ const socialLinks = social.main.filter((item) => item.enable);
                 <li>
                   <a
                     href={getLocaleUrlCTM(link.url || "/", Astro.currentLocale)}
-                    class="text-light/70 hover:text-accent">
+                    class:list={[
+                      (link as NavigationLink).highlight
+                        ? "text-accent hover:text-light font-medium"
+                        : "text-light/70 hover:text-accent",
+                    ]}>
                     {link.name}
                   </a>
                 </li>

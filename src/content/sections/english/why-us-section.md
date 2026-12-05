@@ -3,14 +3,17 @@
 enable: true
 eyebrow: "Why us"
 title: "Why work with us"
-description: "You work directly with the engineers who build your site. We test everything before it goes live, and we stay around after launch."
+description: "BeeKai Labs is a two-person web design, AI and automation studio serving Syracuse & Central New York and Queens & New York City. You work directly with the engineers who build your site. We test everything before it goes live, and we stay around after launch."
 limit: 4 # Number of items shown, taken from the top of why-us.yml
 
-# Personal note under the text
+# Team note under the text. `images` shows several avatars side by side (src/assets/images);
+# a single `image` also works.
 founder:
   enable: true
-  name: "Kai (Kazbek)"
-  role: "Co-Founder · Software Engineer"
-  text: "8+ years building web apps, with a QA automation background. Every site is tested across devices before launch."
-  image: "/images/founder.jpg" # Add the photo at src/assets/images/founder.jpg. A placeholder circle shows until then.
+  name: "Bee & Kai"
+  role: "Co-Founders · Software Engineers"
+  text: "Two software engineers with backgrounds in full-stack development, UI design, Quality Assurance automation, AI and digital marketing. We design, build and test every site ourselves, in our lab, er, hive, here in New York."
+  images:
+    - "/images/team/bee.svg"
+    - "/images/team/kai.svg"
 ---

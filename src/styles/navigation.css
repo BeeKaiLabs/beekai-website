@@ -18,6 +18,11 @@
     @apply bg-transparent;
   }
 
+  /* Dark navbar on pages without a dark page header at the top (e.g. Free Preview) */
+  &.has-solid-background {
+    @apply bg-theme-darker;
+  }
+
   /* Sticky Animation On Fixed Header */
   &.scroll-down.has-sticky-behavior:not(.has-dark-background),
   &.scroll-up.has-sticky-behavior:not(.has-dark-background) {
@@ -155,6 +160,27 @@
 
     .nav-dropdown-list .nav-dropdown > .nav-toggle {
       @apply border-s border-transparent;
+    }
+
+    /* Services list in the mobile menu: a real button opens it; closed lists use the `hidden` attribute */
+    [data-submenu-toggle] {
+      @apply justify-between text-start;
+
+      &[aria-expanded="true"] {
+        @apply !text-accent;
+
+        .nav-toggle-icon {
+          @apply rotate-180;
+        }
+      }
+    }
+
+    .nav-submenu {
+      @apply border-border-dark mt-1 space-y-1 border-s ps-5 text-sm;
+
+      .nav-dropdown-link {
+        @apply !ps-4 py-2;
+      }
     }
 
     .nav-dropdown-list,

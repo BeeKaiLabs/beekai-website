@@ -173,7 +173,7 @@ export const formspreeSubmit = async (
     formReset(form);
   } catch (error) {
     setMessage(
-      error + "! Please try again later or contact us by email.",
+      error + "! Please try again in a few minutes.",
       false,
       false,
       form,
@@ -218,7 +218,7 @@ export const netlifySubmit = async (
     const timedOut = (error as Error).name === "AbortError";
     setMessage(
       timedOut
-        ? "The request took too long. Please try again, or contact us by email."
+        ? "The request took too long. Please try again in a few minutes."
         : "default", // The form's own error message
       false,
       false,

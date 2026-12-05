@@ -1,5 +1,6 @@
 ---
 title: "Northside Heating & Air"
+metaDescription: "Concept: a fast, mobile-first website for a Central New York HVAC company, with tap-to-call, same-day booking and Google reviews right up front."
 client: "Northside Heating & Air"
 location: "Central New York"
 weight: 4

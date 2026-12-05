@@ -1,43 +1,52 @@
 # "Why work with us" items, shown on the homepage. The homepage shows the first
 # `limit` items by `order` (see src/content/sections/english/why-us-section.md).
-# `icon` is a Lucide icon name (https://lucide.dev/icons), written in PascalCase.
+# `icon` is a Lucide icon name (https://lucide.dev/icons), written in PascalCase. Fallback when there is no illustration.
+# `illustration` is the illustrated SVG on the cards (src/assets/images/why-us/<id>.svg).
 - id: qa-tested
   order: 1
   title: QA-tested before launch
-  description: Every site is tested across devices and browsers.
+  description: "Every site is tested on phones, browsers and screen readers, with a written report."
   icon: ShieldCheck
+  illustration: /images/why-us/qa-tested.svg
 - id: one-team
   order: 2
   title: One team for everything
-  description: Web, AI, automation and SEO, no juggling vendors.
+  description: "Web, AI, automation, SEO and accessibility, with no juggling vendors."
   icon: Users
+  illustration: /images/why-us/one-team.svg
 - id: you-own-it
   order: 3
   title: You own your website
-  description: No platform lock-in or surprise fees.
+  description: "Your domain, content and accounts are always in your name. No platform lock-in."
   icon: KeyRound
-- id: local-friendly
-  order: 4
-  title: Local & friendly
-  description: Real people in New York who answer your calls.
-  icon: Handshake
-- id: clear-pricing
-  order: 5
-  title: Clear pricing & honest reporting
-  description: You always know what you're paying for.
-  icon: ReceiptText
-- id: responsible-ai
-  order: 6
-  title: Practical, responsible AI
-  description: Tools that help, used safely.
-  icon: Sparkles
+  illustration: /images/why-us/you-own-it.svg
 - id: fast-turnaround
-  order: 7
-  title: Fast turnaround
-  description: See a preview of your new site before you commit.
+  order: 4
+  title: See it before you pay
+  description: "We design a free preview of your new homepage before you commit."
   icon: Rocket
+  illustration: /images/why-us/fast-turnaround.svg
+- id: local-friendly
+  order: 5
+  title: Local & friendly
+  description: "Real people serving Syracuse, Central NY, Queens and NYC. We reply within 1 business day."
+  icon: Handshake
+  illustration: /images/why-us/local-friendly.svg
+- id: clear-pricing
+  order: 6
+  title: Clear pricing
+  description: "Honest price ranges, then a fixed quote before any work starts."
+  icon: ReceiptText
+  illustration: /images/why-us/clear-pricing.svg
+- id: responsible-ai
+  order: 7
+  title: Practical, responsible AI
+  description: "AI tools that save real time, set up safely, and your customers always know when they're talking to AI."
+  icon: Sparkles
+  illustration: /images/why-us/responsible-ai.svg
 - id: built-for-your-industry
   order: 8
   title: Built for your industry
-  description: Layouts and features made for salons, cafés, home services and nonprofits.
+  description: "Layouts and features made for salons, cafés, home services, public and nonprofit organizations."
   icon: LayoutTemplate
+  illustration: /images/why-us/built-for-your-industry.svg

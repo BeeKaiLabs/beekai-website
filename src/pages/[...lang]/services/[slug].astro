@@ -1,21 +1,29 @@
 ---
+import { areaServed, businessRef } from "@/lib/utils/business";
 import Base from "@/layouts/Base.astro";
 import Icons from "@/helpers/Icons.astro";
-import { generatePaths, useTranslations } from "@/lib/utils/i18nUtils";
+import {
+  generatePaths,
+  getLocaleUrlCTM,
+  useTranslations,
+} from "@/lib/utils/i18nUtils";
+import { getEntryCTM } from "@/lib/contentParser.astro";
 import { getServiceGroups, getServices } from "@/lib/utils/siteData";
+import { markdownify, plainify } from "@/lib/utils/textConverter";
+import config from ".astro/config.generated.json";
 import CustomButton from "@/components/CustomButton.astro";
+import FeatureCard from "@/components/cards/FeatureCard.astro";
+import PortfolioCard from "@/components/cards/PortfolioCard.astro";
 import PageHeader from "@/components/widgets/PageHeader.astro";
+import ServiceBlock from "@/components/widgets/ServiceBlock.astro";
 import FaqSection from "@/components/sections/FaqSection.astro";
 import ProcessSection from "@/components/sections/ProcessSection.astro";
 import CallToAction from "@/components/sections/CallToAction.astro";
 
-// One page per available service in src/content/data/services.yml.
-// Coming-soon services have no detail page.
+// One page per service in src/content/data/services.yml (copy: services-content.md)
 export async function getStaticPaths() {
   const groups = await getServiceGroups();
-  const services = (await getServices()).filter(
-    (service) => service.data.status === "available",
-  );
+  const services = await getServices();
 
   return generatePaths().flatMap(({ params }) =>
     services.map((service) => ({
@@ -23,22 +31,92 @@ export async function getStaticPaths() {
       props: {
         service,
         group: groups.find((group) => group.id === service.data.group),
+        related: service.data.related
+          .map((id) => services.find((item) => item.id === id))
+          .filter((item) => item !== undefined),
       },
     })),
   );
 }
 
-const { service, group } = Astro.props;
-const { title, summary, includes, whoFor, priceNote } = service.data;
+const { service, group, related } = Astro.props;
+const {
+  title,
+  summary,
+  metaTitle,
+  metaDescription,
+  intro,
+  includesTitle,
+  includes,
+  whoFor,
+  price,
+  sections,
+  faq,
+  example,
+} = service.data;
 
 const t = await useTranslations(Astro.currentLocale as string);
+
+const sectionsAt = (placement: string) =>
+  sections.filter((section) => section.placement === placement);
+
+// "See an example": a project from src/content/portfolio
+const exampleProject = example
+  ? await getEntryCTM("portfolio", example, Astro.currentLocale)
+  : undefined;
+
+// Structured data: the service, and an FAQPage for the FAQs shown on this page
+const pageUrl = new URL(
+  getLocaleUrlCTM(`/services/${service.id}/`, Astro.currentLocale),
+  Astro.site,
+).href;
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: title,
+    description: summary,
+    serviceType: title,
+    category: group?.data.fullTitle,
+    url: pageUrl,
+    provider: businessRef(Astro.site!),
+    areaServed,
+  },
+  ...(faq.length > 0
+    ? [
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: plainify(item.answer).trim(),
+            },
+          })),
+        },
+      ]
+    : []),
+];
+
+const [priceMain, ...priceDetails] = price;
 ---
 
 <Base
   title={title}
-  description={summary}
+  metaTitle={metaTitle}
+  metaDescription={metaDescription}
+  disableTagline={true}
   headerPosition="fixed"
   hasHeaderDarkBackground={true}>
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(structuredData)}
+  />
+
+  <!-- 1. Category label, H1 and summary -->
   <PageHeader
     eyebrow={group?.data.fullTitle}
     title={title}
@@ -46,7 +124,7 @@ const t = await useTranslations(Astro.currentLocale as string);
     <div class="flex flex-wrap items-center justify-center gap-4">
       <CustomButton
         label={t("navigation.buttonLabel")}
-        url="/contact/"
+        url="/free-preview/"
         hoverEffect="creative-fill"
         class="btn-accent effect-color-light"
       />
@@ -64,55 +142,165 @@ const t = await useTranslations(Astro.currentLocale as string);
     </div>
   </PageHeader>
 
-  {
-    (includes.length > 0 || whoFor) && (
-      <section>
-        <div class="container">
-          <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            {includes.length > 0 && (
-              <div class="bg-theme-light space-y-6 p-8 md:p-10">
-                <h2 class="text-h4-sm md:text-h4">
-                  {t("common.includedTitle")}
-                </h2>
-                <ul class="space-y-3">
-                  {includes.map((item) => (
-                    <li class="flex items-start gap-3">
+  <section>
+    <div class="container space-y-16 md:space-y-20">
+      <!-- 2. Intro -->
+      <p
+        class="text-dark mx-auto max-w-3xl text-center text-xl leading-relaxed text-balance">
+        {intro}
+      </p>
+
+      {sectionsAt("afterIntro").map((block) => <ServiceBlock block={block} />)}
+
+      <!-- 3–5. What's included, who it's for, price and timeline -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {
+          includes.length > 0 && (
+            <div
+              class:list={[
+                "bg-theme-light space-y-6 p-8 md:p-10",
+                whoFor || price.length > 0 ? "lg:col-span-7" : "lg:col-span-12",
+              ]}>
+              <h2 class="text-h4-sm md:text-h4">
+                {includesTitle || t("common.includedTitle")}
+              </h2>
+              <ul class="space-y-3">
+                {includes.map((item) => {
+                  const text = typeof item === "string" ? item : item.text;
+                  const highlight = typeof item !== "string" && item.highlight;
+                  return (
+                    <li
+                      class:list={[
+                        "flex items-start gap-3",
+                        highlight &&
+                          "bg-accent-soft border-accent text-dark -mx-4 border-s-4 px-4 py-3 [&_a]:underline [&_a]:underline-offset-2",
+                      ]}>
                       <Icons
-                        icon="Check"
+                        icon={highlight ? "Accessibility" : "Check"}
                         class="text-accent-hover mt-1 size-5 shrink-0"
                         aria-hidden="true"
                       />
-                      <span>{item}</span>
+                      <span set:html={markdownify(text)} />
                     </li>
-                  ))}
-                </ul>
-                {priceNote && (
-                  <p class="font-secondary text-dark font-semibold">
-                    {priceNote}
+                  );
+                })}
+              </ul>
+            </div>
+          )
+        }
+        {
+          (whoFor || price.length > 0) && (
+            <div
+              class:list={[
+                "grid gap-8",
+                includes.length > 0 ? "lg:col-span-5" : "lg:col-span-12",
+              ]}>
+              {whoFor && (
+                <div class="border-border-light space-y-4 border p-8 md:p-10">
+                  <h2 class="text-h4-sm md:text-h4">
+                    {t("common.whoForTitle")}
+                  </h2>
+                  <p class="text-lg">{whoFor}</p>
+                </div>
+              )}
+              {priceMain && (
+                <div class="border-accent space-y-4 border p-8 md:p-10">
+                  <h2 class="text-h4-sm md:text-h4">
+                    {t("common.priceTimelineTitle")}
+                  </h2>
+                  <p
+                    class="font-secondary text-dark text-h5 font-semibold [&_a]:underline"
+                    set:html={markdownify(priceMain)}
+                  />
+                  {priceDetails.length > 0 && (
+                    <ul class="space-y-2">
+                      {priceDetails.map((line) => (
+                        <li class="flex items-start gap-3">
+                          <Icons
+                            icon="Dot"
+                            class="text-accent-hover mt-0.5 size-5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span
+                            class="[&_a]:text-dark [&_a]:underline [&_a]:underline-offset-2"
+                            set:html={markdownify(line)}
+                          />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p class="text-sm">
+                    <a
+                      href={getLocaleUrlCTM("/pricing/", Astro.currentLocale)}
+                      class="text-dark hover:text-accent-text underline underline-offset-2">
+                      {t("common.seeAllPricing")}
+                    </a>
                   </p>
-                )}
-              </div>
-            )}
-            {whoFor && (
-              <div class="border-border-light space-y-6 border p-8 md:p-10">
-                <h2 class="text-h4-sm md:text-h4">
-                  {t("common.whoForTitle")}
-                </h2>
-                <p class="text-lg">{whoFor}</p>
-                {priceNote && includes.length === 0 && (
-                  <p class="font-secondary text-dark font-semibold">
-                    {priceNote}
-                  </p>
-                )}
-              </div>
-            )}
+                </div>
+              )}
+            </div>
+          )
+        }
+      </div>
+
+      {
+        sectionsAt("afterIncludes").map((block) => (
+          <ServiceBlock block={block} />
+        ))
+      }
+      {sectionsAt("afterPrice").map((block) => <ServiceBlock block={block} />)}
+    </div>
+  </section>
+
+  <!-- 7. This service's FAQ -->
+  <FaqSection items={faq} />
+
+  <!-- 8. See an example -->
+  {
+    exampleProject && (
+      <section>
+        <div class="container">
+          <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div class="space-y-4 lg:col-span-5">
+              <h2 class="section-title">{t("common.exampleTitle")}</h2>
+              <p class="text-lg opacity-80">{exampleProject.data.summary}</p>
+            </div>
+            <div class="lg:col-span-7">
+              <PortfolioCard content={exampleProject} />
+            </div>
           </div>
         </div>
       </section>
     )
   }
 
+  <!-- 9. Related services -->
+  {
+    related.length > 0 && (
+      <section>
+        <div class="container space-y-10">
+          <h2 class="section-title">{t("common.relatedServicesTitle")}</h2>
+          <ul class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <li>
+                <FeatureCard
+                  title={item.data.title}
+                  description={item.data.cardText || item.data.summary}
+                  note={item.data.priceNote}
+                  link={{
+                    label: t("common.learnMore"),
+                    url: `/services/${item.id}/`,
+                  }}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 10. How we work + CTA -->
   <ProcessSection />
-  <FaqSection items={group?.data.faq || []} />
   <CallToAction />
 </Base>

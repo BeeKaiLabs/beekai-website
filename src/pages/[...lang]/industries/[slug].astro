@@ -2,7 +2,11 @@
 import Base from "@/layouts/Base.astro";
 import Icons from "@/helpers/Icons.astro";
 import config from ".astro/config.generated.json";
-import { generatePaths, useTranslations } from "@/lib/utils/i18nUtils";
+import {
+  generatePaths,
+  getLocaleUrlCTM,
+  useTranslations,
+} from "@/lib/utils/i18nUtils";
 import { getCollectionCTM } from "@/lib/contentParser.astro";
 import { getIndustries } from "@/lib/utils/siteData";
 import CustomButton from "@/components/CustomButton.astro";
@@ -40,12 +44,14 @@ const projects = (
 <Base
   title={title}
   description={benefit}
+  metaTitle={industry.data.metaTitle}
+  metaDescription={industry.data.metaDescription}
   headerPosition="fixed"
   hasHeaderDarkBackground={true}>
   <PageHeader eyebrow={audience} title={title} description={benefit}>
     <CustomButton
       label={t("navigation.buttonLabel")}
-      url="/contact/"
+      url="/free-preview/"
       hoverEffect="creative-fill"
       class="btn-accent effect-color-light"
     />
@@ -82,7 +88,15 @@ const projects = (
                     class="text-accent-hover mt-1 size-5 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>{solution}</span>
+                  {solution.link ? (
+                    <a
+                      href={getLocaleUrlCTM(solution.link, Astro.currentLocale)}
+                      class="text-dark hover:text-accent-text underline underline-offset-4">
+                      {solution.text}
+                    </a>
+                  ) : (
+                    <span>{solution.text}</span>
+                  )}
                 </li>
               ))
             }

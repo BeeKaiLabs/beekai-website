@@ -14,3 +14,16 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Renamed industry page (Dec 2026): /industries/nonprofits-government/ -> /industries/public-nonprofits/
+[[redirects]]
+  from = "/industries/nonprofits-government/*"
+  to = "/industries/public-nonprofits/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/industries/nonprofits-government"
+  to = "/industries/public-nonprofits/"
+  status = 301
+  force = true

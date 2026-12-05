@@ -7,7 +7,7 @@ titleSize: "display-3" # Options: "display-1" | "display-2" | "display-3" (use a
 # Exception: on lg (1024-1279px) the text column is narrower than "AI & Automation", so it may break after "AI &".
 # On phones the words wrap naturally.
 title: '<span class="block"><span class="md:whitespace-nowrap">Websites,</span> <span class="md:whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap">AI&nbsp;& Automation</span></span><span class="text-outline-accent block"><span class="md:whitespace-nowrap">Built for</span> <span class="md:whitespace-nowrap">Your Business.</span></span>'
-description: "We design, build and connect your website to the tools you already use, so small businesses, nonprofits and public organizations can grow with less busywork. We’ll be the busy bees."
+description: "We design, build and connect your website to the tools you already use, so small businesses, public and nonprofit organizations in Syracuse, Central New York, Queens and New York City can grow with less busywork. We’ll be the busy bees."
 
 button:
   # Refer to sharedButton in src/sections.schema.ts for all options.
