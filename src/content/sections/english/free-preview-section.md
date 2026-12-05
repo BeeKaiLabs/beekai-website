@@ -14,19 +14,29 @@ secondaryNote: "No contracts, no pressure.<br>Just a sneak peek at what's possib
 # Check config.toml for the form provider settings
 form:
   formName: "free-preview" # Netlify form name: submissions arrive separately from "contact"
-  # {name} is replaced with the Name field when the form is sent
-  emailSubject: "New free preview request from {name}"
+  # {business} and {name} are replaced with what was typed in those fields when the form is sent
+  emailSubject: "New free preview request: {business} ({name})"
   submitButton:
     # Refer to sharedButton in src/sections.schema.ts for all options.
     enable: true
     label: "Get My Free Preview"
+  # `name:` is the field name the submission arrives under (Netlify shows it in the email and the Forms tab).
+  # Keep names unchanged once live, so earlier submissions keep the same columns.
+  # The form adds the * to required labels itself.
   inputs:
-    - label: "Name"
-      placeholder: "Your name"
-      name: "name" # The name this field arrives under
+    - label: "Your name"
+      placeholder: "First and last name"
+      name: "name"
       required: true
       autocomplete: "name" # Lets browsers and assistive tools fill it in (WCAG 1.3.5)
-    - label: "Email"
+      halfWidth: true
+    - label: "Business or organization name"
+      placeholder: "Business name"
+      name: "business"
+      required: true
+      autocomplete: "organization"
+      halfWidth: true
+    - label: "Best email"
       placeholder: "you@example.com"
       name: "email"
       required: true
@@ -40,17 +50,53 @@ form:
       type: "tel"
       autocomplete: "tel"
       halfWidth: true
-    # Optional. Field names (name:) stay the same so Netlify submissions keep their columns
+    # Native dropdown. The first four match the industries in src/content/data/industries.yml
+    - label: "Type of business"
+      tag: "select"
+      placeholder: "Choose one"
+      name: "business_type"
+      required: true
+      halfWidth: true
+      options:
+        - "Beauty & wellness"
+        - "Café or restaurant"
+        - "Home services"
+        - "Public or nonprofit organization"
+        - "Retail or shop"
+        - "Professional services"
+        - "Other"
     - label: "Website or social link (optional)"
-      placeholder: "Website or @handle"
+      placeholder: "Website, @handle, or leave blank"
       name: "links"
-    # The form adds the * to required labels itself
+      halfWidth: true
+    # Checkboxes, any number. Ticked options arrive as one comma-separated field
+    - label: "What should your new website help with?"
+      tag: "checkboxes"
+      name: "goals"
+      hint: "Choose any that apply"
+      options:
+        - "Get more calls and inquiries"
+        - "Let customers book online"
+        - "Sell or take orders online"
+        - "Show up on Google and Maps"
+        - "Answer common questions automatically"
+        - "Look more professional"
+        - "Accept donations or volunteers"
+        - "Not sure yet, help me decide"
     - label: "Tell us about your business"
       tag: "textarea"
       rows: "3"
-      placeholder: "What do you do, who are your customers, and what should your new site help with?"
+      placeholder: "What do you offer, who are your customers, and are there any websites you like?"
       name: "message"
       required: true
+    - label: "When would you like to get started?"
+      tag: "select"
+      placeholder: "Choose one"
+      name: "timeline"
+      options:
+        - "As soon as possible"
+        - "In the next 1–3 months"
+        - "Just exploring"
     - note: success # info | warning | success | deprecated | hint
       parentClass: "hidden text-sm message success"
       content: Thanks! We got your details and will get back to you within 1 business day.

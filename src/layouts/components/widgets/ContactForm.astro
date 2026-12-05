@@ -126,18 +126,6 @@ const noteStyles = {
       </label>
     </div>
 
-    {/* Explains the star on required fields */}
-    {
-      form.inputs.some((input) => input.required) && (
-        <p class="col-span-2 -mb-4 text-sm">
-          <span class="text-primary" aria-hidden="true">
-            *
-          </span>{" "}
-          Required
-        </p>
-      )
-    }
-
     {
       form.inputs.map((input) => (
         <div
@@ -151,6 +139,7 @@ const noteStyles = {
           {!input.note &&
             input.type !== "checkbox" &&
             input.type !== "radio" &&
+            input.tag !== "checkboxes" &&
             (input.groupLabel || input.label) && (
               <label for={fieldId(input)} class="form-label">
                 {input.groupLabel || input.label || "Please set label"}
@@ -162,7 +151,52 @@ const noteStyles = {
                 )}
               </label>
             )}
-          {input.dropdown ? (
+          {input.tag === "select" ? (
+            // Native dropdown: keyboard and screen reader support built in
+            <select
+              id={fieldId(input)}
+              name={input.name || input.label || "Please set name value"}
+              class="form-input form-select"
+              {...(input.required && { required: true })}>
+              <option value="">{input.placeholder || "Choose one"}</option>
+              {input.options?.map((option) => (
+                <option value={option}>{option}</option>
+              ))}
+            </select>
+          ) : input.tag === "checkboxes" ? (
+            // Checkbox group: the fieldset's legend is the question, each box has its own label.
+            // Several ticked boxes arrive as one comma-separated field (see netlifySubmit).
+            <fieldset class="form-choices">
+              <legend class="form-label">
+                {input.label}
+                {input.required && (
+                  <span class="text-primary" aria-hidden="true">
+                    *
+                  </span>
+                )}
+                {input.hint && (
+                  <>
+                    {" "}
+                    <span class="form-hint">({input.hint})</span>
+                  </>
+                )}
+              </legend>
+              <div class="form-choices-panel">
+                {input.options?.map((option, index) => (
+                  <label class="form-choice">
+                    <input
+                      type="checkbox"
+                      id={`${fieldId(input)}-${index + 1}`}
+                      name={input.name || input.label || "Please set name value"}
+                      value={option}
+                      class="form-choice-input"
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : input.dropdown ? (
             <div id="validation-target">
               <select
                 {...(input.id && { id: input.id })}
@@ -305,6 +339,19 @@ const noteStyles = {
           )}
         </div>
       ))
+    }
+
+    {/* Explains the star on required fields, just above the submit button.
+        Screen readers already announce each required field, so the star itself is hidden from them. */}
+    {
+      form.inputs.some((input) => input.required) && (
+        <p class="text-text-default col-span-2 -mb-4 text-sm">
+          <span class="text-primary" aria-hidden="true">
+            *
+          </span>{" "}
+          Required field
+        </p>
+      )
     }
 
     {
