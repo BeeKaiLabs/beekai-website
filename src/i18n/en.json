@@ -40,6 +40,11 @@
     "draftLabel": "Draft",
     "byAuthor": "By",
     "backToServices": "All services",
+    "priceTimelineTitle": "Price & timeline",
+    "seeAllPricing": "See all pricing",
+    "exampleTitle": "See an example",
+    "relatedServicesTitle": "Related services",
+    "learnMore": "Learn more",
     "addOnLabel": "Add-on",
     "priceLabel": "Price",
     "desktopScreenshot": "Desktop screenshot of",
@@ -47,7 +52,7 @@
     "mobileScreenshot": "Mobile screenshot of"
   },
   "headerOffcanvas": {
-    "description": "Websites, AI and automation for small businesses, nonprofits and public organizations.",
+    "description": "Websites, AI and automation for small businesses, public and nonprofit organizations.",
     "buttonLabel": "Contact Us"
   },
   "navigation": {
@@ -57,7 +62,7 @@
     "buttonLabelMobileComment": "Compact header button next to the hamburger menu, below the lg breakpoint (under 1024px)"
   },
   "footer": {
-    "description": "Websites, AI and automation for small businesses, nonprofits and public organizations.",
+    "description": "Websites, AI and automation for small businesses, public and nonprofit organizations.",
     "copyright": "© {{ year }} BeeKai Labs. All rights reserved.",
     "contactTitle": "Contact",
     "servicesTitle": "Services",

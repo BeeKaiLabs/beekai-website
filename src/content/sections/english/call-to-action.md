@@ -8,7 +8,7 @@ button:
   # Refer to sharedButton in src/sections.schema.ts for all options.
   enable: true
   label: "Get a Free Preview"
-  url: "/contact/"
+  url: "/free-preview/"
 
 note: "No contracts, no pressure. Just a look at what's possible." # Small reassurance line under the button
 ---

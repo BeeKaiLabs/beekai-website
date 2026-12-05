@@ -1,72 +1,120 @@
 ---
-import { ready } from "@/lib/utils/todo";
 import Icons from "@/helpers/Icons.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import CustomButton from "@/components/CustomButton.astro";
+import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
 
 type Props = {
   content: {
     name: string;
-    price: string;
+    price?: string;
     timeline?: string;
-    popular?: boolean;
+    badge?: string;
+    description?: string;
+    includesLead?: string;
     includes?: string[];
+    link?: { label: string; url: string };
   };
-  popularLabel?: string;
   button?: Record<string, any>;
+  // "wide": one full-width card, button on the right from lg up
+  wide?: boolean;
   class?: string;
 };
 
-const { content, popularLabel, button, class: className } = Astro.props;
-const { name, price, timeline, popular } = content;
-
-// Placeholder bullets ("[TODO: ...]") are shown in development only
-const includes = content.includes?.filter((item) => ready(item));
+const { content, button, wide = false, class: className } = Astro.props;
+const {
+  name,
+  price,
+  timeline,
+  badge,
+  description,
+  includesLead,
+  includes,
+  link,
+} = content;
+const highlighted = !!badge;
 ---
 
 <div
   class:list={[
-    "bg-theme-light flex h-full flex-col gap-8 border p-8",
-    popular ? "border-accent" : "border-transparent",
+    "bg-theme-light border p-8",
+    // Grid cards share rows with their neighbours (subgrid), so names, prices,
+    // lists and buttons line up across a row of cards
+    wide
+      ? "flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12"
+      : "row-span-4 grid grid-rows-subgrid gap-y-0",
+    highlighted ? "border-accent" : "border-transparent",
     className,
   ]}>
-  <div class="space-y-3">
-    {
-      popular && popularLabel && (
-        <span class="status-badge status-badge-live">{popularLabel}</span>
-      )
-    }
-    <h3 class="text-h5">{name}</h3>
-    <p class="font-secondary text-dark text-h4-sm md:text-h4 font-semibold">
-      {price}
-    </p>
-    {
-      timeline && (
-        <p class="flex items-center gap-2 text-sm">
-          <Icons
-            icon="Clock"
-            class="text-accent-hover size-4 shrink-0"
-            aria-hidden="true"
-          />
-          <span>{timeline}</span>
-        </p>
-      )
-    }
-  </div>
-  {
-    includes && includes.length > 0 && (
-      <ul class="space-y-3">
-        {includes.map((item) => (
-          <li class="flex items-start gap-3">
+  <div class={wide ? "space-y-3 lg:max-w-3xl" : "contents"}>
+    <div
+      class:list={[
+        "flex flex-col items-start justify-end gap-3",
+        !wide && "pb-3",
+      ]}>
+      {badge && <span class="status-badge status-badge-live">{badge}</span>}
+      <h3 class="text-h5">{name}</h3>
+    </div>
+    <div class:list={["space-y-3", !wide && "pb-8"]}>
+      {
+        price && (
+          <p
+            class:list={[
+              "font-secondary text-dark text-h5 font-semibold",
+              wide ? "text-balance" : "whitespace-nowrap",
+            ]}>
+            {price}
+          </p>
+        )
+      }
+      {
+        timeline && (
+          <p class="flex items-center gap-2 text-sm">
             <Icons
-              icon="Check"
-              class="text-accent-hover mt-1 size-5 shrink-0"
+              icon="Clock"
+              class="text-accent-hover size-4 shrink-0"
               aria-hidden="true"
             />
-            <span set:html={markdownify(item)} />
-          </li>
-        ))}
-      </ul>
+            <span>{timeline}</span>
+          </p>
+        )
+      }
+      {
+        description && (
+          <p class:list={["pt-1", wide && "text-balance"]}>{description}</p>
+        )
+      }
+      {
+        link && (
+          <a
+            href={getLocaleUrlCTM(link.url, Astro.currentLocale)}
+            class="font-secondary text-dark hover:text-accent-text inline-flex items-center gap-2 pt-1 text-sm uppercase">
+            {link.label}
+            <Icons icon="ArrowRight" class="size-4" aria-hidden="true" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+  {
+    includes && includes.length > 0 ? (
+      <div class="space-y-3 pb-8">
+        {includesLead && <p class="text-dark font-semibold">{includesLead}</p>}
+        <ul class="space-y-3">
+          {includes.map((item) => (
+            <li class="flex items-start gap-3">
+              <Icons
+                icon="Check"
+                class="text-accent-hover mt-1 size-5 shrink-0"
+                aria-hidden="true"
+              />
+              <span set:html={markdownify(item)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      !wide && <div aria-hidden="true" />
     )
   }
   {
@@ -75,8 +123,10 @@ const includes = content.includes?.filter((item) => ready(item));
         hoverEffect="creative-fill"
         {...(button as any)}
         class:list={[
-          "mt-auto text-center",
-          popular ? "btn-accent effect-color-dark" : "effect-color-accent",
+          // whitespace-normal: the label can wrap if text spacing is increased (WCAG 1.4.12)
+          "text-center whitespace-normal",
+          wide ? "lg:shrink-0" : "w-full self-end",
+          highlighted ? "btn-accent effect-color-dark" : "effect-color-accent",
         ]}
       />
     )

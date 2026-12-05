@@ -20,7 +20,9 @@ const {
 <div
   id={id}
   class:list={[
-    "offcanvas hs-overlay fixed z-50 h-full w-full transform bg-white transition-all duration-300",
+    // [--tab-accessibility-limited:false]: Preline's own focus trap is off (it tried to focus links
+    // inside closed lists and got stuck); the script below keeps focus in the open panel instead.
+    "offcanvas hs-overlay fixed z-50 h-full w-full transform bg-white transition-all duration-300 [--tab-accessibility-limited:false]",
     direction === "left"
       ? initiallyOpen
         ? "start-0 top-0 translate-x-0"
@@ -35,7 +37,71 @@ const {
   ]}
   role="dialog"
   tabindex="-1"
+  inert={!initiallyOpen}
   aria-labelledby={id + "-label"}>
   <slot />
-  <div id={id + "-label"} class="sr-only">Offcanvas</div>
+  <div id={id + "-label"} class="sr-only">Menu</div>
 </div>
+
+<script>
+  // While the panel is closed it is only slid off-screen, so it is made `inert`: its links
+  // can't be reached with Tab and screen readers skip it. When Preline opens it (class "open"),
+  // it becomes a modal dialog. Preline's invalid `aria-overlay` attribute is removed.
+  document
+    .querySelectorAll<HTMLElement>(".offcanvas.hs-overlay")
+    .forEach((panel) => {
+      let wasOpen = false;
+      const sync = () => {
+        const isOpen = panel.classList.contains("open");
+        // On open, move focus into the dialog (its first control, the Close button)
+        if (isOpen && !wasOpen)
+          requestAnimationFrame(() =>
+            panel.querySelector<HTMLElement>("button, a[href]")?.focus(),
+          );
+        wasOpen = isOpen;
+        panel.inert = !isOpen;
+        if (isOpen) panel.setAttribute("aria-modal", "true");
+        else panel.removeAttribute("aria-modal");
+        if (panel.hasAttribute("aria-overlay"))
+          panel.removeAttribute("aria-overlay");
+      };
+      sync();
+
+      // Keyboard inside the open panel:
+      // - Enter / Space on links and buttons do their normal thing. Preline's global key handler
+      //   would otherwise cancel Enter, so these keys don't reach it.
+      // - Tab cycles through the visible controls only (not links in closed lists), and wraps
+      //   from last to first so focus stays in the dialog. Escape still reaches Preline to close.
+      panel.addEventListener("keydown", (event) => {
+        const target = event.target as HTMLElement;
+        if (event.key === "Enter" || event.key === " ") {
+          if (target.closest("a, button")) event.stopPropagation();
+          return;
+        }
+        if (event.key !== "Tab") return;
+        event.stopPropagation();
+        const focusable = Array.from(
+          panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter(
+          (el) => el.getClientRects().length > 0 && !el.closest("[hidden]"),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
+
+      new MutationObserver(sync).observe(panel, {
+        attributes: true,
+        attributeFilter: ["class", "aria-overlay"],
+      });
+    });
+</script>

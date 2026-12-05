@@ -2,9 +2,10 @@
 import type { z } from "astro/zod";
 import { getSectionContent } from "@/lib/contentParser.astro";
 import { getPricingBlocks } from "@/lib/utils/siteData";
-import { useTranslations } from "@/lib/utils/i18nUtils";
+import { markdownify } from "@/lib/utils/textConverter";
 import type { pricingSectionSchema } from "@/sections.schema";
 import PricingCard from "@/components/cards/PricingCard.astro";
+import CustomButton from "@/components/CustomButton.astro";
 import SectionHeader from "@/components/widgets/SectionHeader.astro";
 
 type PricingContent = NonNullable<z.infer<typeof pricingSectionSchema>>;
@@ -17,18 +18,27 @@ const {
   enable = true,
   title,
   description,
-  popularLabel,
+  callout,
   button,
+  publicSector,
 } = await getSectionContent<PricingContent>(
   "pricing-section",
   Astro.props.content,
   Astro.currentLocale,
 );
 
-const t = await useTranslations(Astro.currentLocale as string);
-
 // Prices, timelines and notes come from src/content/data/pricing.yml
 const blocks = await getPricingBlocks();
+
+// Card grid columns by number of cards: 4 cards go 2 by 2 until xl
+const gridClass = (count: number) =>
+  count >= 4
+    ? "grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
+    : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3";
+
+// Mobile: each table cell shows its column label above the value
+const cellLabel =
+  "max-md:before:mb-1 max-md:before:block max-md:before:text-xs max-md:before:font-normal max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-text-default max-md:before:content-[attr(data-label)]";
 
 if (!enable) {
   return null;
@@ -37,52 +47,137 @@ if (!enable) {
 
 <section id="pricing">
   <div class="container space-y-20">
-    <SectionHeader title={title} description={description} />
+    {
+      (title || description) && (
+        <SectionHeader title={title} description={description} />
+      )
+    }
+    {
+      callout && (
+        <div
+          class="bg-accent-soft border-accent text-dark max-w-4xl border-s-4 px-6 py-5 text-balance [&_strong]:font-semibold"
+          set:html={markdownify(callout)}
+        />
+      )
+    }
     {
       blocks.map((block) => {
-        // Blocks without "what's included" lists (add-ons) are shown as a simple table
-        const isTable = block.data.items.every((item) => !item.includes);
+        const { layout, items, columns = [] } = block.data;
+        const isThreeColumn = columns.length >= 3;
         return (
-          <div id={block.id} class="space-y-8">
+          <div id={block.id} class="scroll-mt-32 space-y-8">
             <h2 class="section-title text-h3-sm md:text-h3">
               {block.data.title}
             </h2>
-            {isTable ? (
-              <table class="w-full max-w-2xl text-start">
-                <thead class="sr-only">
-                  <tr>
-                    <th scope="col">{t("common.addOnLabel")}</th>
-                    <th scope="col">{t("common.priceLabel")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {block.data.items.map((item) => (
-                    <tr class="border-border-light border-b">
-                      <th scope="row" class="py-4 text-start font-normal">
-                        {item.name}
-                      </th>
-                      <td class="font-secondary text-dark py-4 text-end font-semibold">
-                        {item.price}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            ) : (
-              <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {block.data.items.map((item) => (
-                  <PricingCard
-                    content={item}
-                    popularLabel={popularLabel}
-                    button={button}
-                  />
+
+            {layout === "cards" && (
+              <div class:list={["grid gap-6", gridClass(items.length)]}>
+                {items.map((item) => (
+                  <PricingCard content={item} button={button} />
                 ))}
               </div>
             )}
+
+            {layout === "wide" && (
+              <div class="space-y-6">
+                {items.map((item) => (
+                  <PricingCard content={item} button={button} wide />
+                ))}
+              </div>
+            )}
+
+            {layout === "table" && (
+              <table class="w-full max-w-4xl text-start">
+                <thead class:list={[isThreeColumn && "max-md:sr-only"]}>
+                  <tr class="border-dark border-b text-xs tracking-wider uppercase">
+                    {columns.map((label, index) => (
+                      <th
+                        scope="col"
+                        class:list={[
+                          "font-secondary text-dark pb-3 font-semibold",
+                          index === 0 ? "text-start" : "text-end",
+                          isThreeColumn && index > 0 && "md:w-40",
+                        ]}>
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item) => {
+                    const values = isThreeColumn
+                      ? [item.setup, item.monthly]
+                      : [item.price];
+                    return (
+                      <tr
+                        class:list={[
+                          "border-border-light border-b",
+                          isThreeColumn &&
+                            "max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-3 max-md:py-5",
+                        ]}>
+                        <th
+                          scope="row"
+                          class:list={[
+                            "py-4 pe-4 text-start align-top font-normal",
+                            isThreeColumn && "max-md:col-span-2 max-md:p-0",
+                          ]}>
+                          <span class="text-dark block">{item.name}</span>
+                          {item.description && (
+                            <span class="mt-1 block text-sm">
+                              {item.description}
+                            </span>
+                          )}
+                        </th>
+                        {values.map((value, index) => (
+                          <td
+                            data-label={columns[index + 1]}
+                            class:list={[
+                              "font-secondary text-dark py-4 text-end align-top font-semibold whitespace-nowrap",
+                              isThreeColumn && [
+                                "max-md:p-0 max-md:text-start",
+                                cellLabel,
+                              ],
+                            ]}>
+                            {value || "—"}
+                            {!isThreeColumn && item.priceNote && (
+                              <span class="text-text-default font-primary block text-sm font-normal whitespace-normal">
+                                {item.priceNote}
+                              </span>
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+
             {block.data.note && <p class="text-sm">{block.data.note}</p>}
           </div>
         );
       })
+    }
+    {
+      publicSector && (
+        <div
+          id="public-nonprofit"
+          class="bg-theme-light flex flex-col gap-8 p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+          <div class="space-y-3 lg:max-w-3xl">
+            {publicSector.title && (
+              <h2 class="text-h4-sm md:text-h4">{publicSector.title}</h2>
+            )}
+            <p class="text-balance">{publicSector.text}</p>
+          </div>
+          {publicSector.button?.enable && publicSector.button.label && (
+            <CustomButton
+              hoverEffect="creative-fill"
+              {...(publicSector.button as any)}
+              class="effect-color-accent text-center whitespace-normal lg:shrink-0"
+            />
+          )}
+        </div>
+      )
     }
   </div>
 </section>

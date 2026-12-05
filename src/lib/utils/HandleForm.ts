@@ -173,7 +173,7 @@ export const formspreeSubmit = async (
     formReset(form);
   } catch (error) {
     setMessage(
-      error + "! Please try again later or contact us by email.",
+      error + "! Please try again in a few minutes.",
       false,
       false,
       form,
@@ -195,8 +195,17 @@ export const netlifySubmit = async (
   action = "/",
   timeout = 15000,
 ): Promise<boolean> => {
-  // Netlify Forms takes a URL-encoded POST that includes the hidden "form-name" field
-  const data = new URLSearchParams(new FormData(form) as any).toString();
+  // Netlify Forms takes a URL-encoded POST that includes the hidden "form-name" field.
+  // Fields with several values (a checkbox group) are sent as one comma-separated field,
+  // so they arrive as a single readable line in the submission email.
+  const grouped = new Map<string, string[]>();
+  for (const [key, value] of new FormData(form).entries()) {
+    if (typeof value !== "string") continue;
+    grouped.set(key, [...(grouped.get(key) || []), value]);
+  }
+  const params = new URLSearchParams();
+  grouped.forEach((values, key) => params.append(key, values.join(", ")));
+  const data = params.toString();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
 
@@ -218,7 +227,7 @@ export const netlifySubmit = async (
     const timedOut = (error as Error).name === "AbortError";
     setMessage(
       timedOut
-        ? "The request took too long. Please try again, or contact us by email."
+        ? "The request took too long. Please try again in a few minutes."
         : "default", // The form's own error message
       false,
       false,

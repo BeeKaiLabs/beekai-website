@@ -5,7 +5,7 @@ import type { z } from "astro/zod";
 // import config from ".astro/config.generated.json";
 import Icons from "@/helpers/Icons.astro";
 import { getSectionContent } from "@/lib/contentParser.astro";
-// import { markdownify } from "@/lib/utils/textConverter";
+import { markdownify } from "@/lib/utils/textConverter"; // Also used by the reassurance lines (allows <br>)
 // import { useTranslations } from "@/lib/utils/i18nUtils";
 import type { contactSectionSchema } from "@/sections.schema";
 import ContactForm from "@/components/widgets/ContactForm.astro";
@@ -15,7 +15,15 @@ type ContactContent = NonNullable<z.infer<typeof contactSectionSchema>>;
 
 type Props = {
   content?: ContactContent;
+  // Content file in src/content/sections: "contact-section" (Contact page) or "free-preview-section"
+  section?: string;
+  // true when the section is the whole page (Free Preview page, no dark page header):
+  // the title is the page's h1, and on phones (max 575px) the title and eyebrow are smaller
+  // and the reply/no-contracts lines move under the submit button
+  isPage?: boolean;
 };
+
+const { section = "contact-section", isPage = false } = Astro.props;
 
 const {
   enable = true,
@@ -26,7 +34,7 @@ const {
   secondaryNote,
   form,
 } = await getSectionContent<ContactContent>(
-  "contact-section",
+  section,
   Astro.props.content,
   Astro.currentLocale,
 );
@@ -42,6 +50,12 @@ const {
 //   { icon: "MapPin", label: t("common.serviceAreaLabel"), value: serviceArea },
 // ].filter((item) => ready(item.value)); // Placeholders stay out of the live site
 
+// Reassurance lines ("We reply within 1 business day", "No contracts...")
+const notes = [
+  { icon: "Clock", text: note },
+  { icon: "ShieldCheck", text: secondaryNote },
+].filter((item): item is { icon: string; text: string } => !!item.text);
+
 if (!enable) {
   return null;
 }
@@ -49,40 +63,55 @@ if (!enable) {
 
 <section id="contact">
   <div class="container">
-    <div class="grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-2">
+    {/* Text 45% · form 55%, so the form has a bit more room */}
+    <div
+      class="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
       <div class="space-y-8">
         <SectionHeader
           eyebrow={eyebrow}
           title={title}
           description={description}
           align="left"
+          titleTag={isPage ? "h1" : "h2"}
+          titleClass={isPage
+            ? [
+                "text-balance max-[575px]:text-[30px] max-[575px]:leading-[1.15]",
+                // Desktop: exactly 2 lines ("Get a free preview" / "of your new website").
+                // The <br> in the title shows from lg; sizes are the largest that keep line 2 on
+                // one line in the left column (410px at lg, 544px from xl)
+                "lg:text-[29px] lg:[&_br]:inline xl:text-[40px]",
+              ].join(" ")
+            : undefined}
+          descriptionClass={isPage
+            ? "text-dark [&_strong]:text-dark" // Solid black intro, bold part included
+            : undefined}
+          eyebrowClass={isPage
+            ? "max-[575px]:text-[11px] max-[575px]:tracking-[0.08em]"
+            : undefined}
         />
         {
-          note && (
-            <div class="font-secondary text-dark flex items-center gap-3 font-medium">
-              <Icons
-                icon="Clock"
-                class="text-accent-hover size-5 shrink-0"
-                aria-hidden="true"
-              />
-              <p>{note}</p>
-            </div>
-          )
-        }
-        {
-          secondaryNote && (
-            <div class="font-secondary text-dark -mt-5 flex items-center gap-3 font-medium">
-              <Icons
-                icon="ShieldCheck"
-                class="text-accent-hover size-5 shrink-0"
-                aria-hidden="true"
-              />
-              <p>{secondaryNote}</p>
-            </div>
+          notes.length > 0 && (
+            <ul
+              class:list={[
+                "space-y-3",
+                // On the Free Preview page, phones show these under the submit button instead (below)
+                isPage && "max-[575px]:hidden",
+              ]}>
+              {notes.map((item) => (
+                <li class="font-secondary text-dark flex items-center gap-3 font-medium">
+                  <Icons
+                    icon={item.icon as any}
+                    class="text-accent-hover size-5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <p class="text-balance" set:html={markdownify(item.text)} />
+                </li>
+              ))}
+            </ul>
           )
         }
         {/* Contact details list (email, phone, service area) disabled for now. Restore with the code fence above.
-        <ul class="prose-a:hover:text-accent-hover space-y-3">
+        <ul class="prose-a:hover:text-accent-text space-y-3">
           {
             contactDetails.map((item) => (
               <li class="flex items-start gap-3">
@@ -100,6 +129,23 @@ if (!enable) {
         */}
       </div>
       {form && <ContactForm form={form} />}
+      {
+        // Phones only (max 575px), Free Preview page: the same lines, directly under the submit button
+        isPage && notes.length > 0 && (
+          <ul class="-mt-6 hidden space-y-3 max-[575px]:block">
+            {notes.map((item) => (
+              <li class="font-secondary text-dark flex items-center gap-3 font-medium">
+                <Icons
+                  icon={item.icon as any}
+                  class="text-accent-hover size-5 shrink-0"
+                  aria-hidden="true"
+                />
+                <p class="text-balance" set:html={markdownify(item.text)} />
+              </li>
+            ))}
+          </ul>
+        )
+      }
     </div>
   </div>
 </section>

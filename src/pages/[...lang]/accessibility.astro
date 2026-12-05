@@ -1,0 +1,14 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+import { generatePaths } from "@/lib/utils/i18nUtils";
+import { getEntryCTM } from "@/lib/contentParser.astro";
+
+export function getStaticPaths() {
+  return generatePaths();
+}
+
+// Content: src/content/pages/english/accessibility.md (update `date` there after each review)
+const page = await getEntryCTM("pages", "accessibility", Astro.currentLocale);
+---
+
+<LegalPage page={page} dateLabel="Last reviewed" datePrecision="month" />

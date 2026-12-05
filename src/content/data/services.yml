@@ -1,259 +1,818 @@
 # Services. One entry per service; this is the single source for the /services page,
-# the service detail pages and the "service interested in" dropdown on the contact form.
-#   id:       URL slug of the detail page, for example /services/business-websites/
-#   order:    position in lists (lower numbers first)
-#   group:    id of a group in service-groups.yml
-#   summary:  one-line card text
-#   includes: "What's included" bullets for the detail page (may be empty)
-#   status:   "available" or "coming-soon". Coming-soon services show a badge and have no detail page.
-#   whoFor:   "Who it's for" text on the detail page
-#   priceNote: optional short price line shown on the card
+# the service detail pages (/services/<id>/) and the homepage service list.
+# Copy comes from services-content.md in the project root. Prices must match /pricing/.
+#
+#   id:              URL slug of the detail page, for example /services/business-websites/
+#   order:           position in lists (lower numbers first)
+#   group:           id of a group in service-groups.yml
+#   title:           service name (H1 of the detail page)
+#   summary:         one-line summary under the H1
+#   cardText:        card text on /services (optional, defaults to summary)
+#   badge:           small badge on the /services card (optional)
+#   priceNote:       short price line on the /services card (optional)
+#   inMenu:          true also lists the service in the header Services dropdown and the footer
+#   metaTitle:       <title> (50–60 characters, ends with "| BeeKai Labs")
+#   metaDescription: meta description (150–160 characters)
+#   intro:           2–3 sentence intro
+#   includesTitle:   heading of the list (optional, defaults to "What's included")
+#   includes:        bullets (markdown). An item can be { text, highlight: true } for a highlighted bullet
+#   whoFor:          "Who it's for" text
+#   price:           price and timeline lines; the first line is shown large
+#   sections:        extra blocks. placement: afterIntro | afterIncludes | afterPrice
+#                    type: callout (highlighted box), note (neutral box) or cards
+#   faq:             this page's FAQ (also used for the FAQPage structured data)
+#   example:         portfolio project id for "See an example" (optional)
+#   related:         2–3 service ids
 
 # ---------- Web Design & Development ----------
-- id: business-websites
+- id: website-subscription
   order: 1
   group: web-design-development
-  title: Business Websites
-  summary: A fast, modern site that tells your story and makes it easy to contact you.
+  title: Website Subscription
+  summary: A professional website for one simple monthly price, with no big upfront cost.
+  cardText: "A professional website for one monthly price: hosting, domain and small edits included."
+  badge: Pay monthly
+  priceNote: From $129/mo
+  inMenu: true
+  metaTitle: "Website Subscription, No Big Upfront Cost | BeeKai Labs"
+  metaDescription: Get a custom small business website with hosting, domain, monitoring and small edits for one monthly price. Setup from $0, from $129/mo, ready in 2–3 weeks.
+  intro: Not every business wants to pay thousands of dollars upfront. With our Website Subscription, you get a custom, mobile-friendly website, plus hosting, your domain, monitoring and small edits, all for one monthly fee. We keep it running, so you can focus on your customers.
   includes:
-    - Up to 5–8 pages, custom design matched to your brand
-    - Click-to-call, maps, contact forms
-    - Mobile-first, tested on every device
-  whoFor: Local businesses that need a clear, professional home online and an easy way for customers to get in touch.
-  status: available
-- id: website-redesign
+    - Custom website, up to 5 pages, designed for your business
+    - Mobile-first design with click-to-call, map and contact form
+    - Basic SEO and AI-search setup, plus a Google Business Profile check
+    - Hosting, SSL and your domain included
+    - Uptime monitoring, backups and security updates
+    - Small edits every month (new photos, hours, prices)
+  whoFor: Small businesses, startups and organizations that want a professional site now and prefer a predictable monthly cost.
+  price:
+    - Setup from $0 (up to $300), then from $129/mo
+    - 12-month minimum
+    - Ready in about 2–3 weeks
+  sections:
+    - placement: afterPrice
+      type: cards
+      title: One-time vs Subscription
+      items:
+        - title: One-time website
+          text: Pay once (from $1,200), you own it outright, add a care plan if you want help.
+        - title: Subscription
+          text: Little or nothing upfront, everything included monthly, best if you don't want to manage anything.
+          highlight: true
+  faq:
+    - question: What happens after 12 months?
+      answer: Your plan continues month to month. You can keep it, switch to a care plan, or buy out the site and take full ownership.
+    - question: Do I own my domain?
+      answer: Yes. Your domain is registered in your name from day one.
+    - question: Can I upgrade later?
+      answer: Yes. You can add online booking, an AI chat or phone assistant, or more pages at any time.
+    - question: Is there a contract?
+      answer: There's a 12-month minimum, so we can keep the setup cost low. After that, there's no long-term commitment.
+  related: [business-websites, monthly-care-plans, domain-hosting-email-setup]
+
+- id: business-websites
   order: 2
   group: web-design-development
-  title: Website Redesign
-  summary: Turn an outdated or confusing site into one customers enjoy using.
+  title: Business Websites
+  summary: A fast, modern site that tells your story and makes it easy to call, visit or contact you.
+  metaTitle: Small Business Website Design from $1,200 | BeeKai Labs
+  metaDescription: Fast, mobile-first business websites with click-to-call, maps, contact forms, SEO and AI-search setup. Up to 5 pages, $1,200–$2,000, ready in about 2–3 weeks.
+  intro: Your website is often the first impression customers get. We build fast, mobile-first sites that show what you do, where you are and how to reach you, and we set them up so Google and AI tools can find and recommend you.
   includes:
-    - UX review of your current site, fixing broken links and confusing navigation
-    - New design, content cleanup, faster load times
-  whoFor: Businesses and organizations whose current site is outdated, slow or hard to use.
-  status: available
-- id: booking-appointment-websites
+    - Up to 5 pages (e.g. Home, About, Services, Gallery, Contact)
+    - Custom design that matches your brand
+    - Click-to-call, map and contact form
+    - Basic SEO and AI-search (GEO) setup, plus a Google Business Profile check
+    - Accessible design (WCAG 2.2 AA) and full testing before launch
+    - 2 revision rounds and 14 days of support
+    - "Optional: copywriting (from $100/page) and logo refresh (from $400)"
+  whoFor: Local businesses that need a professional site or want to replace a basic page or social-only presence.
+  price:
+    - $1,200–$2,000
+    - About 2–3 weeks
+    - Or from $129/mo with our [Website Subscription](/services/website-subscription/)
+  faq:
+    - question: Will I own my website?
+      answer: Yes. You own your website, domain and content, with no platform lock-in.
+    - question: Do you write the text?
+      answer: You can send us your text, or we can write it for you as an add-on.
+    - question: Can I update it myself?
+      answer: Yes. We can add a simple editor so you can change hours, prices and photos yourself.
+    - question: How long does it take?
+      answer: About 2–3 weeks once we have your content.
+  example: velvet-haus
+  related: [website-subscription, booking-appointment-websites, local-seo-google-business-profile]
+
+- id: website-redesign
   order: 3
+  group: web-design-development
+  title: Website Redesign
+  summary: Turn an outdated or confusing site into one customers enjoy using, including moves from Wix, Squarespace or GoDaddy.
+  cardText: Turn an outdated site into one customers enjoy using, including moves from Wix, Squarespace or GoDaddy.
+  metaTitle: "Website Redesign & Wix or Squarespace Moves | BeeKai Labs"
+  metaDescription: Redesign an outdated or slow website, or move off Wix, Squarespace or GoDaddy, without losing Google rankings. Every old link redirected. Migration from $500.
+  intro: If your site is slow, hard to update or doesn't work well on phones, you're losing customers. We redesign it with a modern look, clear navigation and a faster build, and we keep your Google rankings by redirecting every old link.
+  includes:
+    - Review of your current site and what's not working
+    - New modern, mobile-first design
+    - Content moved over and refreshed (copywriting available)
+    - Every old link redirected (301), so you keep your Google rankings
+    - Faster speed, better SEO and AI-search setup
+    - Accessibility improvements to WCAG 2.2 AA
+  sections:
+    - placement: afterIncludes
+      type: callout
+      title: Moving from Wix, Squarespace or GoDaddy?
+      text: "Tired of paying monthly platform fees? We move your content to a fast, modern site you fully own. Hosting is usually free, so your main ongoing cost is the domain (about $10–$15/year). We handle the move, redirect your old links and update your Google profile. **Migration from $500.**"
+  whoFor: Businesses and organizations with an outdated, slow or hard-to-update site, or paying for a website builder they've outgrown.
+  price:
+    - $1,200–$3,800
+    - Starter or Booking & Ordering package range
+    - Migration from $500
+    - About 2–5 weeks
+  faq:
+    - question: Will I lose my Google rankings?
+      answer: No, when done right. We redirect every old page to its new address and resubmit your sitemap.
+    - question: Can you move my site off Wix or Squarespace?
+      answer: Yes. We move your text, images and pages, and set up the new site in your name.
+    - question: Will my monthly costs go down?
+      answer: Usually, yes. Most sites we build have free hosting. You pay only for your domain and any tools you choose to keep.
+    - question: Can I keep my current domain?
+      answer: Yes. We connect your existing domain to the new site.
+  related: [business-websites, on-page-seo, accessibility-audits-fixes]
+
+- id: booking-appointment-websites
+  order: 4
   group: web-design-development
   title: Booking & Appointment Websites
   summary: Let clients book 24/7 without calling. Great for salons, spas, barbers and clinics.
+  metaTitle: Booking Websites for Salons, Spas & Clinics | BeeKai Labs
+  metaDescription: Websites with 24/7 online booking, automatic confirmations and reminders that cut no-shows. For salons, spas, barbers and clinics. $2,200–$3,800, 3–5 weeks.
+  intro: Every missed call is a missed appointment. We build sites where clients can pick a service, choose a time and book in seconds, with automatic confirmations and reminders that cut down on no-shows.
   includes:
-    - Online booking, service menu with prices, photo gallery
-    - Automatic confirmations and reminders
-  whoFor: Salons, spas, barbers, clinics and other appointment-based businesses.
-  status: available
+    - Everything in a Business Website, up to 8 pages
+    - Online booking connected to your calendar (Square Appointments, Fresha or Cal.com)
+    - Service menu with prices and photos
+    - Automatic confirmations and reminders; optional deposits
+    - Listings cleanup (Google, Yelp, Facebook) so your info matches everywhere
+    - Edit-it-yourself editor and owner training
+    - Written QA report and 30 days of support
+  whoFor: Salons, spas, barbers, clinics, trainers, tutors and any appointment-based business.
+  price:
+    - $2,200–$3,800
+    - About 3–5 weeks
+  faq:
+    - question: Which booking system do you use?
+      answer: We usually use Square Appointments (free plan) or Fresha for salons, and Cal.com for services. If you already use one, we connect it.
+    - question: Can clients pay a deposit?
+      answer: Yes, deposits are optional. The payment provider charges a small fee per transaction.
+    - question: Can I also take bookings by phone?
+      answer: Yes. Add our AI Phone Receptionist to answer calls and book appointments 24/7.
+    - question: Will it work with my Instagram?
+      answer: Yes. We add your booking link to Instagram, Facebook and Google.
+  example: autumns-nail-spa
+  related: [ai-phone-receptionist-booking, review-reputation-automation, local-seo-google-business-profile]
+
 - id: ecommerce-online-ordering
-  order: 4
+  order: 5
   group: web-design-development
   title: E-commerce & Online Ordering
   summary: Sell products or take orders online. Great for cafés, boutiques and local makers.
+  metaTitle: E-commerce & Online Ordering Websites | BeeKai Labs
+  metaDescription: Sell products or take orders online with Shopify or Square. Secure checkout, pickup, delivery or shipping and order alerts for cafés and shops. From $2,200.
+  intro: Turn your website into a store that works while you sleep. We set up online ordering or a product catalog with secure payments, so customers can order for pickup, delivery or shipping.
   includes:
-    - Product or menu catalog with photos, online payments
-    - Pickup and delivery options, order notifications
-  whoFor: Cafés, boutiques and local makers who want to sell products or take orders online.
-  status: available
+    - Product catalog or online menu with photos and prices
+    - Secure checkout and payments (Shopify or Square)
+    - Pickup, delivery or shipping options
+    - Order notifications to your phone or email
+    - Inventory and order management you can run yourself
+    - Mobile-first design, SEO setup and testing
+  whoFor: Cafés, restaurants, boutiques, bakeries, makers and parts suppliers.
+  price:
+    - $2,200–$3,800
+    - About 3–5 weeks
+    - Platform fees are paid directly to the provider
+  faq:
+    - question: Which platform do you use?
+      answer: Shopify for stores, Square for cafés and restaurants. We pick what fits your business.
+    - question: What will I pay monthly?
+      answer: Only your platform's own fees (and payment processing). We'll explain the costs upfront.
+    - question: Can customers ask questions about products?
+      answer: Yes. Add our AI Chat Assistant to help customers find products and answer questions.
+  example: velvet-haus
+  related: [ai-chat-assistant, app-tool-integrations, workflow-automation]
+
 - id: nonprofit-organization-websites
-  order: 5
+  order: 6
   group: web-design-development
   title: Nonprofit & Organization Websites
   summary: Share your mission, recruit volunteers and accept donations.
+  metaTitle: "Accessible Nonprofit & Public Websites | BeeKai Labs"
+  metaDescription: Accessible websites for public and nonprofit organizations. Built and tested to WCAG 2.2 AA, with donations, volunteer sign-ups and an easy editor for staff.
+  intro: Public and nonprofit organizations need sites that are clear, accessible and easy for staff to update. We build sites that tell your story, make programs and events easy to find, and meet accessibility standards.
   includes:
-    - Programs, events, donation and volunteer forms
-    - Accessibility-focused (WCAG)
-  whoFor: Nonprofits and community organizations that need to share their mission, recruit volunteers and accept donations.
-  status: available
+    - Pages for your mission, programs, events and team
+    - Donation and volunteer sign-up connections
+    - Built and tested to WCAG 2.2 AA, plus an accessibility statement page
+    - Easy editor so staff can update events and news
+    - Accessible PDFs or HTML versions of key documents
+    - SEO and AI-search setup
+  whoFor: Public and nonprofit organizations, community groups, schools, libraries and local agencies.
+  price:
+    - Custom quote
+    - Discounts for nonprofits
+    - About 3–6 weeks
+  faq:
+    - question: Do you meet accessibility requirements?
+      answer: We build and test every site to WCAG 2.2 AA, which includes WCAG 2.1 AA, the standard US rules require for public bodies. We don't give legal advice; please confirm your obligations with your counsel.
+    - question: Can staff update the site without a developer?
+      answer: Yes. We set up a simple editor and train your team.
+    - question: Can you work with our procurement process?
+      answer: Yes. We can provide formal quotes and the documents you need.
+  example: nonprofit-website
+  related: [accessibility-audits-fixes, training-walkthroughs, monthly-care-plans]
+
 - id: landing-pages
-  order: 6
+  order: 7
   group: web-design-development
   title: Landing Pages
   summary: One focused page for a campaign, event or new service.
-  includes: []
-  whoFor: Anyone promoting a single campaign, event or new service.
-  status: available
+  metaTitle: Landing Pages for Campaigns & Events from $600 | BeeKai Labs
+  metaDescription: Fast, single-purpose landing pages for campaigns, events and new services, with a clear call to action, forms and analytics. $600–$1,000, ready in about 1 week.
+  intro: When you need people to take one action (sign up, book, buy or register), a focused landing page beats a busy homepage. We build fast, single-purpose pages designed to convert.
+  includes:
+    - One page with a clear message and call to action
+    - Sign-up, booking or contact form
+    - Mobile-first, fast-loading design
+    - Basic SEO and analytics tracking
+    - Testing before launch
+  whoFor: Events, promotions, new services, ad campaigns and grand openings.
+  price:
+    - $600–$1,000
+    - About 1 week
+  faq:
+    - question: Can it be added to my current site?
+      answer: Yes, it can live on your existing domain.
+    - question: Can I track how many people sign up?
+      answer: Yes. We set up analytics so you can see visits and conversions.
+    - question: Can it be ready for an event date?
+      answer: Yes. Rush delivery is available for +25%.
+  related: [business-websites, workflow-automation, content-blog]
 
 # ---------- AI & Automation ----------
 - id: ai-phone-receptionist-booking
-  order: 7
+  order: 8
   group: ai-automation
   title: AI Phone Receptionist & Booking
   summary: Never miss a call. An AI assistant answers 24/7, books appointments and texts customers a booking link.
+  priceNote: From $129/mo
+  metaTitle: AI Phone Receptionist for Small Businesses | BeeKai Labs
+  metaDescription: An AI phone receptionist that answers missed and after-hours calls 24/7, books appointments and texts you every call summary. Setup from $350, from $129/mo.
+  intro: You can't always answer the phone while working with a client. Our AI receptionist picks up when you can't, answers common questions, books the appointment and texts you the details.
   includes:
-    - Dedicated phone number, synced with your calendar or booking system
-    - Text-message fallback, call summaries sent to your inbox
-  whoFor: Appointment-based businesses that miss calls while they are with customers or after hours.
-  status: available
+    - AI voice assistant trained on your services, prices and hours
+    - Answers missed or after-hours calls 24/7
+    - Books appointments or texts callers your booking link
+    - Sends you a summary of every call
+    - Hands off to you for anything it can't handle
+    - Clear disclosure that callers are speaking with an AI
+  whoFor: Salons, home services (HVAC, plumbing, cleaning), clinics and any busy business that misses calls.
+  price:
+    - Setup from $350
+    - Then from $129/mo
+  faq:
+    - question: Will it sound robotic?
+      answer: No. Modern AI voices sound natural, and callers are told they're speaking with an assistant.
+    - question: Can I keep my phone number?
+      answer: Yes. Calls you don't answer forward to the assistant.
+    - question: What if a caller needs me?
+      answer: The assistant takes a message and texts you right away.
+  example: ai-phone-booking-assistant
+  related: [booking-appointment-websites, ai-chat-assistant, workflow-automation]
+
 - id: ai-chat-assistant
-  order: 8
+  order: 9
   group: ai-automation
   title: AI Chat Assistant
-  summary: A website chat that answers common questions (hours, prices, services) and captures leads.
-  includes: []
-  whoFor: Businesses that answer the same questions about hours, prices and services again and again.
-  status: available
+  summary: A website chat that answers common questions and captures leads, day or night.
+  priceNote: From $59/mo
+  metaTitle: AI Website Chat Assistant for Small Business | BeeKai Labs
+  metaDescription: An AI chat assistant for your website that answers customer questions 24/7, suggests the right service and captures leads for you. Setup from $350, from $59/mo.
+  intro: Customers often have the same questions about hours, prices and services. Our AI chat answers them instantly on your website, helps customers find the right service or product, and collects their contact details for you.
+  includes:
+    - Chat assistant trained on your website, services and FAQs
+    - Answers questions 24/7 and suggests the right service or product
+    - Collects names, emails and phone numbers and sends them to you
+    - Links to booking, ordering or contact
+    - Accessible design (works with keyboard and screen readers)
+    - Tested with real customer questions before launch
+  whoFor: Businesses that get lots of repeat questions or want to capture leads after hours.
+  price:
+    - Setup from $350
+    - Then from $59/mo
+  faq:
+    - question: Will it make things up?
+      answer: It only answers from the information you approve, and it hands off to you when it doesn't know.
+    - question: Can it book appointments?
+      answer: It can link customers straight to your booking page.
+    - question: Can I see the conversations?
+      answer: Yes, you can review chats and leads.
+  related: [ai-phone-receptionist-booking, ecommerce-online-ordering, workflow-automation]
+
 - id: workflow-automation
-  order: 9
+  order: 10
   group: ai-automation
   title: Workflow Automation
   summary: Connect your forms, inbox, calendar and CRM so tasks happen automatically.
+  metaTitle: "Workflow Automation for Teams & Nonprofits | BeeKai Labs"
+  metaDescription: Connect your forms, inbox, calendar and CRM so follow-ups, reminders and data entry happen automatically. Tested, documented automations. Setup from $750.
+  intro: "Copying form submissions into spreadsheets, sending the same follow-up emails, chasing reminders: these small tasks add up. We connect your tools so they happen automatically and nothing falls through the cracks."
   includes:
-    - Form submissions sent to email/CRM, auto-replies, lead follow-ups
-    - Appointment reminders to reduce no-shows
-  whoFor: Small teams that copy information between forms, inboxes, calendars and a CRM by hand.
-  status: available
+    - Review of your current process and where time is lost
+    - "Automations such as: form → inbox/CRM/sheet, booking confirmations, reminders, lead follow-ups"
+    - Built with reliable tools (Make) and your existing apps
+    - Testing and error alerts
+    - Simple documentation of how each workflow works
+  whoFor: Small teams, public and nonprofit organizations spending hours on repetitive admin work.
+  price:
+    - Setup from $750
+    - Plus a small monthly fee per workflow where needed
+  faq:
+    - question: Do I need new software?
+      answer: Usually not. We connect the tools you already use.
+    - question: What if something breaks?
+      answer: You get an alert, and care plans include monitoring and fixes.
+    - question: Can you automate review requests?
+      answer: Yes, see [Review & Reputation Automation](/services/review-reputation-automation/).
+  related: [app-tool-integrations, review-reputation-automation, ai-readiness-consulting]
+
 - id: review-reputation-automation
-  order: 10
+  order: 11
   group: ai-automation
   title: Review & Reputation Automation
   summary: Automatically ask happy customers for Google reviews after each visit.
-  includes: []
-  whoFor: Local businesses that want more Google reviews without asking each customer in person.
-  status: available
-- id: custom-ai-tools
-  order: 11
-  group: ai-automation
-  title: Custom AI Tools
-  summary: AI-powered tools built around your business, such as content generators, quote calculators and internal assistants.
-  includes: []
-  status: coming-soon
+  priceNote: From $39/mo
+  metaTitle: "Automated Google Review Requests for Shops | BeeKai Labs"
+  metaDescription: Get more Google reviews with automatic, friendly review requests sent after each visit or purchase, plus reminders to reply. Setup from $300, then from $39/mo.
+  intro: Reviews are one of the biggest factors in local search and AI recommendations. We set up automatic, friendly review requests after each visit, so your rating grows without you having to remember to ask.
+  includes:
+    - Automatic text or email after each visit or purchase
+    - Direct link to your Google review page
+    - Customizable message in your brand's voice
+    - Reminders for owners to reply to new reviews
+    - Monthly review count in your report (with a care plan)
+  whoFor: Any local business that wants more Google reviews.
+  price:
+    - Setup from $300
+    - Then from $39/mo
+  faq:
+    - question: Is it allowed by Google?
+      answer: Yes. Asking customers for honest reviews is fine. We never buy or filter reviews.
+    - question: Will customers find it annoying?
+      answer: We send one friendly message, at the right time, and never spam.
+    - question: Does it work with my booking system?
+      answer: Usually yes. We connect it to your booking or POS system.
+  related: [local-seo-google-business-profile, workflow-automation, booking-appointment-websites]
 
-# ---------- Software Integration & Development ----------
+# ---------- Integrations & Development ----------
 - id: app-tool-integrations
   order: 12
   group: integrations-development
   title: App & Tool Integrations
-  summary: Booking, payments, online ordering, email marketing, calendars and CRMs connected to your website.
-  includes: []
-  whoFor: Businesses whose booking, payment, ordering or email tools don't talk to their website yet.
-  status: available
+  summary: Booking, payments, ordering, email marketing, calendars and CRMs connected to your website.
+  metaTitle: "Booking, Payment & CRM Website Integrations | BeeKai Labs"
+  metaDescription: "Connect booking, payments, online ordering, email marketing, calendars and CRMs to your site with Square, Shopify, Stripe, Cal.com and more, tested end to end."
+  intro: Your website should work with the tools you already use. We connect booking, payments, ordering, email lists and CRMs, so information flows automatically and customers get a smooth experience.
+  includes:
+    - "Booking: Square Appointments, Fresha, Cal.com"
+    - "Payments and ordering: Square, Shopify, Stripe"
+    - Email marketing and CRM connections
+    - Google Calendar, Sheets and forms
+    - Testing of every connection before launch
+  whoFor: Businesses and organizations using several tools that don't talk to each other.
+  price:
+    - Included in Booking & Ordering and Connected Business packages
+    - Otherwise from $85/hr or quoted per project
+  faq:
+    - question: Can you connect the tools I already have?
+      answer: Yes, in most cases. We'll check during your free preview.
+    - question: Who owns the accounts?
+      answer: You do. We set everything up in your name and add ourselves as helpers.
+    - question: What if a tool changes or breaks?
+      answer: Care plans include checks and fixes.
+  related: [workflow-automation, booking-appointment-websites, custom-web-applications]
+
 - id: custom-web-applications
   order: 13
   group: integrations-development
   title: Custom Web Applications
-  summary: Dashboards, client portals, forms and internal tools built with modern tech (React, TypeScript).
-  includes: []
-  whoFor: Teams that need a dashboard, client portal, form or internal tool that off-the-shelf software doesn't cover.
-  status: available
+  summary: Dashboards, client portals, forms and internal tools built with modern technology.
+  metaTitle: Custom Web Apps, Portals & Dashboards (React) | BeeKai Labs
+  metaDescription: "Custom web applications built with React and TypeScript, from client portals and intake forms to internal dashboards. Secure, accessible, tested and yours."
+  intro: When off-the-shelf tools don't fit, we build custom web apps with React and TypeScript, from client portals and intake forms to internal dashboards.
+  includes:
+    - Discovery session to map what you need
+    - Custom design and development (React, TypeScript)
+    - Secure logins and data handling
+    - Accessibility (WCAG 2.2 AA) and full QA testing
+    - Documentation and handover
+  whoFor: Businesses and organizations with a specific process no standard tool handles well.
+  price:
+    - Custom quote
+    - After a free consultation
+  faq:
+    - question: How long does it take?
+      answer: It depends on scope. Small tools take a few weeks. We'll give you a clear timeline in your quote.
+    - question: Do I own the code?
+      answer: Yes, the finished application belongs to you once it's paid in full.
+    - question: Can it connect to our existing systems?
+      answer: Yes, we can integrate with most tools that have an API.
+  related: [app-tool-integrations, qa-website-testing, digital-strategy-roadmap]
+
 - id: qa-website-testing
   order: 14
   group: integrations-development
   title: QA & Website Testing
-  summary: Professional testing before launch, covering mobile, browsers, forms, links, speed and accessibility, with a written report.
-  includes: []
-  whoFor: Business owners and teams who want an independent check of a website before it goes live.
-  status: available
-- id: mobile-app-development
+  summary: Professional testing before launch, covering phones, browsers, forms, speed and accessibility, with a written report.
+  metaTitle: "Website QA Testing, Forms & Accessibility | BeeKai Labs"
+  metaDescription: "Professional website testing on phones and browsers, with every form, booking and payment flow checked, plus speed, SEO and accessibility, in a written report."
+  intro: A broken form or booking button costs you customers without you knowing. Our QA background means every site is tested the way professional software is tested, and we offer the same testing for sites built by others.
+  includes:
+    - Testing on iPhone and Android, Chrome, Safari and Edge
+    - Every form, booking, payment and chat flow tested end to end
+    - Broken links, speed and SEO checks
+    - text: "**Accessibility check:** automated scan, keyboard-only test, screen reader pass, zoom and contrast checks. Need more? See [Accessibility Audits & Fixes](/services/accessibility-audits-fixes/)."
+      highlight: true
+    - Written report with screenshots and priorities
+  whoFor: Anyone launching a new site, or worried their current site has hidden problems.
+  price:
+    - Included in every BeeKai website
+    - "Standalone testing: custom quote"
+  faq:
+    - question: Do you test sites you didn't build?
+      answer: Yes. We test any website and give you a clear report.
+    - question: Do you fix the problems too?
+      answer: We can, or your developer can use our report.
+    - question: Does it include accessibility?
+      answer: Yes, a basic accessibility check is included. For a full audit, see [Accessibility Audits & Fixes](/services/accessibility-audits-fixes/).
+  related: [accessibility-audits-fixes, website-redesign, monthly-care-plans]
+
+- id: accessibility-audits-fixes
   order: 15
   group: integrations-development
-  title: Mobile App Development
-  summary: iOS and Android apps for your business.
-  includes: []
-  status: coming-soon
+  title: Accessibility Audits & Fixes
+  summary: Make your website usable for everyone. We test to WCAG 2.2 AA, fix the issues and write your accessibility statement.
+  cardText: Make your site usable for everyone. We test to WCAG 2.2 AA, fix issues and write your accessibility statement.
+  priceNote: Audit from $400
+  inMenu: true
+  metaTitle: "Website Accessibility Audits (WCAG 2.2) | BeeKai Labs"
+  metaDescription: "WCAG 2.2 AA accessibility audits with keyboard, screen reader, zoom and contrast tests, a written report, fixes and an accessibility statement. From $400."
+  intro: More than 1 in 4 US adults has a disability, according to the CDC. An accessible website works for people who use screen readers, keyboards, zoom or voice control, and it's often easier for everyone to use. Public bodies now have firm web accessibility deadlines, and every business benefits from getting this right.
+  includes:
+    - Full audit against WCAG 2.2 AA (includes WCAG 2.1 AA)
+    - "Automated scan of every page template, plus manual testing: keyboard only, screen reader (VoiceOver, NVDA), 200% zoom, small screens and color contrast"
+    - PDF and video check (tags, captions)
+    - Written report with priorities, screenshots and how to fix each issue
+    - Fixes done by us, or guidance for your developer
+    - Accessibility statement page for your site
+    - Optional quarterly re-checks in a care plan
+  whoFor: Public organizations (cities, counties, schools, libraries), nonprofits, healthcare providers, and any business that wants a site everyone can use.
+  price:
+    - Audit from $400
+    - Depends on site size
+    - Fixes quoted after the audit
+    - Included in every new BeeKai website
+  sections:
+    - placement: afterPrice
+      type: note
+      title: We promise our process, not legal compliance
+      text: We build and test to WCAG 2.2 AA and fix any issue we find, but we don't give legal advice and never claim a site is "fully ADA compliant." Please confirm your legal obligations with your counsel.
+  faq:
+    - question: What is WCAG?
+      answer: The Web Content Accessibility Guidelines are the international standard for accessible websites. US rules for public bodies point to WCAG 2.1 Level AA.
+    - question: Do accessibility overlay widgets work?
+      answer: No. Overlays don't fix the underlying problems. We fix the actual code and content.
+    - question: Does my organization have a deadline?
+      answer: Public bodies and some HHS-funded organizations have deadlines in 2027–2028, depending on size. Your counsel can confirm your exact obligations.
+    - question: Will adding new content break accessibility?
+      answer: It can. New PDFs, images and videos need to follow the same rules. Our care plans can check new content for you.
+  related: [qa-website-testing, nonprofit-organization-websites, website-redesign]
 
-# ---------- Local SEO & Online Growth ----------
+# ---------- Local SEO & Growth ----------
 - id: local-seo-google-business-profile
   order: 16
   group: local-seo-growth
   title: Local SEO & Google Business Profile
-  summary: Optimize your Google profile and Maps listing so locals find you first.
+  summary: Get found on Google, Maps and in AI search like ChatGPT, Gemini and Google AI Overviews.
+  cardText: Get found on Google, Maps and in AI search like ChatGPT and Google AI Overviews.
+  priceNote: From $300/mo
+  metaTitle: Local SEO, Google Business Profile & AI Search | BeeKai Labs
+  metaDescription: Get found on Google, Maps and in AI search like ChatGPT and Google AI Overviews. Google profile setup, listings, on-page SEO and monthly reports from $300/mo.
+  intro: When people look for a business near them, they search Google and Maps, and more and more of them now ask AI assistants like ChatGPT, Gemini or Perplexity for a recommendation. Google itself now shows AI-written answers at the top of many results. If search engines and AI tools can't clearly understand your business, they won't recommend it.
+  sections:
+    - placement: afterIntro
+      type: cards
+      title: "Search has changed: SEO, AEO and GEO"
+      items:
+        - label: SEO
+          title: Rank on Google and Maps
+          text: Show up in search results and the local map pack.
+        - label: AEO
+          title: Be the answer
+          text: Get featured in "People also ask," voice assistants and Google AI Overviews.
+        - label: GEO
+          title: Get recommended by AI
+          text: Be the business ChatGPT, Perplexity, Gemini and Claude suggest.
+      note: One strong website plus a well-managed Google profile covers all three.
+    - placement: afterIntro
+      type: callout
+      title: Why AI search matters now
+      text: Google is still where most people search, but a growing share of customers, especially younger ones, now start with an AI assistant. AI tools give one short answer instead of ten links, so being included in that answer matters more than ever. AI tools also skip businesses with missing or conflicting information. We make sure your details are clear, consistent and easy for AI to trust.
+    - placement: afterPrice
+      type: note
+      title: What we promise
+      text: "We do the work that moves rankings and track progress every month. No one can honestly guarantee a #1 ranking or an AI recommendation, and local SEO usually takes weeks to months."
   includes:
-    - Profile setup and cleanup, photos, categories, hours
-    - Consistent info across Google, Yelp, Facebook and Apple Maps
-  whoFor: Local businesses that want to show up on Google and Maps when nearby customers search.
-  status: available
+    - "Google Business Profile setup or cleanup: categories, services, hours, 10+ photos, website and booking links"
+    - Bing Places and Apple Business Connect claimed
+    - Same name, address, phone and hours on every listing (Yelp, Facebook and more)
+    - "On-page SEO: titles, descriptions, headings and local keywords"
+    - FAQ content written around real customer questions, with FAQ schema
+    - "AI-search setup: structured data, a clear \"key facts\" block, AI crawlers allowed"
+    - Review strategy and automatic review requests (optional)
+    - "Monthly check: Google rankings plus what ChatGPT, Perplexity and Gemini say about your business, in a one-page report"
+  whoFor: Local businesses and organizations that want more calls, visits and bookings from people nearby.
+  price:
+    - Ongoing Local SEO + AI search from $300/mo
+    - Google profile setup free with any website (otherwise up to $350)
+  faq:
+    - question: What's the difference between SEO and GEO?
+      answer: SEO helps you rank in Google results. GEO helps AI assistants like ChatGPT understand and recommend your business.
+    - question: How long until I see results?
+      answer: Google profile improvements can help within weeks. Rankings usually build over a few months.
+    - question: Do reviews really matter?
+      answer: Yes. Reviews are one of the strongest signals for Google Maps and AI recommendations.
+    - question: Can you check what AI says about my business?
+      answer: Yes. Every month we ask AI tools your customers' top questions and report whether you're mentioned.
+  related: [on-page-seo, review-reputation-automation, content-blog]
+
 - id: on-page-seo
   order: 17
   group: local-seo-growth
   title: On-Page SEO
-  summary: Page titles, descriptions, speed, sitemap and structured data so Google understands your site.
-  includes: []
-  whoFor: Website owners who want Google to understand their pages and show them for the right searches.
-  status: available
+  summary: Titles, descriptions, speed, sitemap and structured data so Google and AI tools understand your site.
+  metaTitle: "On-Page & Technical SEO for Websites | BeeKai Labs"
+  metaDescription: "Page titles, meta descriptions, headings, speed, structured data, sitemaps and Search Console setup, so Google, Bing and AI tools understand your website."
+  intro: Even a beautiful site can be invisible if search engines can't read it. We fix the technical and on-page details that help Google, Bing and AI tools understand what you do and where.
+  includes:
+    - Unique page titles and meta descriptions (service + town + brand)
+    - One clear H1 and logical headings on every page
+    - Speed improvements (mobile PageSpeed in the green)
+    - Image optimization with descriptive alt text
+    - "Structured data: LocalBusiness, Service and FAQ schema"
+    - Sitemap, robots.txt and Search Console setup
+    - AI crawlers allowed; optional llms.txt summary
+  whoFor: Businesses with an existing site that isn't showing up in search.
+  price:
+    - Included in every BeeKai website
+    - "For existing sites: from $85/hr or quoted after a free audit"
+  faq:
+    - question: Can you improve a site you didn't build?
+      answer: Yes, in most cases. We'll review it in a free audit first.
+    - question: What is structured data?
+      answer: Behind-the-scenes code that tells Google and AI tools your hours, services, prices and location.
+    - question: Will this help with AI search?
+      answer: Yes. Clear structure and schema make it easier for AI tools to understand and quote your site.
+  related: [local-seo-google-business-profile, free-website-digital-audit, website-redesign]
+
 - id: content-blog
   order: 18
   group: local-seo-growth
   title: Content & Blog
-  summary: Helpful articles that answer your customers' questions and build trust.
-  includes: []
-  whoFor: Businesses that want to answer customer questions and build trust with helpful articles.
-  status: available
-- id: google-meta-ads
-  order: 19
-  group: local-seo-growth
-  title: Google Ads & Meta (Facebook/Instagram) Ads
-  summary: Targeted ad campaigns with clear monthly reporting.
-  includes: []
-  status: coming-soon
-- id: social-media-management
-  order: 20
-  group: local-seo-growth
-  title: Social Media Management
-  summary: Consistent posts and branded graphics for Instagram and Facebook.
-  includes: []
-  status: coming-soon
+  summary: Helpful articles and FAQs that answer your customers' questions and build trust.
+  metaTitle: "Content Writing, FAQs & Blog Posts for SEO | BeeKai Labs"
+  metaDescription: "Helpful articles and FAQ pages that answer your customers' real questions, so you show up in Google and get quoted by AI tools. Copywriting from $100/page."
+  intro: People search with questions like "how much does a gel manicure cost?" or "how often should I service my furnace?" Content that answers those questions clearly helps you show up in Google and get quoted by AI tools.
+  includes:
+    - Topic list based on your customers' real questions
+    - Articles and FAQ pages written in plain, clear language
+    - Answer-first format (the answer in the first one or two sentences)
+    - Images with alt text, internal links to your services and booking
+    - FAQ schema where appropriate
+  whoFor: Businesses that want to build trust and show up for more searches over time.
+  price:
+    - Copywriting from $100/page
+    - Ongoing content in Growth Care and Local SEO plans
+  faq:
+    - question: Do I need a blog?
+      answer: Not always. A strong FAQ page and detailed service pages are often enough for local businesses.
+    - question: Will you write in my voice?
+      answer: Yes. We review your style and get your approval before publishing.
+    - question: How often should I post?
+      answer: Quality beats quantity. Even one helpful article a month makes a difference.
+  related: [local-seo-google-business-profile, on-page-seo, monthly-care-plans]
 
 # ---------- Digital Consulting ----------
 - id: free-website-digital-audit
-  order: 21
+  order: 19
   group: digital-consulting
   title: Free Website & Digital Audit
   summary: We review your website, Google profile and online presence, and show you what to fix first.
-  includes: []
-  whoFor: Anyone who is not sure where their website or online presence stands and what to fix first.
-  status: available
+  priceNote: Free
+  metaTitle: "Free Website & Digital Audit for Your Business | BeeKai Labs"
+  metaDescription: "A free mini audit of your website, Google profile, listings, accessibility and what AI tools say about you, with top priorities. Full audit from $350."
+  intro: Not sure what's holding your website back? We'll take a look at your site, Google profile, listings and how AI tools describe your business, and give you a clear, prioritized list of what to fix.
+  includesTitle: What's included (mini audit, free)
+  includes:
+    - "Website check on phone and desktop: speed, clarity, broken links"
+    - Google Business Profile and listings review
+    - Quick accessibility check
+    - What ChatGPT and Google say about your business
+    - Top 3–5 priorities
+  sections:
+    - placement: afterIncludes
+      type: callout
+      title: Full audit + written plan
+      text: Detailed SEO, AI-search and accessibility review with a step-by-step plan. **From $350, credited toward your project.**
+  whoFor: Any business or organization wondering why its website isn't bringing in customers.
+  price:
+    - Mini audit free
+    - Full audit + written plan from $350
+    - Credited toward your project
+  faq:
+    - question: Is the mini audit really free?
+      answer: Yes, with no obligation.
+    - question: Do I need a website to get an audit?
+      answer: No. We can review your Google profile and social pages instead.
+    - question: What happens after?
+      answer: You decide. You can fix things yourself, or we can quote the work.
+  related: [digital-strategy-roadmap, local-seo-google-business-profile, accessibility-audits-fixes]
+
 - id: digital-strategy-roadmap
-  order: 22
+  order: 20
   group: digital-consulting
   title: Digital Strategy & Roadmap
   summary: A step-by-step plan for your website, tools and marketing, matched to your budget.
-  includes: []
-  whoFor: Owners and teams who want a step-by-step plan for their website, tools and marketing that fits their budget.
-  status: available
+  metaTitle: "Digital Strategy & Roadmap for Your Business | BeeKai Labs"
+  metaDescription: "Get a prioritized, step-by-step plan for your website, tools and marketing, with cost and time estimates for each step, matched to your budget. From $125/hr."
+  intro: Should you invest in a new website, online booking, ads or AI tools first? We help you decide, and give you a clear roadmap you can follow with us or on your own.
+  includes:
+    - Discovery session about your goals, customers and budget
+    - Review of your website, tools and online presence
+    - "Prioritized roadmap: what to do now, next and later"
+    - Cost and time estimates for each step
+    - Follow-up call to answer questions
+  whoFor: Business owners and organizations planning their next step online.
+  price:
+    - From $125/hr
+    - Most roadmaps take 2–4 hours
+  faq:
+    - question: Do I have to hire you for the work?
+      answer: No. The roadmap is yours to use however you like.
+    - question: Can you work with our existing team or vendor?
+      answer: Yes.
+  related: [free-website-digital-audit, ai-readiness-consulting, training-walkthroughs]
+
 - id: ai-readiness-consulting
-  order: 23
+  order: 21
   group: digital-consulting
   title: AI Readiness Consulting
   summary: Find out where AI can save your team time, and how to use it safely and responsibly.
-  includes: []
-  whoFor: Teams curious about where AI can save time and how to use it safely and responsibly.
-  status: available
+  metaTitle: "AI Readiness Consulting for Small Teams | BeeKai Labs"
+  metaDescription: Find out where AI can save your team time and how to use it safely. Tool recommendations, simple AI use guidelines and a hands-on team demo. From $125 an hour.
+  intro: AI tools can save hours every week, but it's hard to know where to start or what's safe. We look at how your team works, find the best opportunities, and help you set simple rules for using AI responsibly.
+  includes:
+    - Review of your daily tasks and where time is lost
+    - Recommended AI tools and use cases (writing, scheduling, customer questions, admin)
+    - "Simple AI use guidelines: privacy, accuracy and disclosure"
+    - Hands-on demo with your team
+    - Written summary with next steps
+  whoFor: Small businesses, public and nonprofit organizations curious about AI but unsure where to begin.
+  price:
+    - From $125/hr
+  faq:
+    - question: Is AI safe to use with customer data?
+      answer: It can be, with the right tools and rules. We help you set those rules.
+    - question: Do we need technical staff?
+      answer: No. We focus on tools anyone can use.
+  related: [workflow-automation, ai-chat-assistant, training-walkthroughs]
+
 - id: training-walkthroughs
-  order: 24
+  order: 22
   group: digital-consulting
   title: Training & Walkthroughs
-  summary: Learn to update your own website and use your new tools with confidence.
-  includes: []
-  whoFor: Owners and staff who want to update their own website and use their new tools with confidence.
-  status: available
-- id: nonprofit-government-technology-services
-  order: 25
-  group: digital-consulting
-  title: Nonprofit & Government Technology Services
-  summary: Websites, accessibility, automation and QA for public-sector and nonprofit organizations.
-  includes: []
-  status: coming-soon
+  summary: Learn to update your site and use your new tools with confidence.
+  metaTitle: Website & Tools Training for Owners and Staff | BeeKai Labs
+  metaDescription: "Recorded walkthroughs that teach you and your team to update your website and use booking, ordering, AI tools and automations with confidence. From $125/hr."
+  intro: A great website is only useful if you can keep it up to date. We train you and your team to update content, manage bookings and use your new tools, in plain language and at your pace.
+  includes:
+    - Live walkthrough (in person or online), recorded for later
+    - One-page "How to update your site" guide
+    - Training on booking, ordering, AI tools or automations
+    - Follow-up questions answered by email
+  whoFor: Owners and staff taking over day-to-day updates.
+  price:
+    - Owner training included with Booking & Ordering sites
+    - Otherwise from $125/hr
+  faq:
+    - question: Can you train our whole team?
+      answer: Yes, in person or online.
+    - question: What if I forget something later?
+      answer: You keep the recording and guide, and care plans include help.
+  related: [monthly-care-plans, ai-readiness-consulting, updates-small-changes]
 
 # ---------- Website Care & Support ----------
 - id: monthly-care-plans
-  order: 26
+  order: 23
   group: website-care-support
   title: Monthly Care Plans
-  summary: Uptime and form checks, backups, small edits and a monthly report.
-  priceNote: From $50/mo.
-  includes: []
-  whoFor: Website owners who want someone to keep an eye on their site, back it up and handle small edits.
-  status: available
+  summary: We keep your site secure, up to date and working, with small edits and a monthly report.
+  priceNote: From $79/mo
+  metaTitle: "Website Care Plans: Updates, Backups & Edits | BeeKai Labs"
+  metaDescription: Website care plans from $79/mo with uptime monitoring, backups, security updates, small edits and monthly reports. 3-month minimum, save 10% when paid yearly.
+  intro: "Websites need care: updates, backups, checks and small changes. Our care plans handle it all, so your site keeps working and keeps improving."
+  sections:
+    - placement: afterIntro
+      type: cards
+      title: Plans
+      items:
+        - title: Essential
+          label: From $79/mo
+          text: Uptime monitoring, backups, security updates, small edits each month.
+        - title: Standard
+          label: From $149/mo
+          badge: Recommended
+          text: More editing time, Google profile updates, monthly report.
+          highlight: true
+        - title: Growth
+          label: From $299/mo
+          text: Even more editing time, local SEO, review automation, quarterly strategy call.
+  includesTitle: Every plan includes
+  includes:
+    - Form and booking checks
+    - Broken-link checks
+    - A monthly AI-search check (we ask AI tools about your business)
+    - Public and nonprofit clients get a quarterly accessibility check
+  price:
+    - From $79/mo
+    - 3-month minimum
+    - Save 10% when paid yearly
+  faq:
+    - question: Do I need a care plan?
+      answer: No. It's optional. Without one, we hand over everything you need to run the site yourself.
+    - question: What counts as a small edit?
+      answer: Things like new photos, hours, prices, menu items or a seasonal banner.
+    - question: Can I switch plans?
+      answer: Yes, at any time.
+  related: [updates-small-changes, local-seo-google-business-profile, website-subscription]
+
 - id: domain-hosting-email-setup
-  order: 27
+  order: 24
   group: website-care-support
   title: Domain, Hosting & Email Setup
-  summary: We set up your domain, free/low-cost hosting and a professional email (you@yourbusiness.com).
-  includes: []
-  whoFor: New businesses and anyone who wants their domain, hosting and professional email set up for them.
-  status: available
+  summary: We set up your domain, free or low-cost hosting and a professional email, all in your name.
+  metaTitle: "Domain, Hosting & Business Email Setup | BeeKai Labs"
+  metaDescription: "We set up your domain, fast and usually free hosting, SSL and a professional you@yourbusiness.com email, all in your name. Setup included with every site."
+  intro: We handle the technical setup so you don't have to, and everything is registered in your name, so you're never locked out.
+  includes:
+    - Domain registration or transfer (Cloudflare Registrar)
+    - Fast, secure hosting (usually free on Cloudflare)
+    - SSL certificate and redirects
+    - Professional email (you@yourbusiness.com) with Google Workspace
+    - Spam protection on forms
+  whoFor: New businesses or anyone moving away from an expensive or confusing setup.
+  price:
+    - Setup included with every website
+    - "You pay the providers directly: domain about $10–$15/year"
+    - Google Workspace email about $7/user/month
+  faq:
+    - question: Who owns my domain?
+      answer: You do. It's registered in your name and paid with your card.
+    - question: Can I keep my current email?
+      answer: Yes, or we can move you to a professional address.
+  related: [website-subscription, website-redesign, monthly-care-plans]
+
 - id: updates-small-changes
-  order: 28
+  order: 25
   group: website-care-support
   title: Updates & Small Changes
   summary: New photos, menu or price updates, seasonal promos, done fast.
-  includes: []
-  whoFor: Website owners who need new photos, menu or price updates, or seasonal promos added quickly.
-  status: available
+  metaTitle: Website Updates & Small Changes, Done Fast | BeeKai Labs
+  metaDescription: "Need new photos, menu or price updates, a seasonal banner or a new section? Send it over and we'll handle it in 2–3 business days. From $85/hr or in a plan."
+  intro: Need a quick update but don't have time? Send it to us and we'll take care of it, usually within 2–3 business days.
+  includes:
+    - Text, photo, price and menu updates
+    - Seasonal banners and promotions
+    - New sections or small layout changes
+    - Quick check after every change
+  price:
+    - Included in care plans
+    - Otherwise from $85/hr
+    - Extra pages from $150
+  faq:
+    - question: How fast are updates done?
+      answer: Usually within 2–3 business days.
+    - question: Can I make small changes myself?
+      answer: Yes. We can add an easy editor so you can update content anytime.
+  related: [monthly-care-plans, training-walkthroughs, website-subscription]

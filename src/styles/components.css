@@ -379,6 +379,17 @@ footer {
   @apply bg-accent/25 pointer-events-none absolute start-1/2 h-96 w-96 -translate-x-1/2 rounded-full blur-3xl;
 }
 
+/* Dark feature card with a corner glow (see components/cards/DarkCard.astro).
+   Used by the "What we do" featured card and the team note, so both stay in sync.
+   Content sits above the glow. */
+.card-dark {
+  @apply bg-theme-darker text-light relative overflow-hidden p-8 md:p-10;
+
+  & > :not(.accent-glow) {
+    @apply relative;
+  }
+}
+
 /* Honeycomb pattern in the homepage hero. It is concentrated behind the hero visual:
    centered on small screens, toward the right on large screens where the visual sits.
    Tweak the strength with the opacity classes and the cell size with background-size
@@ -488,4 +499,9 @@ footer {
 /* Reserve the space of an icon before it is drawn, so nothing shifts when it appears */
 span[data-lucide] {
   @apply inline-block;
+}
+
+/* "Pause animation" button in the hero: stops the looping animations (WCAG 2.2.2) */
+.motion-paused :is(.animate-float, .animate-float-delayed, .animate-glow, .animate-glow-delayed) {
+  animation-play-state: paused !important;
 }

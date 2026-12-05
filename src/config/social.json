@@ -1,29 +1,29 @@
 {
+  "_comment": "Social profiles, shown as icons in the footer and mobile menu and listed as sameAs in the site's JSON-LD. Placeholders until the accounts exist: paste the profile URL into `url` and set `enable` to true. A link is only shown when it is enabled AND has a URL, so no empty icons appear. `label` is the accessible name read by screen readers.",
   "main": [
     {
       "enable": false,
-      "label": "facebook",
-      "icon": "/images/icons/svg/facebook.svg",
-      "url": ""
-    },
-    {
-      "enable": false,
-      "label": "twitter",
-      "icon": "/images/icons/svg/twitter.svg",
-      "url": ""
-    },
-    {
-      "enable": false,
-      "label": "instagram",
+      "label": "Instagram",
       "icon": "/images/icons/svg/instagram.svg",
       "url": ""
     },
     {
       "enable": false,
-      "label": "linkedin",
+      "label": "LinkedIn",
       "icon": "/images/icons/svg/linkedin.svg",
       "url": ""
+    },
+    {
+      "enable": false,
+      "label": "Facebook",
+      "icon": "/images/icons/svg/facebook.svg",
+      "url": ""
+    },
+    {
+      "enable": false,
+      "label": "Google Business Profile",
+      "icon": "/images/icons/svg/google.svg",
+      "url": ""
     }
-  ],
-  "_comment": "TODO: add real profile URLs and set enable to true. Disabled links are not shown anywhere on the site."
+  ]
 }

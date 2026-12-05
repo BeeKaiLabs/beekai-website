@@ -15,6 +15,7 @@ interface Props extends JSONLDProps {
   footerSpaceTop?: boolean;
   headerPosition?: "fixed" | "static" | "sticky";
   hasHeaderDarkBackground?: boolean;
+  hasHeaderSolidBackground?: boolean; // Solid dark navbar, for pages without a dark page header at the top
   hasBodyDarkBackground?: boolean;
   hideOffcanvas?: boolean;
   draft?: boolean;
@@ -37,6 +38,7 @@ let {
   headerPosition = "sticky",
   hideOffcanvas = true,
   hasHeaderDarkBackground = false,
+  hasHeaderSolidBackground = false,
   hasBodyDarkBackground = false,
   footerSpaceTop = true,
   footerLayout = "footer-3",
@@ -56,13 +58,23 @@ className = fitToScreen
 <html lang="en">
   <Head {...props} structuredData={structuredData} />
   <body class:list={[hasBodyDarkBackground && "bg-body-dark"]}>
+    <!-- Skip link: the first thing keyboard users reach; visible only when focused (WCAG 2.4.1) -->
+    <a
+      href="#main-content"
+      class="font-secondary bg-accent text-dark sr-only z-[100] px-5 py-3 text-sm uppercase focus:not-sr-only focus:fixed focus:start-4 focus:top-4">
+      Skip to content
+    </a>
     <Header
       position={headerPosition}
       hasDarkBackground={hasHeaderDarkBackground}
       hideOffcanvas={hideOffcanvas}
+      class={hasHeaderSolidBackground ? "has-solid-background" : undefined}
     />
 
-    <main class:list={[className]}>
+    <main
+      id="main-content"
+      tabindex="-1"
+      class:list={[className, "outline-none"]}>
       <slot />
     </main>
 
