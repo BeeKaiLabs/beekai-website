@@ -50,7 +50,10 @@ export const inputFieldSchema = z.object({
   type: z.enum(["text", "email", "tel", "radio", "checkbox"]).optional(),
   autocomplete: z.string().optional(), // Browser autofill hint, e.g. "tel"
   id: z.string().optional(),
-  tag: z.literal("textarea").optional(),
+  // textarea | select (native dropdown) | checkboxes (group of checkboxes in a fieldset)
+  tag: z.enum(["textarea", "select", "checkboxes"]).optional(),
+  options: z.array(z.string()).optional(), // Choices for tag "select" and "checkboxes"
+  hint: z.string().optional(), // Short help after the question, e.g. "Choose any that apply"
   rows: z.string().optional(),
   group: z.string().optional(),
   groupLabel: z.string().optional(),

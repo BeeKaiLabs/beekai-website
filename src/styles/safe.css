@@ -51,8 +51,9 @@ select:focus {
 }
 
 /* Label Styling */
+/* Questions: medium weight, so they stand out from the lighter placeholder text */
 .form-label {
-  @apply text-dark mb-4 block font-normal;
+  @apply text-dark mb-3 block font-medium;
 }
 
 /* ----------------------------
@@ -87,6 +88,48 @@ select:focus {
 }
 
 /* ----------------------------
+   Native Select (tag: "select" in the form inputs)
+----------------------------- */
+select.form-input {
+  @apply cursor-pointer bg-position-[right_0_top_0.15rem] pe-8;
+  /* Options use the normal text color, also when the form is on a dark background */
+  & option {
+    @apply text-dark;
+  }
+}
+
+/* Nothing chosen yet: looks like a placeholder */
+select.form-input:has(option[value=""]:checked) {
+  @apply text-dark/70;
+}
+
+/* ----------------------------
+   Checkbox Group (tag: "checkboxes")
+----------------------------- */
+.form-choice {
+  @apply text-dark flex cursor-pointer items-start gap-3 text-base/6;
+}
+
+/* Options sit in a light, indented panel under the question */
+.form-choices-panel {
+  @apply bg-theme-light grid grid-cols-1 gap-x-6 gap-y-3 p-5 sm:grid-cols-2 md:px-6;
+}
+
+/* Hint after the question, e.g. "Choose any that apply" */
+.form-hint {
+  @apply text-text-default block text-sm font-normal sm:ms-1 sm:inline;
+}
+
+/* Square checkbox; the global :focus-visible outline shows the keyboard focus */
+.form-choice-input {
+  @apply border-dark/60 text-accent-text mt-[3px] size-[18px] shrink-0 cursor-pointer rounded-none border-2 bg-transparent;
+  @apply focus:ring-0 focus:ring-offset-0;
+  /* Ticked: filled with the text color, with a white tick */
+  @apply checked:border-current checked:bg-current;
+  @apply focus-visible:outline-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+
+/* ----------------------------
    Form On Dark Backgrounds
 ----------------------------- */
 .form-dark {
@@ -112,6 +155,26 @@ select:focus {
   .form-radio,
   .form-checkbox {
     @apply checked:bg-accent ring-accent checked:ring-accent/25 bg-white/20;
+  }
+
+  .form-choice {
+    @apply text-light;
+  }
+
+  .form-choices-panel {
+    @apply bg-white/5;
+  }
+
+  .form-hint {
+    @apply text-light/70;
+  }
+
+  .form-choice-input {
+    @apply text-accent border-white/60;
+  }
+
+  select.form-input:has(option[value=""]:checked) {
+    @apply text-light/70;
   }
 }
 

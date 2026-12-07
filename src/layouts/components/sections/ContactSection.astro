@@ -63,7 +63,9 @@ if (!enable) {
 
 <section id="contact">
   <div class="container">
-    <div class="grid grid-cols-1 gap-x-20 gap-y-12 lg:grid-cols-2">
+    {/* Text 45% · form 55%, so the form has a bit more room */}
+    <div
+      class="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)]">
       <div class="space-y-8">
         <SectionHeader
           eyebrow={eyebrow}
@@ -76,8 +78,8 @@ if (!enable) {
                 "text-balance max-[575px]:text-[30px] max-[575px]:leading-[1.15]",
                 // Desktop: exactly 2 lines ("Get a free preview" / "of your new website").
                 // The <br> in the title shows from lg; sizes are the largest that keep line 2 on
-                // one line in the left column (448px at lg, 596px from xl)
-                "lg:text-[32px] lg:[&_br]:inline xl:text-[44px]",
+                // one line in the left column (410px at lg, 544px from xl)
+                "lg:text-[29px] lg:[&_br]:inline xl:text-[40px]",
               ].join(" ")
             : undefined}
           descriptionClass={isPage
