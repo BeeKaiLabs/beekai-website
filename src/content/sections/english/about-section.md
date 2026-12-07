@@ -1,7 +1,7 @@
 ---
 enable: true
 title: "Who we are"
-description: "Every business deserves a digital presence it can be proud of. We build thoughtful, easy-to-use websites for first-time founders and established brands alike. A good website does more than look good: it tells your story, connects with your audience and works hard behind the scenes as one of your most valuable business tools."
+description: "BeeKai Labs is a two-person web design, AI and automation studio serving Syracuse & Central New York and Queens & New York City. Every business deserves a digital presence it can be proud of. We build thoughtful, easy-to-use websites for first-time founders and established brands alike. A good website does more than look good: it tells your story, connects with your audience and works hard behind the scenes as one of your most valuable business tools."
 
 # Highlighted callout under the text
 mission:

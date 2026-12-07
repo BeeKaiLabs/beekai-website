@@ -1,4 +1,5 @@
 ---
+import { areaServed, businessRef } from "@/lib/utils/business";
 import Base from "@/layouts/Base.astro";
 import Icons from "@/helpers/Icons.astro";
 import {
@@ -78,11 +79,8 @@ const structuredData = [
     serviceType: title,
     category: group?.data.fullTitle,
     url: pageUrl,
-    provider: {
-      "@type": "Organization",
-      name: config.site.title,
-      url: new URL("/", Astro.site).href,
-    },
+    provider: businessRef(Astro.site!),
+    areaServed,
   },
   ...(faq.length > 0
     ? [

@@ -121,6 +121,8 @@ const industriesCollection = defineCollection({
     icon: z.string(), // Lucide line icon, used when there is no illustration
     illustration: z.string().optional(), // Illustrated SVG in src/assets/images/industries
     benefit: z.string(),
+    metaTitle: z.string().optional(), // Page title for search results ("| BeeKai Labs" is added)
+    metaDescription: z.string().optional(), // 140-160 characters, for search results
     problems: z.array(z.string()),
     solutions: z.array(
       z.object({

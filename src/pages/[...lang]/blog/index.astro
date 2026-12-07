@@ -32,7 +32,12 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))]
   .map((tag) => ({ id: tagId(tag), title: tag }));
 ---
 
-<Base {...page.data} headerPosition="fixed" hasHeaderDarkBackground={true}>
+{/* Kept out of search results (and the sitemap) until at least one post is published */}
+<Base
+  {...page.data}
+  robots={posts.length === 0 ? "noindex, follow" : page.data.robots}
+  headerPosition="fixed"
+  hasHeaderDarkBackground={true}>
   <PageHeader title={title} description={description} />
   <section id="posts">
     <div class="container space-y-10" data-filter-root>

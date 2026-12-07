@@ -1,5 +1,6 @@
 ---
 title: "Autumn's Nail Spa"
+metaDescription: "Concept: a mobile-first website with online booking for Autumn's Nail Spa in Fayetteville/Manlius, NY, a salon that was only on social media until now."
 client: "Autumn's Nail Spa"
 location: "Fayetteville/Manlius, NY"
 weight: 1

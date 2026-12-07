@@ -1,5 +1,6 @@
 ---
 title: "Velvet Haus"
+metaDescription: "Concept: a website for Velvet Haus coffee shop with a photo menu, drink pairings and an events page, built to bring in more regulars and event guests."
 client: "Velvet Haus"
 weight: 2
 categories:
