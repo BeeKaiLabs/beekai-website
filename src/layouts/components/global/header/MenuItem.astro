@@ -12,7 +12,7 @@ const { pathname } = Astro.url;
     <NavDropdownMenu isMobile={Astro.props.isMobile} menu={menu} />
   ) : (
     menu.name && (
-      <li class="nav-item" role="menuitem">
+      <li class="nav-item">
         <a
           {...{
             // Set `rel` attribute for external links or use provided value

@@ -8,6 +8,10 @@ interface Props {
   appearance?: "light" | "dark";
   align?: "center" | "left";
   class?: string;
+  titleTag?: "h1" | "h2"; // h1 when the section is the top of a page (e.g. Free Preview); same size either way
+  titleClass?: string;
+  eyebrowClass?: string;
+  descriptionClass?: string; // Replaces the default "opacity-80" of the description
 }
 
 const {
@@ -17,7 +21,13 @@ const {
   appearance = "light",
   align = "center",
   class: className,
+  titleTag = "h2",
+  titleClass,
+  eyebrowClass,
+  descriptionClass = "opacity-80",
 } = Astro.props;
+
+const TitleTag = titleTag;
 
 const isCentered = align === "center";
 const isDark = appearance === "dark";
@@ -38,6 +48,7 @@ const isDark = appearance === "dark";
             "font-secondary flex items-center gap-2 text-sm font-semibold tracking-widest uppercase",
             isCentered && "justify-center",
             isDark ? "text-accent-light" : "text-dark",
+            eyebrowClass,
           ]}>
           <svg
             viewBox="0 0 100 115.47"
@@ -49,18 +60,20 @@ const isDark = appearance === "dark";
         </p>
       )}
       {title && (
-        <h2
+        <TitleTag
           class:list={[
+            titleTag === "h1" && "text-h2-sm md:text-h2", // h1 keeps the section heading size
             !eyebrow && "section-title",
             !eyebrow && isCentered && "section-title-center",
             isDark && "text-light",
+            titleClass,
           ]}
           set:html={markdownify(title)}
         />
       )}
       {description && (
         <p
-          class:list={["text-lg opacity-80", isDark && "text-light"]}
+          class:list={["text-lg", descriptionClass, isDark && "text-light"]}
           set:html={markdownify(description)}
         />
       )}

@@ -10,6 +10,7 @@
   --color-accent: #ff6a1a; /* Main orange: buttons, highlights, links */
   --color-accent-hover: #e85a0c; /* Hover and pressed states */
   --color-accent-light: #ff8a4c; /* Gradients and icons on dark backgrounds */
+  --color-accent-text: #c2410c; /* Orange for small text and link hovers on light backgrounds (4.75:1 or more, WCAG AA) */
   --color-accent-soft: rgba(255, 106, 26, 0.12); /* Badges, card glows, soft backgrounds */
   --color-accent-blue: #1601ac;
   --color-body: #fff;

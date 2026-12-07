@@ -1,34 +1,53 @@
 # Tools we work with, shown as a logo strip on the homepage.
-# Do not add partner or certification badges unless confirmed.
-#   logo:  optional SVG in src/assets/images/logos (single-color marks from https://simpleicons.org work best).
-#          Without a logo only the name is shown.
+# Do not add partner or certification wording or badges.
+#   logo:  optional SVG in src/assets/images/logos, from Simple Icons (https://simpleicons.org, simple-icons v16.39.0).
+#          Without a logo only the name is shown (Simple Icons has no Google Business Profile,
+#          Google Workspace or OpenAI mark).
 #   color: the brand color the logo takes on hover (from Simple Icons). Logos are gray until hovered.
-- id: astro
-  order: 1
-  name: Astro
-  logo: /images/logos/astro.svg
-  color: "#BC52EE"
-- id: react
-  order: 2
-  name: React
-  logo: /images/logos/react.svg
-  color: "#61DAFB"
-- id: wix-studio
-  order: 3
-  name: Wix Studio
-  logo: /images/logos/wix.svg
-  color: "#0C6EFC"
 - id: google-business-profile
-  order: 4
+  order: 1
   name: Google Business Profile
-  logo: /images/logos/google.svg # Google's own mark; the Business Profile icon is not in Simple Icons
-  color: "#4285F4"
-- id: cloudflare
+- id: square
+  order: 2
+  name: Square
+  logo: /images/logos/square.svg
+  color: "#3E4348"
+- id: shopify
+  order: 3
+  name: Shopify
+  logo: /images/logos/shopify.svg
+  color: "#7AB55C"
+- id: stripe
+  order: 4
+  name: Stripe
+  logo: /images/logos/stripe.svg
+  color: "#635BFF"
+- id: cal-com
   order: 5
+  name: Cal.com # Name only: the Simple Icons mark is a tiny "Cal.com" wordmark that repeats the name
+- id: google-workspace
+  order: 6
+  name: Google Workspace
+- id: make
+  order: 7
+  name: Make
+  logo: /images/logos/make.svg
+  color: "#6D00CC"
+- id: cloudflare
+  order: 8
   name: Cloudflare
   logo: /images/logos/cloudflare.svg
   color: "#F38020"
-- id: web3forms
-  order: 6
-  name: Web3Forms
-  # TODO: add the official Web3Forms logo as src/assets/images/logos/web3forms.svg, then set `logo` and `color`
+- id: astro
+  order: 9
+  name: Astro
+  logo: /images/logos/astro.svg
+  color: "#BC52EE"
+- id: openai
+  order: 10
+  name: OpenAI
+- id: gemini
+  order: 11
+  name: Gemini
+  logo: /images/logos/gemini.svg
+  color: "#8E75B2"

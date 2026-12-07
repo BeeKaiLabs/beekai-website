@@ -27,6 +27,11 @@
       "url": "/about/"
     },
     {
+      "enable": true,
+      "name": "Contact Us",
+      "url": "/contact/"
+    },
+    {
       "enable": false,
       "enableComment": "Blog link hidden from the navbar for now. Set enable to true to show it again.",
       "name": "Blog",
@@ -50,7 +55,8 @@
       "url": "/pricing/"
     },
     {
-      "enable": true,
+      "enable": false,
+      "enableComment": "Blog link hidden from the footer for now. Set enable to true to show it again.",
       "name": "Blog",
       "url": "/blog/"
     },
@@ -58,6 +64,13 @@
       "enable": true,
       "name": "Contact Us",
       "url": "/contact/"
+    },
+    {
+      "enable": true,
+      "name": "Get a Free Preview",
+      "url": "/free-preview/",
+      "highlight": true,
+      "highlightComment": "Shown in the orange accent color so it stands out"
     }
   ],
   "footerLegal": [
@@ -70,6 +83,11 @@
       "enable": true,
       "name": "Terms",
       "url": "/terms/"
+    },
+    {
+      "enable": true,
+      "name": "Accessibility",
+      "url": "/accessibility/"
     }
   ]
 }

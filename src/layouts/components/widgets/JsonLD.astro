@@ -25,10 +25,12 @@ const alternateLangs = config.settings.multilingual.enable
   ? supportedLanguages
   : [];
 
-title =
-  !disableTagline && metaTitle
-    ? `${metaTitle}${config.site.tagline ? taglineSeparator + config.site.tagline : ""}`
-    : config.site.title;
+// Pages that set disableTagline keep their own full title
+title = metaTitle
+  ? disableTagline
+    ? metaTitle
+    : `${metaTitle}${config.site.tagline ? taglineSeparator + config.site.tagline : ""}`
+  : config.site.title;
 
 description = metaDescription ? metaDescription : description;
 canonical = canonical ? canonical : Astro.url.href;

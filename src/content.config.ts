@@ -50,10 +50,8 @@ const serviceGroupsCollection = defineCollection({
     summary: z.string(),
     headline: z.string(),
     intro: z.string(),
-    icon: z.string(),
-    faq: z
-      .array(z.object({ question: z.string(), answer: z.string() }))
-      .default([]),
+    icon: z.string(), // Lucide line icon (nav, footer, /services and fallback)
+    illustration: z.string().optional(), // Illustrated SVG in src/assets/images/services, used on the homepage cards
   }),
 });
 
@@ -65,10 +63,51 @@ const servicesCollection = defineCollection({
     group: z.string(), // id of a service group
     title: z.string(),
     summary: z.string(),
-    includes: z.array(z.string()).default([]),
-    status: z.enum(["available", "coming-soon"]),
-    whoFor: z.string().optional(),
+    cardText: z.string().optional(), // Card text on /services (defaults to summary)
+    badge: z.string().optional(),
     priceNote: z.string().optional(),
+    inMenu: z.boolean().default(false), // Also listed in the header dropdown and footer
+    metaTitle: z.string(),
+    metaDescription: z.string(),
+    intro: z.string(),
+    includesTitle: z.string().optional(),
+    includes: z
+      .array(
+        z.union([
+          z.string(),
+          z.object({ text: z.string(), highlight: z.boolean().optional() }),
+        ]),
+      )
+      .default([]),
+    whoFor: z.string().optional(),
+    price: z.array(z.string()).default([]),
+    sections: z
+      .array(
+        z.object({
+          placement: z.enum(["afterIntro", "afterIncludes", "afterPrice"]),
+          type: z.enum(["callout", "note", "cards"]),
+          title: z.string(),
+          text: z.string().optional(),
+          note: z.string().optional(), // Line under the cards
+          items: z
+            .array(
+              z.object({
+                title: z.string(),
+                text: z.string(),
+                label: z.string().optional(), // Small label above the title (e.g. "SEO" or a price)
+                badge: z.string().optional(),
+                highlight: z.boolean().optional(),
+              }),
+            )
+            .default([]),
+        }),
+      )
+      .default([]),
+    faq: z
+      .array(z.object({ question: z.string(), answer: z.string() }))
+      .default([]),
+    example: z.string().optional(), // Portfolio project id
+    related: z.array(z.string()).default([]),
   }),
 });
 
@@ -79,10 +118,16 @@ const industriesCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     audience: z.string(),
-    icon: z.string(),
+    icon: z.string(), // Lucide line icon, used when there is no illustration
+    illustration: z.string().optional(), // Illustrated SVG in src/assets/images/industries
     benefit: z.string(),
     problems: z.array(z.string()),
-    solutions: z.array(z.string()),
+    solutions: z.array(
+      z.object({
+        text: z.string(),
+        link: z.string().optional(), // Service page, linked on the industry page only
+      }),
+    ),
   }),
 });
 
@@ -112,7 +157,8 @@ const whyUsCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     description: z.string(),
-    icon: z.string(),
+    icon: z.string(), // Lucide line icon, used when there is no illustration
+    illustration: z.string().optional(), // Illustrated SVG in src/assets/images/why-us
   }),
 });
 
@@ -123,13 +169,21 @@ const pricingCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     note: z.string().optional(),
+    layout: z.enum(["cards", "wide", "table"]).default("cards"),
+    columns: z.array(z.string()).optional(), // Table header labels
     items: z.array(
       z.object({
         name: z.string(),
-        price: z.string(),
+        price: z.string().optional(),
         timeline: z.string().optional(),
-        popular: z.boolean().optional(),
+        badge: z.string().optional(), // Also highlights the card
+        description: z.string().optional(),
+        includesLead: z.string().optional(),
         includes: z.array(z.string()).optional(),
+        setup: z.string().optional(), // Three-column tables
+        monthly: z.string().optional(),
+        priceNote: z.string().optional(),
+        link: z.object({ label: z.string(), url: z.string() }).optional(),
       }),
     ),
   }),

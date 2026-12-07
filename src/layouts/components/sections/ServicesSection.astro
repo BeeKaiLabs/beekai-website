@@ -6,6 +6,8 @@ import { getServiceGroups, getServicesByGroup } from "@/lib/utils/siteData";
 import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
 import type { servicesSectionSchema } from "@/sections.schema";
 import FeatureCard from "@/components/cards/FeatureCard.astro";
+import DarkCard from "@/components/cards/DarkCard.astro";
+import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
 import SectionHeader from "@/components/widgets/SectionHeader.astro";
 
 type ServicesContent = NonNullable<z.infer<typeof servicesSectionSchema>>;
@@ -21,6 +23,7 @@ const {
   description,
   cardLinkLabel,
   featuredGroup,
+  featuredMore,
 } = await getSectionContent<ServicesContent>(
   "services-section",
   Astro.props.content,
@@ -54,11 +57,24 @@ if (!enable) {
         {
           featured && (
             <li class="sm:col-span-2 lg:row-span-2" data-reveal>
-              <div class="bg-theme-darker text-light relative flex h-full flex-col gap-6 overflow-hidden p-8 md:p-10">
-                <div class="accent-glow -end-40 -bottom-64 start-auto translate-x-0" aria-hidden="true" />
-                <span class="bg-accent-soft text-accent-light relative inline-flex size-16 items-center justify-center">
-                  <Icons icon={featured.data.icon as any} class="size-8" aria-hidden="true" />
-                </span>
+              <DarkCard class="hover:border-accent/50 flex h-full flex-col gap-6 border border-transparent transition duration-300 motion-reduce:transition-none">
+                {featured.data.illustration ? (
+                  <OptimizedImage
+                    src={featured.data.illustration}
+                    alt=""
+                    width={96}
+                    height={96}
+                    class="relative size-[96px] shrink-0"
+                  />
+                ) : (
+                  <span class="bg-accent-soft text-accent-light relative inline-flex size-16 items-center justify-center">
+                    <Icons
+                      icon={featured.data.icon as any}
+                      class="size-8"
+                      aria-hidden="true"
+                    />
+                  </span>
+                )}
                 <h3 class="text-h4-sm md:text-h4 text-light relative">
                   {featured.data.title}
                 </h3>
@@ -77,18 +93,30 @@ if (!enable) {
                         <span>{service.data.title}</span>
                       </li>
                     ))}
+                    {featuredMore && (
+                      <li class="text-light/60 sm:col-span-2">
+                        {featuredMore}
+                      </li>
+                    )}
                   </ul>
                 )}
                 {cardLinkLabel && (
                   <a
-                    href={getLocaleUrlCTM(`/services/#${featured.id}`, Astro.currentLocale)}
+                    href={getLocaleUrlCTM(
+                      `/services/#${featured.id}`,
+                      Astro.currentLocale,
+                    )}
                     class="font-secondary text-light hover:text-accent relative mt-auto inline-flex items-center gap-2 pt-2 text-sm uppercase">
                     {cardLinkLabel}
                     <span class="sr-only">: {featured.data.title}</span>
-                    <Icons icon="ArrowRight" class="size-4" aria-hidden="true" />
+                    <Icons
+                      icon="ArrowRight"
+                      class="size-4"
+                      aria-hidden="true"
+                    />
                   </a>
                 )}
-              </div>
+              </DarkCard>
             </li>
           )
         }
@@ -97,6 +125,7 @@ if (!enable) {
             <li data-reveal>
               <FeatureCard
                 icon={group.data.icon}
+                illustration={group.data.illustration}
                 title={group.data.title}
                 description={group.data.summary}
                 link={
