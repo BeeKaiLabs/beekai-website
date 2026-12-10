@@ -31,7 +31,10 @@ const {
 const services = await getServices();
 const groups = (await getServiceGroups()).map((group) => ({
   ...group,
-  services: services.filter((service) => service.data.group === group.id),
+  services: services.filter(
+    (service) =>
+      service.data.group === group.id && service.data.showCard !== false,
+  ),
 }));
 
 if (!enable) {
@@ -41,6 +44,7 @@ if (!enable) {
 
 <section id="service-groups">
   <div class="container space-y-20 md:space-y-28">
+    <div class="space-y-8 md:space-y-10">
     {
       featured && (
         <aside
@@ -91,6 +95,19 @@ if (!enable) {
       )
     }
 
+    {
+      featured && (
+        <div class="flex justify-center">
+          <CustomButton
+            label="See Pricing"
+            url="/pricing/"
+            hoverEffect="creative-fill"
+            class="btn-accent effect-color-dark"
+          />
+        </div>
+      )
+    }
+
     <nav aria-label={jumpMenuLabel}>
       <ul class="flex flex-wrap justify-center gap-3">
         {
@@ -104,6 +121,7 @@ if (!enable) {
         }
       </ul>
     </nav>
+    </div>
 
     {
       groups.map((group) => (

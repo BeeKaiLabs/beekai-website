@@ -11,8 +11,14 @@
       "url": "/services/",
       "hasChildren": true,
       "childrenFrom": "serviceGroups",
-      "childrenFromComment": "The dropdown items are generated from src/content/data/service-groups.yml",
-      "children": [],
+      "childrenFromComment": "Service groups and menu services are generated from content data; custom links below follow them.",
+      "children": [
+        {
+          "enable": true,
+          "name": "Pricing",
+          "url": "/pricing/"
+        }
+      ],
       "overviewLabel": "All Services",
       "overviewLabelComment": "Label of the link to the Services page inside the mobile menu"
     },
@@ -23,12 +29,12 @@
     },
     {
       "enable": true,
-      "name": "About Us",
+      "name": "About",
       "url": "/about/"
     },
     {
       "enable": true,
-      "name": "Contact Us",
+      "name": "Contact",
       "url": "/contact/"
     },
     {

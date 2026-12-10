@@ -419,7 +419,7 @@ Google is still where most people search, but a growing share of customers, espe
 - *What happens after?* You decide. You can fix things yourself, or we can quote the work.
 **Related:** Digital Strategy & Roadmap · Local SEO · Accessibility Audits & Fixes
 
-### Digital Strategy & Roadmap — /services/digital-strategy-roadmap/
+<!-- ### Digital Strategy & Roadmap — /services/digital-strategy-roadmap/ -->
 **Summary:** A step-by-step plan for your website, tools and marketing, matched to your budget.
 **Intro:** Should you invest in a new website, online booking, ads or AI tools first? We help you decide, and give you a clear roadmap you can follow with us or on your own.
 **What's included:**
@@ -475,8 +475,8 @@ Google is still where most people search, but a growing share of customers, espe
 **Intro:** Websites need care: updates, backups, checks and small changes. Our care plans handle it all, so your site keeps working and keeps improving.
 **Plans (cards):**
 - **Essential — from $79/mo:** uptime monitoring, backups, security updates, small edits each month
-- **Standard — from $149/mo (Recommended):** more editing time, Google profile updates, monthly report
-- **Growth — from $299/mo:** even more editing time, local SEO, review automation, quarterly strategy call
+- **Standard — from $149/mo (Recommended):** 2 rounds of revisions, Google profile updates, monthly report
+- **Growth — from $299/mo:** 4 rounds of revisions, local SEO, review automation, weekly reports
 **Every plan includes:** form and booking checks, broken-link checks, and a monthly AI-search check (we ask AI tools about your business). Public and nonprofit clients get a quarterly accessibility check.
 **Terms:** 3-month minimum · Save 10% when paid yearly
 **FAQ:**

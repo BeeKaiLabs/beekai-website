@@ -4,7 +4,7 @@
 # Email, phone and service area come from `settings.contactInfo` in src/config/config.toml
 enable: true
 eyebrow: "Get in touch"
-title: "Let's talk about your project"
+title: "Let's build something that works for you."
 description: "Questions about websites, AI tools, automation or consulting? Send us a message and we'll get back to you."
 note: "We reply within 1 business day."
 secondaryNote: "No contracts, no pressure. Just a friendly conversation."

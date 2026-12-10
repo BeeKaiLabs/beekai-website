@@ -29,4 +29,7 @@ export const getServices = () => getOrdered("services");
 
 // Services of one group, in file order
 export const getServicesByGroup = async (groupId: string) =>
-  (await getServices()).filter((service) => service.data.group === groupId);
+  (await getServices()).filter(
+    (service) =>
+      service.data.group === groupId && service.data.showCard !== false,
+  );
