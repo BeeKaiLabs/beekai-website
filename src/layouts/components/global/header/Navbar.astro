@@ -36,6 +36,7 @@ main = main.map((menu) =>
             name: service.data.title,
             url: `/services/${service.id}/`,
           })),
+          ...(menu.children ?? []),
         ],
       }
     : menu,

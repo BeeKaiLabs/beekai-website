@@ -66,6 +66,7 @@ const servicesCollection = defineCollection({
     cardText: z.string().optional(), // Card text on /services (defaults to summary)
     badge: z.string().optional(),
     priceNote: z.string().optional(),
+    showCard: z.boolean().default(true),
     inMenu: z.boolean().default(false), // Also listed in the header dropdown and footer
     metaTitle: z.string(),
     metaDescription: z.string(),

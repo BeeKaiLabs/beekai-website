@@ -101,7 +101,12 @@
     - question: How long does it take?
       answer: About 2–3 weeks once we have your content.
   example: velvet-haus
-  related: [website-subscription, booking-appointment-websites, local-seo-google-business-profile]
+  related:
+    [
+      website-subscription,
+      booking-appointment-websites,
+      local-seo-google-business-profile,
+    ]
 
 - id: website-redesign
   order: 3
@@ -171,7 +176,12 @@
     - question: Will it work with my Instagram?
       answer: Yes. We add your booking link to Instagram, Facebook and Google.
   example: autumns-nail-spa
-  related: [ai-phone-receptionist-booking, review-reputation-automation, local-seo-google-business-profile]
+  related:
+    [
+      ai-phone-receptionist-booking,
+      review-reputation-automation,
+      local-seo-google-business-profile,
+    ]
 
 - id: ecommerce-online-ordering
   order: 5
@@ -231,7 +241,8 @@
     - question: Can you work with our procurement process?
       answer: Yes. We can provide formal quotes and the documents you need.
   example: nonprofit-website
-  related: [accessibility-audits-fixes, training-walkthroughs, monthly-care-plans]
+  related:
+    [accessibility-audits-fixes, training-walkthroughs, monthly-care-plans]
 
 - id: landing-pages
   order: 7
@@ -289,7 +300,8 @@
     - question: What if a caller needs me?
       answer: The assistant takes a message and texts you right away.
   example: ai-phone-booking-assistant
-  related: [booking-appointment-websites, ai-chat-assistant, workflow-automation]
+  related:
+    [booking-appointment-websites, ai-chat-assistant, workflow-automation]
 
 - id: ai-chat-assistant
   order: 9
@@ -318,7 +330,12 @@
       answer: It can link customers straight to your booking page.
     - question: Can I see the conversations?
       answer: Yes, you can review chats and leads.
-  related: [ai-phone-receptionist-booking, ecommerce-online-ordering, workflow-automation]
+  related:
+    [
+      ai-phone-receptionist-booking,
+      ecommerce-online-ordering,
+      workflow-automation,
+    ]
 
 - id: workflow-automation
   order: 10
@@ -345,7 +362,12 @@
       answer: You get an alert, and care plans include monitoring and fixes.
     - question: Can you automate review requests?
       answer: Yes, see [Review & Reputation Automation](/services/review-reputation-automation/).
-  related: [app-tool-integrations, review-reputation-automation, ai-readiness-consulting]
+  related:
+    [
+      app-tool-integrations,
+      review-reputation-automation,
+      ai-readiness-consulting,
+    ]
 
 - id: review-reputation-automation
   order: 11
@@ -373,7 +395,12 @@
       answer: We send one friendly message, at the right time, and never spam.
     - question: Does it work with my booking system?
       answer: Usually yes. We connect it to your booking or POS system.
-  related: [local-seo-google-business-profile, workflow-automation, booking-appointment-websites]
+  related:
+    [
+      local-seo-google-business-profile,
+      workflow-automation,
+      booking-appointment-websites,
+    ]
 
 # ---------- Integrations & Development ----------
 - id: app-tool-integrations
@@ -401,7 +428,8 @@
       answer: You do. We set everything up in your name and add ourselves as helpers.
     - question: What if a tool changes or breaks?
       answer: Care plans include checks and fixes.
-  related: [workflow-automation, booking-appointment-websites, custom-web-applications]
+  related:
+    [workflow-automation, booking-appointment-websites, custom-web-applications]
 
 - id: custom-web-applications
   order: 13
@@ -497,7 +525,8 @@
       answer: Public bodies and some HHS-funded organizations have deadlines in 2027–2028, depending on size. Your counsel can confirm your exact obligations.
     - question: Will adding new content break accessibility?
       answer: It can. New PDFs, images and videos need to follow the same rules. Our care plans can check new content for you.
-  related: [qa-website-testing, nonprofit-organization-websites, website-redesign]
+  related:
+    [qa-website-testing, nonprofit-organization-websites, website-redesign]
 
 # ---------- Local SEO & Growth ----------
 - id: local-seo-google-business-profile
@@ -539,7 +568,7 @@
     - Same name, address, phone and hours on every listing (Yelp, Facebook and more)
     - "On-page SEO: titles, descriptions, headings and local keywords"
     - FAQ content written around real customer questions, with FAQ schema
-    - "AI-search setup: structured data, a clear \"key facts\" block, AI crawlers allowed"
+    - 'AI-search setup: structured data, a clear "key facts" block, AI crawlers allowed'
     - Review strategy and automatic review requests (optional)
     - "Monthly check: Google rankings plus what ChatGPT, Perplexity and Gemini say about your business, in a one-page report"
   whoFor: Local businesses and organizations that want more calls, visits and bookings from people nearby.
@@ -562,6 +591,7 @@
   group: local-seo-growth
   title: On-Page SEO
   summary: Titles, descriptions, speed, sitemap and structured data so Google and AI tools understand your site.
+  priceNote: Included in all BeeKai websites!
   metaTitle: "On-Page & Technical SEO for Websites | BeeKai Labs"
   metaDescription: "Page titles, meta descriptions, headings, speed, structured data, sitemaps and Search Console setup, so Google, Bing and AI tools understand your website."
   intro: Even a beautiful site can be invisible if search engines can't read it. We fix the technical and on-page details that help Google, Bing and AI tools understand what you do and where.
@@ -584,7 +614,12 @@
       answer: Behind-the-scenes code that tells Google and AI tools your hours, services, prices and location.
     - question: Will this help with AI search?
       answer: Yes. Clear structure and schema make it easier for AI tools to understand and quote your site.
-  related: [local-seo-google-business-profile, free-website-digital-audit, website-redesign]
+  related:
+    [
+      local-seo-google-business-profile,
+      free-website-digital-audit,
+      website-redesign,
+    ]
 
 - id: content-blog
   order: 18
@@ -647,32 +682,39 @@
       answer: No. We can review your Google profile and social pages instead.
     - question: What happens after?
       answer: You decide. You can fix things yourself, or we can quote the work.
-  related: [digital-strategy-roadmap, local-seo-google-business-profile, accessibility-audits-fixes]
+  related:
+    [
+      digital-strategy-roadmap,
+      local-seo-google-business-profile,
+      accessibility-audits-fixes,
+    ]
 
-- id: digital-strategy-roadmap
-  order: 20
-  group: digital-consulting
-  title: Digital Strategy & Roadmap
-  summary: A step-by-step plan for your website, tools and marketing, matched to your budget.
-  metaTitle: "Digital Strategy & Roadmap for Your Business | BeeKai Labs"
-  metaDescription: "Get a prioritized, step-by-step plan for your website, tools and marketing, with cost and time estimates for each step, matched to your budget. From $125/hr."
-  intro: Should you invest in a new website, online booking, ads or AI tools first? We help you decide, and give you a clear roadmap you can follow with us or on your own.
-  includes:
-    - Discovery session about your goals, customers and budget
-    - Review of your website, tools and online presence
-    - "Prioritized roadmap: what to do now, next and later"
-    - Cost and time estimates for each step
-    - Follow-up call to answer questions
-  whoFor: Business owners and organizations planning their next step online.
-  price:
-    - From $125/hr
-    - Most roadmaps take 2–4 hours
-  faq:
-    - question: Do I have to hire you for the work?
-      answer: No. The roadmap is yours to use however you like.
-    - question: Can you work with our existing team or vendor?
-      answer: Yes.
-  related: [free-website-digital-audit, ai-readiness-consulting, training-walkthroughs]
+# - id: digital-strategy-roadmap
+  # order: 20
+  # group: digital-consulting
+  # title: d
+  # showCard: false
+  # summary: A step-by-step plan for your website, tools and marketing, matched to your budget.
+  # metaTitle: "Digital Strategy & Roadmap for Your Business | BeeKai Labs"
+  # metaDescription: "Get a prioritized, step-by-step plan for your website, tools and marketing, with cost and time estimates for each step, matched to your budget. From $125/hr."
+  # intro: Should you invest in a new website, online booking, ads or AI tools first? We help you decide, and give you a clear roadmap you can follow with us or on your own.
+  # includes:
+  #   - Discovery session about your goals, customers and budget
+  #   - Review of your website, tools and online presence
+  #   - "Prioritized roadmap: what to do now, next and later"
+  #   - Cost and time estimates for each step
+  #   - Follow-up call to answer questions
+  # whoFor: Business owners and organizations planning their next step online.
+  # price:
+  #   - From $125/hr
+  #   - Most roadmaps take 2–4 hours
+  # faq:
+  #   - question: Do I have to hire you for the work?
+  #     answer: No. The roadmap is yours to use however you like.
+  #   - question: Can you work with our existing team or vendor?
+  #     answer: Yes.
+  # related:
+  #   [free-website-digital-audit, ai-readiness-consulting, training-walkthroughs]
 
 - id: ai-readiness-consulting
   order: 21
@@ -739,15 +781,15 @@
       items:
         - title: Essential
           label: From $79/mo
-          text: Uptime monitoring, backups, security updates, small edits each month.
+          text: Uptime monitoring, backups, security updates, and small edits each month (copy updates, etc).
         - title: Standard
           label: From $149/mo
           badge: Recommended
-          text: More editing time, Google profile updates, monthly report.
+          text: 2 rounds of revisions, Google profile updates, and a monthly report.
           highlight: true
         - title: Growth
           label: From $299/mo
-          text: Even more editing time, local SEO, review automation, quarterly strategy call.
+          text: 4 rounds of revisions, local SEO, review automation options, and weekly reports.
   includesTitle: Every plan includes
   includes:
     - Form and booking checks
@@ -765,7 +807,12 @@
       answer: Things like new photos, hours, prices, menu items or a seasonal banner.
     - question: Can I switch plans?
       answer: Yes, at any time.
-  related: [updates-small-changes, local-seo-google-business-profile, website-subscription]
+  related:
+    [
+      updates-small-changes,
+      local-seo-google-business-profile,
+      website-subscription,
+    ]
 
 - id: domain-hosting-email-setup
   order: 24

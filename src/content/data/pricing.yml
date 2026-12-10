@@ -87,16 +87,16 @@ care-plans:
       price: from $149/mo
       badge: Recommended
       includes:
-        - More editing time
+        - 2 rounds of revisions
         - Google profile updates
         - Monthly report
     - name: Growth Care
       price: from $299/mo
       includes:
-        - Even more editing time
+        - 4 rounds of revisions
         - Local SEO
         - Review automation
-        - Quarterly strategy call
+        - weekly reports
   note: 3-month minimum. Save 10% when paid yearly.
 
 growth-ai:
