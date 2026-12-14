@@ -2,7 +2,7 @@
 [site]
   title            = "BeeKai Labs" # Shared title for SEO and OpenGraph
   description      = "Websites, AI and automation for small businesses, public and nonprofit organizations." # Shared description for SEO and OpenGraph
-  tagline          = "Web · AI · Consulting"
+  tagline          = "BeeKai Labs" # Added after page titles, e.g. "Contact Us | BeeKai Labs" (pages with disableTagline set their full title)
   taglineSeparator = " | " # default is " - "
   baseUrl          = "https://beekai.netlify.app" # Production site on Netlify. Used as Astro's `site` (canonical links, sitemap, robots.txt) and in OpenGraph meta tags.
   # TODO: add a real logo. While `logo` and `logoAlternate` are empty, the header and footer show `logoText` as a text wordmark.
@@ -90,8 +90,8 @@
     # Markdown is supported, for example "[hello@ourdomain.com](mailto:hello@ourdomain.com)"
     email       = "" # Empty: hidden. Add a real address to show it in the mobile menu
     phone       = "" # Empty: hidden. Add a real number to show it, for example "[+1 315 555 0100](tel:+13155550100)"
-    serviceArea = "New York · USA · Serving clients worldwide" # Location line in the mobile menu (same as the footer)
-    footerServiceArea = "New York · USA · Serving clients worldwide" # Location line in the footer only (empty: uses serviceArea)
+    serviceArea = "Syracuse & Central New York · Queens & New York City · Serving clients everywhere" # Location line in the mobile menu (same as the footer)
+    footerServiceArea = "Syracuse & Central New York · Queens & New York City · Serving clients everywhere" # Location line in the footer only (empty: uses serviceArea)
 
   # Header Offcanvas Configuration
   # Update social links in `src/config/social.json`

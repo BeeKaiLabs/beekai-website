@@ -1,5 +1,6 @@
 ---
 title: "Common Ground Community Center"
+metaDescription: "Concept: an accessible website for a Central New York community center, with donations, volunteer sign-ups and events front and center for visitors."
 client: "Common Ground Community Center"
 location: "Central New York"
 weight: 3

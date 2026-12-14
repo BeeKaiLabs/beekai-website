@@ -1,0 +1,33 @@
+{
+  "_comment": "Business details for search engines and AI search (structured data / JSON-LD). The full business entity is added to the homepage, About and Contact pages; other pages and every Service refer to it by its @id. Email and phone come from [settings.contactInfo] in config.toml (they are only added once filled in). Social profiles come from social.json. Keep this in sync with the location line in config.toml and your Google Business Profile.",
+  "type": "ProfessionalService",
+  "description": "BeeKai Labs is a two-person web design, AI and automation studio for small businesses, public and nonprofit organizations in Syracuse & Central New York and Queens & New York City. We build fast, accessible websites, AI receptionists and chat assistants, booking and payment integrations, and local SEO, with clear prices and a free homepage preview.",
+  "slogan": "Websites, AI & Automation Built for Your Business.",
+  "priceRange": "$$",
+  "addressRegion": "NY",
+  "addressCountry": "US",
+  "areaServed": [
+    { "@type": "City", "name": "Syracuse, NY", "sameAs": "https://en.wikipedia.org/wiki/Syracuse,_New_York" },
+    { "@type": "AdministrativeArea", "name": "Onondaga County, NY", "sameAs": "https://en.wikipedia.org/wiki/Onondaga_County,_New_York" },
+    { "@type": "Place", "name": "Central New York", "sameAs": "https://en.wikipedia.org/wiki/Central_New_York" },
+    { "@type": "AdministrativeArea", "name": "Queens, NY", "sameAs": "https://en.wikipedia.org/wiki/Queens" },
+    { "@type": "City", "name": "New York City, NY", "sameAs": "https://en.wikipedia.org/wiki/New_York_City" }
+  ],
+  "founders": [
+    { "name": "Breana", "alternateName": "Bee", "jobTitle": "Co-Founder, Software Engineer" },
+    { "name": "Kazbek", "alternateName": "Kai", "jobTitle": "Co-Founder, Software Engineer" }
+  ],
+  "knowsAbout": [
+    "Small business website design",
+    "Website accessibility (WCAG 2.2 AA)",
+    "Local SEO and Google Business Profile",
+    "Answer engine optimization (AEO)",
+    "Generative engine optimization (GEO)",
+    "AI phone receptionists",
+    "AI chat assistants",
+    "Workflow automation",
+    "Online booking and payment integrations",
+    "Nonprofit websites"
+  ],
+  "fullEntityPaths": ["/", "/about/", "/contact/"]
+}

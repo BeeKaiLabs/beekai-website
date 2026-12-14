@@ -1,5 +1,7 @@
 ---
 title: "Northside Heating & Air: Service Request Automation"
+metaDescription: "Concept: website requests for a Central New York HVAC company become instant confirmations, CRM records and team alerts, with review requests after jobs."
+metaTitle: "Northside Heating & Air: Request Automation"
 client: "Northside Heating & Air"
 location: "Central New York"
 weight: 6

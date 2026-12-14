@@ -1,5 +1,6 @@
 ---
 title: "Autumn's Nail Spa: AI Phone Booking Assistant"
+metaDescription: "Concept: an AI phone agent for a nail spa in Fayetteville, NY that answers every call 24/7 and texts callers a link to book online. See how it works."
 client: "Autumn's Nail Spa"
 location: "Fayetteville/Manlius, NY"
 weight: 5

@@ -10,6 +10,8 @@
 - id: beauty-wellness
   order: 1
   title: Beauty & Wellness
+  metaTitle: "Websites & Online Booking for Salons and Spas"
+  metaDescription: "Websites with online booking, deposits, reviews and AI receptionists for salons, spas, barbers and wellness studios in Syracuse, Central NY and Queens, NY."
   audience: Salons, spas and barbers
   icon: Scissors
   illustration: /images/industries/beauty-wellness.svg
@@ -30,6 +32,8 @@
 - id: cafes-restaurants
   order: 2
   title: Cafés & Restaurants
+  metaTitle: "Restaurant & Café Websites, Online Ordering"
+  metaDescription: "Restaurant and café websites with menus, online ordering, reservations and Google profile updates for local spots in Syracuse, Central NY, Queens and NYC."
   audience: Cafés, coffee shops and restaurants
   icon: Coffee
   illustration: /images/industries/cafes-restaurants.svg
@@ -50,6 +54,8 @@
 - id: home-services
   order: 3
   title: Home Services
+  metaTitle: "Websites for Contractors & Home Services"
+  metaDescription: "Websites for HVAC, plumbing, cleaning and other home service pros, with click-to-call, request forms and local SEO in Syracuse, Central NY and Queens, NY."
   audience: HVAC, cleaning and contractors
   icon: Wrench
   illustration: /images/industries/home-services.svg
@@ -71,6 +77,8 @@
 - id: public-nonprofits
   order: 4
   title: Public & Nonprofits
+  metaTitle: "Accessible Nonprofit & Public Sector Websites"
+  metaDescription: "Accessible WCAG 2.2 AA websites, donation and event tools and automations for nonprofits, libraries and public organizations in Syracuse, CNY and NYC."
   audience: Public and nonprofit organizations
   icon: Landmark
   illustration: /images/industries/public-nonprofits.svg

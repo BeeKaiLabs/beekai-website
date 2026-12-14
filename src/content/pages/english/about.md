@@ -4,9 +4,9 @@ title: "About Us"
 #   "Two engineers, one small team for web, AI and automation."
 #   "The people behind your website, AI tools and automations."
 description: "A small team for web, AI and automation."
-metaTitle: "About BeeKai Labs | Web, AI & Automation in Central New York"
+metaTitle: "About BeeKai Labs | Web & AI Studio in Syracuse & Queens"
 disableTagline: true # The meta title above is complete, so the site tagline is not added to it
-metaDescription: "Meet BeeKai Labs, a two-person web design, AI and automation team in Central New York. Read the story behind the name, our mission and what we value."
+metaDescription: "Meet BeeKai Labs, a two-person web design, AI and automation studio serving Syracuse, Central New York, Queens and NYC. Our story, mission and values."
 customPage: true # This page has its own route file in src/pages
 categories: []
 draft: false

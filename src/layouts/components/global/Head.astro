@@ -28,6 +28,8 @@ import fontsJson from "@/config/fonts.json";
       metaDescription: Astro.props.metaDescription,
       canonical: Astro.props.canonical,
       disableTagline: Astro.props.disableTagline,
+      // Without a value, the default from config.toml (seo.robots) is used
+      ...(Astro.props.robots && { robots: Astro.props.robots }),
     }}
     config={config}
   />

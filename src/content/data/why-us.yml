@@ -29,7 +29,7 @@
 - id: local-friendly
   order: 5
   title: Local & friendly
-  description: "Real people in New York. We reply within 1 business day."
+  description: "Real people serving Syracuse, Central NY, Queens and NYC. We reply within 1 business day."
   icon: Handshake
   illustration: /images/why-us/local-friendly.svg
 - id: clear-pricing

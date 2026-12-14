@@ -224,9 +224,25 @@ async function processSitemaps() {
 
       const urls = Array.isArray(urlset.url) ? urlset.url : [urlset.url];
 
+      // Pages that tell search engines not to index them (e.g. the blog while it
+      // has no published posts) are left out of the sitemap too
+      const noindexPaths = new Set();
+      for (const u of urls) {
+        const pathname = safePathname(u?.loc);
+        if (!pathname) continue;
+        const htmlFile = path.join(DIST_FOLDER, pathname, "index.html");
+        if (!(await pathExists(htmlFile))) continue;
+        const html = await fs.readFile(htmlFile, "utf8");
+        if (/<meta name="robots" content="[^"]*noindex/i.test(html)) {
+          noindexPaths.add(pathname);
+        }
+      }
+
       const filtered = urls.filter((u) => {
         const pathname = safePathname(u?.loc);
         if (!pathname) return true; // if we can't parse it, don't delete it
+
+        if (noindexPaths.has(pathname)) return false;
 
         // Remove "-index" pages
         if (pathname.includes("-index")) return false;
