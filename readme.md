@@ -112,13 +112,17 @@ grep -rn "TODO" src/content src/config
 
 ## Deploy
 
-The site builds to static files, so any static host works.
+The site builds to static files, so any static host works for the pages. The chatbot needs Netlify (see [CHATBOT.md](CHATBOT.md)).
 
 - Build command: `npm run build`
 - Output folder: `dist`
 - Node.js version: 22 or newer
 
 Set the real domain as `baseUrl` in `src/config/config.toml` before you deploy. It is used for the sitemap, canonical links and social previews.
+
+## Chatbot (Buzz)
+
+The site has an AI chat assistant, Buzz, with saved conversations, lead alerts, a daily AI digest and a private inbox at `/admin/chats`. It runs on Netlify Functions, so test it with `netlify dev` at `http://localhost:8888`. Setup, settings and how it works: [CHATBOT.md](CHATBOT.md).
 
 ## Code conventions
 
