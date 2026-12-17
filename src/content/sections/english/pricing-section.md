@@ -4,7 +4,7 @@ enable: true
 title: ""
 
 # Small highlighted box under the page banner (markdown supported)
-callout: "🐝 **Founding client pricing:** our first 5 clients get the lowest price in each range, in exchange for a Google review, a short testimonial and permission to show the work in our portfolio."
+callout: "🐝 **Founding client pricing:** We're offering our first 5 clients exclusive introductory pricing. Receive the lowest price in each range while helping us build our portfolio through project feedback and a featured case study."
 
 button:
   # Shown on every package, monthly plan and care plan card. Refer to sharedButton in src/sections.schema.ts for all options.
