@@ -21,7 +21,9 @@ let {
 // https://astro.build/config
 export default defineConfig({
   // Production site on Netlify. Set from `baseUrl` in src/config/config.toml.
-  site: config.site.baseUrl ? config.site.baseUrl : "https://beekai.netlify.app",
+  site: config.site.baseUrl
+    ? config.site.baseUrl
+    : "https://www.beekailabs.com/",
   trailingSlash: config.site.trailingSlash ? "always" : "never",
   // Load a page in the background when its link is hovered, so navigation feels instant
   prefetch: {
@@ -63,6 +65,6 @@ export default defineConfig({
     },
   },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
 });
