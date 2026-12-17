@@ -1,0 +1,493 @@
+---
+// BeeKai chat widget. Add once in your base layout, just before </body>:
+//   import ChatWidget from "../components/ChatWidget.astro";
+//   <ChatWidget />
+// Reusable for client sites: change the props.
+interface Props {
+  endpoint?: string;
+  botName?: string;
+  greeting?: string;
+  suggestions?: string[];
+  contactUrl?: string;
+  privacyUrl?: string;
+}
+const {
+  endpoint = "/api/chat",
+  botName = "Buzz",
+  greeting = "Hi! I'm Buzz, BeeKai's AI assistant. Ask me about websites, pricing, AI tools or our free preview.",
+  suggestions = ["How much is a website?", "What's the free preview?", "Do you build AI chatbots?", "Monthly plan?"],
+  contactUrl = "/contact/",
+  privacyUrl = "/privacy/",
+} = Astro.props;
+---
+
+<div
+  class="bk-chat"
+  data-endpoint={endpoint}
+  data-greeting={greeting}
+  data-contact={contactUrl}
+>
+  <button class="bk-chat__launcher" type="button" aria-expanded="false" aria-controls="bk-chat-panel">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M4 4h16v12H8l-4 4V4zm4 5v2h8V9H8z"/></svg>
+    <span class="bk-chat__launcher-text">Ask Buzz</span>
+  </button>
+
+  <section id="bk-chat-panel" class="bk-chat__panel" role="dialog" aria-modal="false" aria-labelledby="bk-chat-title" hidden>
+    <header class="bk-chat__head">
+      <div>
+        <h2 id="bk-chat-title" class="bk-chat__title">
+          {botName} <span class="bk-chat__badge">AI</span>
+        </h2>
+        <p class="bk-chat__sub">Answers come from our website. For quotes, a human replies within 1 business day.</p>
+      </div>
+      <button class="bk-chat__close" type="button" aria-label="Close chat">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4 6.3 6.3 6.3-6.3z"/></svg>
+      </button>
+    </header>
+
+    <div class="bk-chat__log" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+    <div class="bk-chat__chips">
+      {suggestions.map((s) => <button type="button" class="bk-chat__chip">{s}</button>)}
+    </div>
+
+    <form class="bk-chat__form">
+      <label for="bk-chat-input" class="bk-chat__sr">Your question</label>
+      <textarea id="bk-chat-input" class="bk-chat__input" rows="1" maxlength="600" placeholder="Type your question&hellip;" autocomplete="off"></textarea>
+      <button class="bk-chat__send" type="submit" aria-label="Send">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg>
+      </button>
+    </form>
+    <p class="bk-chat__foot">
+      Chats are saved so we can follow up and improve our service.<br />
+      AI can make mistakes. Don't share passwords or payment details. <a href={privacyUrl}>Privacy</a> &middot; <a href={contactUrl}>Talk to a human</a>
+    </p>
+  </section>
+</div>
+
+<script>
+  type Msg = { role: "user" | "assistant"; content: string };
+  const KEY = "bk-chat-history";
+  const SESSION_KEY = "bk-chat-session";
+
+  // One id per visitor session, so the server can keep each conversation together.
+  function sessionId(): string {
+    const make = () =>
+      typeof crypto !== "undefined" && "randomUUID" in crypto
+        ? crypto.randomUUID()
+        : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    try {
+      let id = sessionStorage.getItem(SESSION_KEY);
+      if (!id) { id = make(); sessionStorage.setItem(SESSION_KEY, id); }
+      return id;
+    } catch {
+      // Storage blocked: keep one id for this page view.
+      return ((window as any).__bkChatSession ??= make());
+    }
+  }
+
+  function init(root: HTMLElement) {
+    const endpoint = root.dataset.endpoint || "/api/chat";
+    const contact = root.dataset.contact || "/contact/";
+    const launcher = root.querySelector<HTMLButtonElement>(".bk-chat__launcher")!;
+    const panel = root.querySelector<HTMLElement>(".bk-chat__panel")!;
+    const closeBtn = root.querySelector<HTMLButtonElement>(".bk-chat__close")!;
+    const log = root.querySelector<HTMLElement>(".bk-chat__log")!;
+    const form = root.querySelector<HTMLFormElement>(".bk-chat__form")!;
+    const input = root.querySelector<HTMLTextAreaElement>(".bk-chat__input")!;
+    const sendBtn = root.querySelector<HTMLButtonElement>(".bk-chat__send")!;
+    const chips = root.querySelector<HTMLElement>(".bk-chat__chips")!;
+
+    let history: Msg[] = [];
+    try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch { history = []; }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch {} };
+
+    // "/free-preview/" -> "Free preview", "/industries/public-nonprofits/" -> "Public nonprofits", "/" -> "Home page"
+    function linkLabel(path: string): string {
+      const last = path.split("/").filter(Boolean).pop();
+      if (!last) return "Home page";
+      let words = last;
+      try { words = decodeURIComponent(last); } catch {}
+      words = words.replace(/[-_]+/g, " ").trim();
+      return words.charAt(0).toUpperCase() + words.slice(1);
+    }
+
+    // Render text safely: no innerHTML. Only same-site links become <a>.
+    function renderText(el: HTMLElement, text: string) {
+      const re = /(https?:\/\/[^\s)]+|\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/)/gi;
+      let last = 0;
+      for (const m of text.matchAll(re)) {
+        const raw = m[0].replace(/[.,;:!?]+$/, "");
+        const idx = m.index ?? 0;
+        el.append(text.slice(last, idx));
+        let url: URL | null = null;
+        try { url = new URL(raw, location.origin); } catch {}
+        const sameSite = url && (url.origin === location.origin || url.hostname.endsWith("beekai.netlify.app"));
+        if (url && sameSite) {
+          const a = document.createElement("a");
+          a.href = url.origin === location.origin ? url.pathname + url.hash : url.href;
+          a.textContent = linkLabel(url.pathname);
+          el.append(a);
+        } else {
+          el.append(raw);
+        }
+        last = idx + raw.length;
+      }
+      el.append(text.slice(last));
+    }
+
+    function bubble(role: "user" | "assistant" | "note", text: string) {
+      const div = document.createElement("div");
+      div.className = `bk-msg bk-msg--${role}`;
+      if (role === "assistant") {
+        const who = document.createElement("span");
+        who.className = "bk-chat__sr";
+        who.textContent = "Buzz says: ";
+        div.append(who);
+      }
+      renderText(div, text);
+      log.append(div);
+      log.scrollTop = log.scrollHeight;
+      return div;
+    }
+
+    function paint() {
+      log.replaceChildren();
+      bubble("assistant", root.dataset.greeting || "Hi! How can I help?");
+      for (const m of history) bubble(m.role, m.content);
+      chips.hidden = history.length > 0;
+    }
+
+    function open() {
+      panel.hidden = false;
+      launcher.setAttribute("aria-expanded", "true");
+      root.classList.add("is-open");
+      if (!log.childElementCount) paint();
+      input.focus();
+    }
+    function close() {
+      panel.hidden = true;
+      launcher.setAttribute("aria-expanded", "false");
+      root.classList.remove("is-open");
+      launcher.focus();
+    }
+
+    async function send(text: string) {
+      text = text.trim().slice(0, 600);
+      if (!text || sendBtn.disabled) return;
+      chips.hidden = true;
+      history.push({ role: "user", content: text });
+      bubble("user", text);
+      save();
+      input.value = "";
+      input.style.height = "";
+      sendBtn.disabled = true;
+      input.setAttribute("aria-busy", "true");
+      const typing = bubble("note", "Buzz is typing\u2026");
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-chat-session": sessionId() },
+          body: JSON.stringify({ messages: history.slice(-8) }),
+        });
+        let reply = "";
+        if (res.status === 429) reply = "You're sending messages quickly. Please wait a minute and try again.";
+        else if (res.ok) reply = (await res.json()).reply || "";
+        if (!reply) throw new Error(String(res.status));
+        typing.remove();
+        if (res.ok) { history.push({ role: "assistant", content: reply }); save(); }
+        bubble("assistant", reply);
+      } catch {
+        typing.remove();
+        bubble("assistant", `Sorry, something went wrong. You can reach the team here: ${contact}`);
+      } finally {
+        sendBtn.disabled = false;
+        input.removeAttribute("aria-busy");
+        input.focus();
+      }
+    }
+
+    launcher.addEventListener("click", () => (panel.hidden ? open() : close()));
+    closeBtn.addEventListener("click", close);
+    root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
+    });
+    input.addEventListener("input", () => {
+      input.style.height = "";
+      input.style.height = Math.min(input.scrollHeight, 120) + "px";
+    });
+    chips.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest(".bk-chat__chip");
+      if (b) send(b.textContent || "");
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>(".bk-chat").forEach((el) => {
+    if (!el.dataset.ready) { el.dataset.ready = "1"; init(el); }
+  });
+</script>
+
+<style is:global>
+  /* Buzz chat widget: light, floating "cloud" layer.
+     Tokens are scoped to .bk-chat so client sites can re-skin by overriding them. */
+  .bk-chat {
+    --bk-chat-surface: rgba(255, 252, 248, 0.92); /* spec said .82; raised so muted text stays AA over the dark hero */
+    --bk-chat-surface-solid: #fffcf8;
+    --bk-chat-blur: saturate(160%) blur(18px);
+    --bk-chat-border: rgba(255, 106, 26, 0.14);
+    --bk-chat-shadow: 0 24px 60px -12px rgba(120, 60, 20, 0.18), 0 8px 20px -8px rgba(120, 60, 20, 0.10);
+    --bk-chat-accent: #ff6a1a;
+    --bk-chat-accent-ink: #b8430a; /* orange for text/focus: AA on white and on accent-soft */
+    --bk-chat-accent-soft: #fff1e8;
+    --bk-chat-accent-softer: #fff7f1;
+    --bk-chat-bot-bubble: #fff;
+    --bk-chat-text: #3a3631;
+    --bk-chat-text-muted: #6b655e;
+    --bk-chat-radius-panel: 20px;
+    --bk-chat-radius-bubble: 16px;
+    --bk-chat-radius-pill: 999px;
+    --bk-chat-ease: cubic-bezier(.22, 1, .36, 1);
+    --bk-chat-gap: 24px;
+    --bk-chat-launcher: 56px;
+    --bk-chat-comb-w: 24px;  /* honeycomb cell, 1:1.725 like the hero */
+    --bk-chat-comb-h: 41.4px;
+
+    position: fixed;
+    right: var(--bk-chat-gap);
+    bottom: calc(var(--bk-chat-gap) + env(safe-area-inset-bottom, 0px));
+    z-index: 9990;
+    font-family: var(--font-primary, Poppins, Arial, sans-serif);
+    color: var(--bk-chat-text);
+  }
+  .bk-chat__sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Shared keyboard focus: soft but clearly visible ring */
+  .bk-chat button:focus-visible, .bk-chat a:focus-visible {
+    outline: 2px solid var(--bk-chat-accent-ink); outline-offset: 2px;
+  }
+
+  /* ---------- Launcher ---------- */
+  .bk-chat__launcher {
+    position: relative; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: var(--bk-chat-launcher); height: var(--bk-chat-launcher); padding: 0 22px 0 18px;
+    background: var(--bk-chat-surface);
+    -webkit-backdrop-filter: var(--bk-chat-blur); backdrop-filter: var(--bk-chat-blur);
+    color: var(--bk-chat-text);
+    border: 1px solid var(--bk-chat-border); border-radius: var(--bk-chat-radius-pill);
+    font: 600 14px/1 var(--font-primary, Poppins, Arial, sans-serif);
+    cursor: pointer;
+    box-shadow: var(--bk-chat-shadow);
+    transition: transform .25s var(--bk-chat-ease), box-shadow .25s var(--bk-chat-ease);
+  }
+  .bk-chat__launcher svg { flex: none; color: var(--bk-chat-accent); }
+  .bk-chat__launcher::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: url("/honeycomb.svg") center / 18px 31.05px; /* smaller cells for the 56px pill */
+    opacity: .55;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 70% 50%, black 20%, transparent 75%);
+  }
+  .bk-chat__launcher:hover { transform: translateY(-2px); }
+  /* slow "breathing" glow, on its own layer so it only animates opacity */
+  .bk-chat__launcher::after {
+    content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 0 0 6px rgba(255, 106, 26, .10), 0 0 28px rgba(255, 106, 26, .28);
+    opacity: 0;
+    animation: bk-chat-breathe 4.5s ease-in-out infinite;
+  }
+  .bk-chat.is-open .bk-chat__launcher { width: var(--bk-chat-launcher); padding: 0; }
+  .bk-chat.is-open .bk-chat__launcher::after { animation: none; }
+  /* visually hidden (not display:none) so the button keeps its accessible name when open */
+  .bk-chat.is-open .bk-chat__launcher-text {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  /* ---------- Panel ---------- */
+  .bk-chat__panel {
+    position: absolute; right: 0; bottom: calc(var(--bk-chat-launcher) + 12px);
+    width: min(380px, calc(100vw - 2 * var(--bk-chat-gap)));
+    height: min(560px, calc(100dvh - var(--bk-chat-launcher) - 12px - 2 * var(--bk-chat-gap)));
+    display: flex; flex-direction: column;
+    overflow: hidden; isolation: isolate;
+    background: var(--bk-chat-surface);
+    -webkit-backdrop-filter: var(--bk-chat-blur); backdrop-filter: var(--bk-chat-blur);
+    border: 1px solid var(--bk-chat-border); border-radius: var(--bk-chat-radius-panel);
+    box-shadow: var(--bk-chat-shadow);
+    transform-origin: bottom right;
+    /* open: 280ms (transition of the destination, open, state) */
+    transition:
+      opacity 280ms var(--bk-chat-ease),
+      transform 280ms var(--bk-chat-ease),
+      display 280ms allow-discrete;
+  }
+  /* Small version of the hero honeycomb (public/honeycomb.svg) across the whole window.
+     The panel's backdrop-filter makes it a stacking context, so z-index -1 stays inside it.
+     Keep the 1:1.725 cell ratio. Bubbles, chips and the composer sit on top of it. */
+  .bk-chat__panel::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("/honeycomb.svg") right top / var(--bk-chat-comb-w) var(--bk-chat-comb-h);
+    opacity: .25;
+  }
+  .bk-chat__panel[hidden] {
+    display: none;
+    opacity: 0; transform: translateY(12px) scale(.97);
+    /* close: 180ms, reverse */
+    transition:
+      opacity 180ms ease-in,
+      transform 180ms ease-in,
+      display 180ms allow-discrete;
+  }
+  @starting-style {
+    .bk-chat__panel:not([hidden]) { opacity: 0; transform: translateY(12px) scale(.97); }
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .bk-chat__panel, .bk-chat__launcher { background: var(--bk-chat-surface-solid); }
+  }
+
+  /* ---------- Header ---------- */
+  .bk-chat__head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    padding: 18px 16px 14px 22px;
+    background: linear-gradient(180deg, var(--bk-chat-accent-softer), transparent);
+    border-bottom: 1px solid rgba(255, 106, 26, .12);
+  }
+  .bk-chat__title {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0; font: 600 18px/1.2 var(--font-secondary, Unbounded, Arial, sans-serif);
+    color: var(--bk-chat-accent);
+  }
+  .bk-chat__badge {
+    display: inline-block; padding: 3px 8px; vertical-align: middle;
+    background: #fff; color: var(--bk-chat-accent-ink);
+    border-radius: var(--bk-chat-radius-pill);
+    font: 600 11px/1.2 var(--font-primary, Poppins, Arial, sans-serif); letter-spacing: .04em;
+  }
+  .bk-chat__sub { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--bk-chat-text-muted); }
+  .bk-chat__close {
+    flex: none; width: 32px; height: 32px; display: grid; place-items: center;
+    background: transparent; color: var(--bk-chat-text-muted);
+    border: 0; border-radius: 50%; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .bk-chat__close svg { width: 18px; height: 18px; }
+  .bk-chat__close:hover { background: rgba(255, 106, 26, .08); color: var(--bk-chat-text); }
+
+  /* ---------- Messages ---------- */
+  .bk-chat__log {
+    flex: 1; min-height: 0; overflow-y: auto; padding: 18px 18px 12px;
+    display: flex; flex-direction: column; gap: 10px;
+    background: transparent; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 106, 26, .25) transparent;
+  }
+  .bk-chat__log::-webkit-scrollbar { width: 6px; }
+  .bk-chat__log::-webkit-scrollbar-track { background: transparent; }
+  .bk-chat__log::-webkit-scrollbar-thumb { background: rgba(255, 106, 26, .25); border-radius: var(--bk-chat-radius-pill); }
+  .bk-msg {
+    max-width: 85%; padding: 10px 14px; font-size: 14px; line-height: 1.5;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+    animation: bk-chat-msg-in 200ms var(--bk-chat-ease) both;
+  }
+  .bk-msg--assistant {
+    align-self: flex-start;
+    background: var(--bk-chat-bot-bubble);
+    border: 1px solid rgba(0, 0, 0, .04);
+    border-radius: var(--bk-chat-radius-bubble) var(--bk-chat-radius-bubble) var(--bk-chat-radius-bubble) 6px;
+    box-shadow: 0 2px 8px rgba(120, 60, 20, .05);
+  }
+  .bk-msg--user {
+    align-self: flex-end;
+    background: var(--bk-chat-accent-soft); color: var(--bk-chat-text);
+    border-radius: var(--bk-chat-radius-bubble) var(--bk-chat-radius-bubble) 6px var(--bk-chat-radius-bubble);
+  }
+  .bk-msg--note { align-self: flex-start; padding: 2px 6px; color: var(--bk-chat-text-muted); font-style: italic; }
+  .bk-msg a { color: var(--bk-chat-accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* ---------- Quick chips ---------- */
+  .bk-chat__chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 12px; background: transparent; }
+  .bk-chat__chips[hidden] { display: none; }
+  .bk-chat__chip {
+    padding: 7px 14px; min-height: 32px; font: 500 12px/1.2 var(--font-primary, Poppins, Arial, sans-serif);
+    background: rgba(255, 255, 255, .7); color: var(--bk-chat-text);
+    border: 1px solid var(--bk-chat-border); border-radius: var(--bk-chat-radius-pill); cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .bk-chat__chip:hover { background: var(--bk-chat-accent-soft); color: var(--bk-chat-accent-ink); border-color: rgba(255, 106, 26, .28); }
+
+  /* ---------- Composer: input + send inside one pill ---------- */
+  .bk-chat__form {
+    display: flex; align-items: flex-end; gap: 8px;
+    margin: 0 12px; padding: 5px 5px 5px 18px;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, .06);
+    /* half the resting height = full pill; stays a soft rounded box when the textarea grows */
+    border-radius: 26px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .bk-chat__form:focus-within {
+    border-color: rgba(255, 106, 26, .45);
+    box-shadow: 0 0 0 4px rgba(255, 106, 26, .12);
+  }
+  .bk-chat__input {
+    flex: 1; align-self: center; resize: none; min-height: 40px; max-height: 120px; padding: 10px 0;
+    font: 14px/1.4 var(--font-primary, Poppins, Arial, sans-serif); color: var(--bk-chat-text);
+    background: transparent; border: 0; border-radius: 0; outline: none; box-shadow: none;
+  }
+  /* the pill's :focus-within ring is the focus indicator */
+  .bk-chat__input:focus, .bk-chat__input:focus-visible { outline: none; box-shadow: none; }
+  .bk-chat__input::placeholder { color: var(--bk-chat-text-muted); opacity: 1; }
+  .bk-chat__send {
+    flex: none; width: 40px; height: 40px; display: grid; place-items: center;
+    background: var(--bk-chat-accent); color: #fff;
+    border: 0; border-radius: 50%; cursor: pointer;
+    box-shadow: 0 6px 14px -4px rgba(255, 106, 26, .45);
+    transition: transform .2s var(--bk-chat-ease), box-shadow .2s var(--bk-chat-ease), opacity .2s ease;
+  }
+  .bk-chat__send svg { width: 18px; height: 18px; }
+  .bk-chat__send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 18px -4px rgba(255, 106, 26, .5); }
+  .bk-chat__send:disabled { opacity: .45; cursor: wait; }
+  .bk-chat__foot {
+    margin: 0; padding: 10px 20px 14px; text-align: center;
+    font-size: 11px; line-height: 1.5; color: var(--bk-chat-text-muted);
+  }
+  .bk-chat__foot a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .bk-chat__foot a:hover { color: var(--bk-chat-accent-ink); }
+
+  /* ---------- Motion ---------- */
+  @keyframes bk-chat-msg-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes bk-chat-breathe {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+  }
+
+  /* ---------- Mobile: floating bottom sheet ---------- */
+  @media (max-width: 480px) {
+    .bk-chat { --bk-chat-gap: 12px; }
+    .bk-chat__panel {
+      position: fixed;
+      left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      width: auto;
+      height: 85dvh; max-height: calc(100dvh - 24px - env(safe-area-inset-bottom, 0px));
+      border-radius: var(--bk-chat-radius-panel);
+      transform-origin: bottom center;
+    }
+    /* the sheet covers the launcher; the header close button closes it */
+    .bk-chat.is-open .bk-chat__launcher { visibility: hidden; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bk-chat__launcher, .bk-chat__panel, .bk-chat__panel[hidden],
+    .bk-chat__close, .bk-chat__chip, .bk-chat__form, .bk-chat__send { transition: none; }
+    .bk-chat__launcher::after, .bk-msg { animation: none; }
+    .bk-chat__launcher:hover, .bk-chat__send:hover:not(:disabled) { transform: none; }
+  }
+</style>

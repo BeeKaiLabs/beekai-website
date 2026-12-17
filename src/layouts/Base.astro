@@ -8,6 +8,7 @@ import type { JSONLDProps } from "@/lib/utils/JsonLdGenerator";
 import BreakpointIndicator from "@/components/widgets/BreakpointIndicator.astro";
 import FooterThree from "@/components/global/FooterThree.astro";
 import GlobalScripts from "./components/widgets/GlobalScripts.astro";
+import ChatWidget from "@/components/ChatWidget.astro";
 
 interface Props extends JSONLDProps {
   className?: string;
@@ -96,5 +97,6 @@ className = fitToScreen
 
     <GlobalScripts />
     <BreakpointIndicator />
+    <ChatWidget />
   </body>
 </html>
