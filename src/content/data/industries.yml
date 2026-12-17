@@ -1,8 +1,10 @@
-# Industries. This is the single source for the footer Industries column, the homepage
-# industry cards and detail blocks, the /industries pages and the contact form dropdown.
+# Industries for the footer, homepage and /industries pages.
+# Keep the first four business types in free-preview-section.md in sync.
+#   title: short label for cards and navigation. headline: industry page H1.
+#   metaTitle and metaDescription: search and social previews, including the site name in the title.
 #   id:        URL slug, for example /industries/beauty-wellness/
 #   icon:      Lucide icon name (https://lucide.dev/icons), written in PascalCase. Fallback when there is no illustration
-#   illustration: illustrated SVG on the "Built for your industry" cards (src/assets/images/industries/<id>.svg)
+#   illustration: SVG for the "Built for your industry" cards. Its filename can differ from the URL slug.
 #   benefit:   one-line benefit shown on the homepage card
 #   problems:  common problems, shown on the industry page
 #   solutions: 4–6 tailored services, shown on the homepage block and the industry page.
@@ -10,6 +12,9 @@
 - id: beauty-wellness
   order: 1
   title: Beauty & Wellness
+  headline: Websites & Online Booking for Salons and Spas
+  metaTitle: Salon & Spa Website Design and Booking | BeeKai Labs
+  metaDescription: Custom websites for salons, spas and barbers. Show prices, take deposits and send appointment reminders. Explore online booking and AI phone support.
   audience: Salons, spas and barbers
   icon: Scissors
   illustration: /images/industries/beauty-wellness.svg
@@ -21,15 +26,20 @@
     - Online listings show different hours and details
   solutions:
     - text: Online booking with automatic confirmations and reminders
+      link: /services/booking-appointment-websites/
     - text: AI Phone Receptionist that books appointments when you can't answer
       link: /services/ai-phone-receptionist-booking/
     - text: Service menu with prices and a photo gallery
     - text: Automatic Google review requests after each visit
       link: /services/review-reputation-automation/
     - text: Google, Yelp and Facebook listings that match everywhere
+      link: /services/local-seo-google-business-profile/
 - id: cafes-restaurants
   order: 2
   title: Cafés & Restaurants
+  headline: Websites & Online Ordering for Cafés and Restaurants
+  metaTitle: Restaurant & Café Website Design | BeeKai Labs
+  metaDescription: Give guests an up-to-date menu, hours and directions. Explore café and restaurant websites with online ordering for pickup and delivery.
   audience: Cafés, coffee shops and restaurants
   icon: Coffee
   illustration: /images/industries/cafes-restaurants.svg
@@ -41,21 +51,26 @@
     - Orders can only be placed by phone or in person
   solutions:
     - text: Online ordering with pickup and delivery options
+      link: /services/ecommerce-online-ordering/
     - text: Photo menu you can update yourself
     - text: Events and specials page
-    - text: AI Chat Assistant that answers questions about hours, menu and allergens
+    - text: AI chat for hours and menu questions, with allergy inquiries directed to staff
       link: /services/ai-chat-assistant/
     - text: Google Business Profile and Maps listing cleanup
+      link: /services/local-seo-google-business-profile/
     - text: Click-to-call, hours and directions on every page
-- id: home-services
+- id: trade-services
   order: 3
-  title: Home Services
-  audience: HVAC, cleaning and contractors
+  title: Trades & Repair Services
+  headline: Websites for Trades, Repair Shops & Service Crews
+  metaTitle: Web Design for Trades, Repair Shops & Contractors | BeeKai Labs
+  metaDescription: Websites for auto repair shops, tree services, HVAC companies and other trades. Help customers find your shop, request an estimate or book a service call.
+  audience: Auto repair, HVAC, cleaning, construction, and more
   icon: Wrench
   illustration: /images/industries/home-services.svg
-  benefit: Turn local searches into service calls with click-to-call and request forms.
+  benefit: Help customers find your shop or check your service area, request a quote and book a visit.
   problems:
-    - Customers can't tell which areas you serve
+    - Customers can't find your shop hours or tell which areas you serve
     - Calls are missed while you are on a job
     - There is no quick way to request service or a quote online
     - Licensing and insurance details are hard to find
@@ -63,14 +78,19 @@
     - text: AI Phone Receptionist that answers missed calls and books jobs
       link: /services/ai-phone-receptionist-booking/
     - text: Click-to-call and request-a-quote forms
+      link: /services/business-websites/
+    - text: Automatic confirmations for customers and job alerts for your team
+      link: /services/workflow-automation/
     - text: Automatic Google review requests and follow-ups
       link: /services/review-reputation-automation/
-    - text: Service area section with a map
+    - text: Shop hours, directions or a service area map
     - text: Licensing, insurance and trust section
-    - text: Emergency call-to-action for urgent jobs
 - id: public-nonprofits
   order: 4
   title: Public & Nonprofits
+  headline: Accessible Websites for Public Agencies & Nonprofits
+  metaTitle: Nonprofit & Public Sector Web Design | BeeKai Labs
+  metaDescription: Explore accessible websites for nonprofits and public agencies with staff-editable program pages, volunteer sign-ups, donation forms and accessibility testing.
   audience: Public and nonprofit organizations
   icon: Landmark
   illustration: /images/industries/public-nonprofits.svg
@@ -85,6 +105,9 @@
       link: /services/accessibility-audits-fixes/
     - text: Programs and events pages your staff can update
     - text: Donation and volunteer forms
+      link: /services/nonprofit-organization-websites/
     - text: Form and email automation
+      link: /services/workflow-automation/
     - text: QA testing with a written report
+      link: /services/qa-website-testing/
     - text: Formal quotes that fit your procurement process, with nonprofit discounts

@@ -288,7 +288,7 @@
     - Sends you a summary of every call
     - Hands off to you for anything it can't handle
     - Clear disclosure that callers are speaking with an AI
-  whoFor: Salons, home services (HVAC, plumbing, cleaning), clinics and any busy business that misses calls.
+  whoFor: Salons, auto repair shops, tree care crews, HVAC contractors, clinics and other busy businesses that miss calls.
   price:
     - Setup from $350
     - Then from $129/mo
@@ -456,7 +456,7 @@
       answer: Yes, the finished application belongs to you once it's paid in full.
     - question: Can it connect to our existing systems?
       answer: Yes, we can integrate with most tools that have an API.
-  related: [app-tool-integrations, qa-website-testing, digital-strategy-roadmap]
+  related: [app-tool-integrations, qa-website-testing, workflow-automation]
 
 - id: qa-website-testing
   order: 14
@@ -684,7 +684,7 @@
       answer: You decide. You can fix things yourself, or we can quote the work.
   related:
     [
-      digital-strategy-roadmap,
+      on-page-seo,
       local-seo-google-business-profile,
       accessibility-audits-fixes,
     ]

@@ -176,7 +176,7 @@ const linkClass =
             target="_blank"
             rel="noopener noreferrer"
             class={linkClass}>
-            {t("common.visitWebsite")}
+            {t(data.status === "Concept" ? "common.viewDemo" : "common.viewLiveSite")}
             <span class="sr-only">
               : {data.title} ({t("common.opensInNewTab")})
             </span>

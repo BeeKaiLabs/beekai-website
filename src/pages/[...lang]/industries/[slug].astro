@@ -28,7 +28,8 @@ export async function getStaticPaths() {
 }
 
 const { industry } = Astro.props;
-const { title, audience, benefit, problems, solutions } = industry.data;
+const { title, headline, metaTitle, metaDescription, audience, benefit, problems, solutions } =
+  industry.data;
 
 const t = await useTranslations(Astro.currentLocale as string);
 
@@ -44,9 +45,12 @@ const projects = (
 <Base
   title={title}
   description={benefit}
+  metaTitle={metaTitle}
+  metaDescription={metaDescription}
+  disableTagline={!!metaTitle}
   headerPosition="fixed"
   hasHeaderDarkBackground={true}>
-  <PageHeader eyebrow={audience} title={title} description={benefit}>
+  <PageHeader eyebrow={audience} title={headline || title} description={benefit}>
     <CustomButton
       label={t("navigation.buttonLabel")}
       url="/free-preview/"

@@ -1,7 +1,9 @@
 ---
 title: "Pricing"
-description: "Honest price ranges, no surprises. Every project starts with a free preview, then you get a fixed quote before any work begins."
-metaDescription: "BeeKai Labs pricing: website packages from $600, care plans from $79/mo, plus AI services and add-ons. Free preview first, then a fixed quote."
+metaTitle: "Website Pricing, Subscriptions & AI Services | BeeKai Labs"
+disableTagline: true
+description: "Compare one-time website packages, monthly subscriptions and AI services. Get a free homepage preview and a fixed quote before work begins."
+metaDescription: "Compare landing pages from $600, Starter sites from $1,200 and website subscriptions from $129/month with a 12-month minimum. See AI and care plan pricing."
 customPage: true # This page has its own route file in src/pages
 categories: []
 draft: false

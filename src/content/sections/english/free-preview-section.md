@@ -60,7 +60,7 @@ form:
       options:
         - "Beauty & wellness"
         - "Café or restaurant"
-        - "Home services"
+        - "Trades & repair services"
         - "Public or nonprofit organization"
         - "Retail or shop"
         - "Professional services"

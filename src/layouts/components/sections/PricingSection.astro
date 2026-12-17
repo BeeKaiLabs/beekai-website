@@ -2,6 +2,7 @@
 import type { z } from "astro/zod";
 import { getSectionContent } from "@/lib/contentParser.astro";
 import { getPricingBlocks } from "@/lib/utils/siteData";
+import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
 import { markdownify } from "@/lib/utils/textConverter";
 import type { pricingSectionSchema } from "@/sections.schema";
 import PricingCard from "@/components/cards/PricingCard.astro";
@@ -64,6 +65,7 @@ if (!enable) {
       blocks.map((block) => {
         const { layout, items, columns = [] } = block.data;
         const isThreeColumn = columns.length >= 3;
+        const isComparison = items.some((item) => item.values);
         return (
           <div id={block.id} class="scroll-mt-32 space-y-8">
             <h2 class="section-title text-h3-sm md:text-h3">
@@ -87,7 +89,7 @@ if (!enable) {
             )}
 
             {layout === "table" && (
-              <table class="w-full max-w-4xl text-start">
+              <table class="w-full max-w-4xl text-start" aria-label={block.data.title}>
                 <thead class:list={[isThreeColumn && "max-md:sr-only"]}>
                   <tr class="border-dark border-b text-xs tracking-wider uppercase">
                     {columns.map((label, index) => (
@@ -95,8 +97,8 @@ if (!enable) {
                         scope="col"
                         class:list={[
                           "font-secondary text-dark pb-3 font-semibold",
-                          index === 0 ? "text-start" : "text-end",
-                          isThreeColumn && index > 0 && "md:w-40",
+                          index === 0 || isComparison ? "text-start" : "text-end",
+                          isThreeColumn && index > 0 && (isComparison ? "md:w-1/3" : "md:w-40"),
                         ]}>
                         {label}
                       </th>
@@ -105,9 +107,8 @@ if (!enable) {
                 </thead>
                 <tbody>
                   {items.map((item) => {
-                    const values = isThreeColumn
-                      ? [item.setup, item.monthly]
-                      : [item.price];
+                    const values = item.values ??
+                      (isThreeColumn ? [item.setup, item.monthly] : [item.price]);
                     return (
                       <tr
                         class:list={[
@@ -121,7 +122,15 @@ if (!enable) {
                             "py-4 pe-4 text-start align-top font-normal",
                             isThreeColumn && "max-md:col-span-2 max-md:p-0",
                           ]}>
-                          <span class="text-dark block">{item.name}</span>
+                          {item.link ? (
+                            <a
+                              href={getLocaleUrlCTM(item.link.url, Astro.currentLocale)}
+                              class="text-dark hover:text-accent-text underline underline-offset-4">
+                              {item.name}
+                            </a>
+                          ) : (
+                            <span class="text-dark block">{item.name}</span>
+                          )}
                           {item.description && (
                             <span class="mt-1 block text-sm">
                               {item.description}
@@ -132,7 +141,10 @@ if (!enable) {
                           <td
                             data-label={columns[index + 1]}
                             class:list={[
-                              "font-secondary text-dark py-4 text-end align-top font-semibold whitespace-nowrap",
+                              "text-dark py-4 align-top",
+                              isComparison
+                                ? "text-start md:pe-6"
+                                : "font-secondary text-end font-semibold whitespace-nowrap",
                               isThreeColumn && [
                                 "max-md:p-0 max-md:text-start",
                                 cellLabel,

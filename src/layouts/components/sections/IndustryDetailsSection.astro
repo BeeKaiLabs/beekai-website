@@ -1,6 +1,7 @@
 ---
 import type { z } from "astro/zod";
 import Icons from "@/helpers/Icons.astro";
+import CustomButton from "@/components/CustomButton.astro";
 import { getSectionContent } from "@/lib/contentParser.astro";
 import { getIndustries } from "@/lib/utils/siteData";
 import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
@@ -22,6 +23,7 @@ const {
   title,
   description,
   blockLinkLabel,
+  button,
   solutionsLimit,
   appearance = "light",
 } = await getSectionContent<IndustryDetailsContent>(
@@ -126,6 +128,16 @@ if (!enable) {
           ))
         }
       </div>
+      {
+        button?.enable && (
+          <div class="text-center">
+            <CustomButton
+              class={isDark ? "btn-outline-light effect-color-accent" : "effect-color-accent"}
+              {...button}
+            />
+          </div>
+        )
+      }
     </div>
   </div>
 </section>

@@ -5,27 +5,22 @@ location: "Central New York"
 weight: 6
 categories:
   - ai-automation
-industry: home-services
+industry: trade-services
 services:
   - workflow-automation
   - app-tool-integrations
-summary: "Every website request becomes an instant confirmation, a CRM record and a team alert, with a review request after the job."
-cardSummary: "Website requests become instant confirmations, CRM records and team alerts, with no manual data entry." # Shorter line for the project cards
-# Case study text: keep a blank line between paragraphs
+summary: "This proposed workflow would connect Northside’s service request form to its customer records and alert the team when a homeowner reports an urgent problem."
+cardSummary: "An HVAC workflow concept for confirming service requests, updating customer records and flagging urgent jobs."
 challenge: |
-  What happens after a customer clicks "Request service"?
-
-  For Northside Heating & Air, the answer was: not much, at least not right away. Website requests landed in a shared inbox, where they waited until someone in the office had time to check. Customers didn't know if their request went through, details were copied by hand into spreadsheets, and technicians often heard about urgent jobs late. After the work was done, no one had time to ask happy customers for a review. The challenge was to connect the website to the tools the team already uses, so every request is handled in seconds without adding more work.
+  A homeowner reports that their furnace has stopped working. If the request lands in a shared inbox alongside routine maintenance inquiries, how can the office spot it quickly and let the homeowner know it arrived?
 solution: |
-  We designed an automated workflow that starts the moment a customer submits the service request form.
+  We’d connect the website form to the team’s customer relationship management system (CRM). Each submission would create a service request with the homeowner’s contact details, address and description of the problem.
 
-  The customer instantly gets a text and email confirming their request, with what happens next and a number to call for emergencies. At the same time, the request is saved to the company's CRM with all the details (name, address, service type and urgency), and the team gets an alert on their phones, with urgent "no heat" requests flagged at the top. Once the job is marked complete, the customer automatically receives a thank-you message with a link to leave a Google review, followed by a reminder about seasonal maintenance a few months later.
+  The homeowner would receive a confirmation explaining what happens next and whom to call for urgent help. The office would receive an alert with requests such as “no heat” flagged for priority review. A team member would confirm the visit time.
 
-  The workflow runs on reliable, affordable tools (website forms, Google Workspace, a CRM, SMS and an automation platform), so there's no custom software for the team to maintain.
+  Once the team marked a job complete, the workflow could send a thank-you message inviting the customer to share an honest Google review.
 results: |
-  The result is a hands-off system where no request gets lost, customers hear back in seconds instead of hours, and the office spends its time scheduling jobs instead of copying data.
-
-  Created as a portfolio and pitch concept, it shows how a small service business can turn its website into a lead machine that works around the clock.
+  Homeowners would know their request reached the office and when to expect a confirmed visit. Staff could spot urgent requests sooner and spend less time copying details between systems.
 # No liveUrl: this is a concept, so there is no "View live site" button.
 status: "Concept" # Live | Concept | In progress
 featured: false

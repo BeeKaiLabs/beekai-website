@@ -118,6 +118,9 @@ const industriesCollection = defineCollection({
   schema: z.object({
     order: z.number(),
     title: z.string(),
+    headline: z.string().optional(),
+    metaTitle: page.shape.metaTitle,
+    metaDescription: page.shape.metaDescription,
     audience: z.string(),
     icon: z.string(), // Lucide line icon, used when there is no illustration
     illustration: z.string().optional(), // Illustrated SVG in src/assets/images/industries
@@ -184,7 +187,8 @@ const pricingCollection = defineCollection({
         setup: z.string().optional(), // Three-column tables
         monthly: z.string().optional(),
         priceNote: z.string().optional(),
-        link: z.object({ label: z.string(), url: z.string() }).optional(),
+        link: z.object({ label: z.string().optional(), url: z.string() }).optional(),
+        values: z.tuple([z.string(), z.string()]).optional(), // Side-by-side comparison
       }),
     ),
   }),

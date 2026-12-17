@@ -41,9 +41,10 @@
   [seo.robotsTxt]
     enable = true # Enables or disables robots.txt file generation on site build
     disallow = [
-      "/_astro/",
+      # Keep Astro's CSS, JavaScript and optimized images crawlable so search engines can render pages.
+      # "/_astro/",
       "/cdn-cgi/",
-    ] # Disallow specific paths (e.g., "/_astro/", "/cdn-cgi/")
+    ]
 
   [seo.sitemap]
     enable  = true # Enables or disables sitemap generation on site build
@@ -90,8 +91,8 @@
     # Markdown is supported, for example "[hello@ourdomain.com](mailto:hello@ourdomain.com)"
     email             = "" # Empty: hidden. Add a real address to show it in the mobile menu
     phone             = "" # Empty: hidden. Add a real number to show it, for example "[+1 315 555 0100](tel:+13155550100)"
-    serviceArea       = "New York · USA · Serving clients worldwide" # Location line in the mobile menu (same as the footer)
-    footerServiceArea = "New York · USA · Serving clients worldwide" # Location line in the footer only (empty: uses serviceArea)
+    serviceArea       = "Based in New York State. We work with clients in person statewide and remotely across the U.S."
+    footerServiceArea = "" # Use the same service area in the footer and mobile menu
 
   # Header Offcanvas Configuration
   # Update social links in `src/config/social.json`

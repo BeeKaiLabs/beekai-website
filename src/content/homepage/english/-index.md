@@ -1,7 +1,8 @@
 ---
 title: "Home"
-metaTitle: "BeeKai Labs"
-metaDescription: "Websites, AI and automation for small businesses, public and nonprofit organizations. Serving Central New York, NYC and remote clients nationwide."
+metaTitle: "Web Design, Development & AI Automation | BeeKai Labs"
+disableTagline: true
+metaDescription: "Custom websites, online booking and AI automation for small businesses, public agencies and nonprofits. Based in New York State, serving the U.S. Get a free preview."
 
 # Homepage-only overrides of the section defaults in src/content/sections/english/
 # Section backgrounds alternate: What we do (light) · Portfolio · Built for your industry (dark)
@@ -9,4 +10,6 @@ metaDescription: "Websites, AI and automation for small businesses, public and n
 industryDetailsSection:
   solutionsLimit: 4 # Keep the homepage short; the industry pages list everything
   appearance: "dark"
+  button:
+    enable: true
 ---
