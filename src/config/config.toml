@@ -4,13 +4,13 @@
   description      = "Websites, AI and automation for small businesses, public and nonprofit organizations." # Shared description for SEO and OpenGraph
   tagline          = "Web · AI · Consulting"
   taglineSeparator = " | " # default is " - "
-  baseUrl          = "https://beekai.netlify.app" # Production site on Netlify. Used as Astro's `site` (canonical links, sitemap, robots.txt) and in OpenGraph meta tags.
+  baseUrl          = "https://www.beekailabs.com/" # Production site on Netlify. Used as Astro's `site` (canonical links, sitemap, robots.txt) and in OpenGraph meta tags.
   # TODO: add a real logo. While `logo` and `logoAlternate` are empty, the header and footer show `logoText` as a text wordmark.
-  logo             = "" # Path to the site's logo (for example "/images/logo.svg")
-  logoAlternate    = "" # Path to the site's alternate logo for dark backgrounds
-  logoText         = '<span class="text-accent">BeeKai</span> <span class="logo-text-sub">Labs</span>' # Text wordmark (also shown next to the logo image when one is set)
-  logoWidth        = "86px" # Width of the logo
-  logoHeight       = "24px" # Height of the logo
+  logo          = "" # Path to the site's logo (for example "/images/logo.svg")
+  logoAlternate = "" # Path to the site's alternate logo for dark backgrounds
+  logoText      = '<span class="text-accent">BeeKai</span> <span class="logo-text-sub">Labs</span>' # Text wordmark (also shown next to the logo image when one is set)
+  logoWidth     = "86px" # Width of the logo
+  logoHeight    = "24px" # Height of the logo
 
   # Add a trailing slash at the end of URLs (e.g., https://example.com/, https://example.com/contact/)
   # Note: Manually restart your server when you change this value
@@ -41,9 +41,10 @@
   [seo.robotsTxt]
     enable = true # Enables or disables robots.txt file generation on site build
     disallow = [
-      "/_astro/",
+      # Keep Astro's CSS, JavaScript and optimized images crawlable so search engines can render pages.
+      # "/_astro/",
       "/cdn-cgi/",
-    ] # Disallow specific paths (e.g., "/_astro/", "/cdn-cgi/")
+    ]
 
   [seo.sitemap]
     enable  = true # Enables or disables sitemap generation on site build
@@ -88,10 +89,10 @@
   # Global Contact Information
   [settings.contactInfo]
     # Markdown is supported, for example "[hello@ourdomain.com](mailto:hello@ourdomain.com)"
-    email       = "" # Empty: hidden. Add a real address to show it in the mobile menu
-    phone       = "" # Empty: hidden. Add a real number to show it, for example "[+1 315 555 0100](tel:+13155550100)"
-    serviceArea = "New York · USA · Serving clients worldwide" # Location line in the mobile menu (same as the footer)
-    footerServiceArea = "New York · USA · Serving clients worldwide" # Location line in the footer only (empty: uses serviceArea)
+    email             = "" # Empty: hidden. Add a real address to show it in the mobile menu
+    phone             = "" # Empty: hidden. Add a real number to show it, for example "[+1 315 555 0100](tel:+13155550100)"
+    serviceArea       = "Based in New York State. We work with clients in person statewide and remotely across the U.S."
+    footerServiceArea = "" # Use the same service area in the footer and mobile menu
 
   # Header Offcanvas Configuration
   # Update social links in `src/config/social.json`

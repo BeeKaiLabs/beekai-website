@@ -98,7 +98,7 @@ export interface ChildNavigationLink {
   target?: string;
   hasChildren?: boolean;
   badge?: Badge;
-  highlight?: boolean; // Footer: show the link in the accent color
+  highlight?: boolean; // Show the link in the accent color
   children?: ChildNavigationLink[];
 }
 

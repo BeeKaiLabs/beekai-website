@@ -1,20 +1,12 @@
 ---
+import type { CollectionEntry } from "astro:content";
 import Icons from "@/helpers/Icons.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import CustomButton from "@/components/CustomButton.astro";
 import { getLocaleUrlCTM } from "@/lib/utils/i18nUtils";
 
 type Props = {
-  content: {
-    name: string;
-    price?: string;
-    timeline?: string;
-    badge?: string;
-    description?: string;
-    includesLead?: string;
-    includes?: string[];
-    link?: { label: string; url: string };
-  };
+  content: CollectionEntry<"pricing">["data"]["items"][number];
   button?: Record<string, any>;
   // "wide": one full-width card, button on the right from lg up
   wide?: boolean;
@@ -53,7 +45,15 @@ const highlighted = !!badge;
         !wide && "pb-3",
       ]}>
       {badge && <span class="status-badge status-badge-live">{badge}</span>}
-      <h3 class="text-h5">{name}</h3>
+      <h3 class="text-h5">
+        {link && !link.label ? (
+          <a
+            href={getLocaleUrlCTM(link.url, Astro.currentLocale)}
+            class="hover:text-accent-text underline decoration-1 underline-offset-4">
+            {name}
+          </a>
+        ) : name}
+      </h3>
     </div>
     <div class:list={["space-y-3", !wide && "pb-8"]}>
       {
@@ -85,7 +85,7 @@ const highlighted = !!badge;
         )
       }
       {
-        link && (
+        link?.label && (
           <a
             href={getLocaleUrlCTM(link.url, Astro.currentLocale)}
             class="font-secondary text-dark hover:text-accent-text inline-flex items-center gap-2 pt-1 text-sm uppercase">
@@ -108,7 +108,10 @@ const highlighted = !!badge;
                 class="text-accent-hover mt-1 size-5 shrink-0"
                 aria-hidden="true"
               />
-              <span set:html={markdownify(item)} />
+              <span
+                class="[&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-accent-text"
+                set:html={markdownify(item)}
+              />
             </li>
           ))}
         </ul>

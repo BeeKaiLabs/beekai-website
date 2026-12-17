@@ -29,7 +29,7 @@
 - id: local-friendly
   order: 5
   title: Local & friendly
-  description: "Real people in New York. We reply within 1 business day."
+  description: "Based in New York State. We reply within 1 business day."
   icon: Handshake
   illustration: /images/why-us/local-friendly.svg
 - id: clear-pricing
@@ -47,6 +47,6 @@
 - id: built-for-your-industry
   order: 8
   title: Built for your industry
-  description: "Layouts and features made for salons, cafés, home services, public and nonprofit organizations."
+  description: "Layouts and features for salons, cafés, trades, repair shops, public agencies and nonprofits."
   icon: LayoutTemplate
   illustration: /images/why-us/built-for-your-industry.svg

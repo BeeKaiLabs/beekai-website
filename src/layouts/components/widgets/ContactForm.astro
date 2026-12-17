@@ -187,7 +187,9 @@ const noteStyles = {
                     <input
                       type="checkbox"
                       id={`${fieldId(input)}-${index + 1}`}
-                      name={input.name || input.label || "Please set name value"}
+                      name={
+                        input.name || input.label || "Please set name value"
+                      }
                       value={option}
                       class="form-choice-input"
                     />
@@ -341,8 +343,10 @@ const noteStyles = {
       ))
     }
 
-    {/* Explains the star on required fields, just above the submit button.
-        Screen readers already announce each required field, so the star itself is hidden from them. */}
+    {
+      /* Explains the star on required fields, just above the submit button.
+        Screen readers already announce each required field, so the star itself is hidden from them. */
+    }
     {
       form.inputs.some((input) => input.required) && (
         <p class="text-text-default col-span-2 -mb-4 text-sm">
@@ -740,7 +744,7 @@ const noteStyles = {
         );
         if (isLocalhost) {
           console.warn(
-            "[contact form] Not sent: Netlify Forms only works on the deployed site (https://beekai.netlify.app). Test the form there.",
+            "[contact form] Not sent: Netlify Forms only works on the deployed site (https://www.beekailabs.com/). Test the form there.",
           );
           return;
         }

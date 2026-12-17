@@ -104,6 +104,7 @@ const submenuId = `mobile-submenu-${(menu.name || "menu").toLowerCase().replace(
                 }}
                 class:list={[
                   "nav-dropdown-link block",
+                  child.highlight && (isMobile ? "text-accent" : "text-accent-text"),
                   {
                     active:
                       pathname === `${child.url}/` || pathname === child.url,

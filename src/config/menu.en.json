@@ -16,7 +16,8 @@
         {
           "enable": true,
           "name": "Pricing",
-          "url": "/pricing/"
+          "url": "/pricing/",
+          "highlight": true
         }
       ],
       "overviewLabel": "All Services",

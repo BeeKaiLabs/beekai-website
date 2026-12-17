@@ -16,13 +16,15 @@
     await loadPrelineComponents();
 
     // AOS - https://github.com/michalsnik/aos
-    const AOS = await import("aos");
-    AOS.init({
-      duration: 700,
-      easing: "ease-out",
-      disable: "mobile",
-      once: true,
-    });
+    if (document.querySelector("[data-aos]")) {
+      const AOS = await import("aos");
+      AOS.init({
+        duration: 700,
+        easing: "ease-out",
+        disable: "mobile",
+        once: true,
+      });
+    }
 
     // Smooth Scroll - https://github.com/gblazex/smoothscroll-for-websites/wiki
     SmoothScroll({

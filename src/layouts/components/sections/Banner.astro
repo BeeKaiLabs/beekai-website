@@ -53,22 +53,16 @@ if (!enable) {
     <div
       class="grid grid-cols-1 items-center gap-x-12 gap-y-16 lg:grid-cols-11 xl:gap-x-16">
       <!-- Text: centered on small screens, right-aligned toward the mockup from lg -->
-      <div class="space-y-7 text-center md:space-y-8 lg:col-span-6 lg:text-end">
+      <div class="hero-copy space-y-7 text-center md:space-y-8 lg:col-span-6 lg:text-end">
         {
           title && (
             <h1
-              data-aos="reveal-anim-top"
-              data-aos-duration="1500"
               class:list={[fontSize, "font-bold text-inherit"]}
               set:html={markdownify(title)}
             />
           )
         }
-        <div
-          data-aos="reveal-anim-top"
-          data-aos-duration="1500"
-          data-aos-delay="200"
-          class="mx-auto max-w-2xl space-y-8 lg:me-0">
+        <div class="mx-auto max-w-2xl space-y-8 lg:me-0">
           {
             description && (
               <p

@@ -9,19 +9,18 @@ industry: beauty-wellness
 services:
   - ai-phone-receptionist-booking
   - workflow-automation
-summary: "An AI phone agent that answers every call, 24/7, and turns callers into online bookings, with no one stuck at the front desk phone."
-cardSummary: "An AI phone agent that answers every call 24/7 and texts callers a link to book online." # Shorter line for the project cards
-# Case study text: keep a blank line between paragraphs
+summary: "This concept shows how an AI phone assistant could help callers book a nail appointment when the salon team is busy or the shop is closed."
+cardSummary: "A proposed AI phone assistant that would answer salon questions and text callers a booking link."
 challenge: |
-  Many of Autumn's Nail Spa's clients still prefer to call. But while technicians are busy with customers, the phone often goes unanswered, and every booking taken by phone has to be scheduled by hand. Missed calls mean missed appointments, especially after hours.
+  Imagine a client calling Autumn's Nail Spa after closing to ask about a gel manicure. How could they check the price and choose a time without waiting for a callback?
 solution: |
-  Alongside the new website's online booking, we set up Wix's AI Phone Agent on the salon's phone line. It answers every call, day or night, in a friendly voice, using the salon's website content to answer questions about services, prices, hours and availability. When a caller wants an appointment, the agent texts them a direct link to the salon's booking page, where they pick a service, a technician or "any available," and a time. Wix Bookings confirms the appointment and sends reminders automatically.
+  We’d connect Wix’s AI Phone Agent to the salon’s phone line for missed and after-hours calls. The assistant would introduce itself as AI and use the salon’s published menu and hours to answer common questions.
 
-  Every call is summarized in the dashboard, and calls that need a personal follow-up are flagged and sent to the owner by email or push notification.
+  If the caller wanted to book, the assistant would offer to text a link to Wix Bookings. The client could then choose a service, a technician and an available time. Wix Bookings would confirm the appointment once the client completed the booking.
+
+  If a question needed a personal reply, the assistant would flag the call for the salon team and include a summary for follow-up.
 results: |
-  Clients can still book the way they always have, by phone, or online, and no one has to stop working to answer calls or schedule appointments by hand. The salon never misses a booking opportunity, even after hours.
-
-  Created as a portfolio and pitch concept, it shows how a small salon can modernize booking without changing what its clients are used to.
+  Clients could book after hours without waiting for the salon to reopen. Technicians could stay focused on the client in front of them and see which calls still need a response.
 # No liveUrl: this is a concept, so there is no "View live site" button.
 status: "Concept" # Live | Concept | In progress
 featured: true

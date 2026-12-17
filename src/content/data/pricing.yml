@@ -5,14 +5,15 @@
 #   cards  (default) one card per item, with a "Get a Free Preview" button
 #   wide   one wide card per item (button on the right on desktop)
 #   table  a table. `columns` are the header labels; each item fills `price`,
-#          or `setup` and `monthly` when there are three columns
+#          or `setup` and `monthly` for services. Use `values` for two comparison columns.
+# All items: link.url makes the name a link to the relevant service.
 #
 # Card items:
 #   badge        small label on top of the card (also highlights the card)
 #   description  short line under the price
 #   includesLead bold line above the list, e.g. "Everything in Starter, plus:"
 #   includes     bullet list
-#   link         text link under the description, e.g. to the service page
+#   link.label   optional separate link under the card description instead of a linked name
 # Table items:
 #   description  small line under the service name
 #   priceNote    small line under the price
@@ -23,10 +24,12 @@ website-packages:
   layout: cards
   items:
     - name: Landing Page
+      link: { url: /services/landing-pages/ }
       price: $600–$1,000
       timeline: About 1 week
       description: One focused page for a campaign, event or new service.
     - name: Starter Site
+      link: { url: /services/business-websites/ }
       price: $1,200–$2,000
       timeline: 2–3 weeks
       includes:
@@ -44,7 +47,7 @@ website-packages:
       includesLead: "Everything in Starter, plus:"
       includes:
         - Up to 8 pages
-        - Online booking, ordering or payments
+        - "Online [booking](/services/booking-appointment-websites/), [ordering](/services/ecommerce-online-ordering/) or payments"
         - Listings cleanup
         - Full QA test report
         - Edit-it-yourself editor + training
@@ -54,8 +57,8 @@ website-packages:
       timeline: 5–8 weeks
       includesLead: "Everything in Booking & Ordering, plus:"
       includes:
-        - AI chat assistant
-        - Automations (reminders, follow-ups, review requests)
+        - "[AI chat assistant](/services/ai-chat-assistant/)"
+        - "[Automations](/services/workflow-automation/) for reminders, follow-ups and review requests"
         - Analytics setup
   note: Domain and booking tools are paid directly to the provider, in your name. Hosting is usually free.
 
@@ -65,18 +68,37 @@ monthly:
   layout: wide
   items:
     - name: Website Subscription
+      link: { url: /services/website-subscription/ }
       price: $0–$300 setup + from $129/mo
       description: A Starter site with hosting, domain, monitoring and small edits included. No big upfront cost. 12-month minimum.
-      link:
-        label: See how the Website Subscription works
-        url: /services/website-subscription/
+
+website-comparison:
+  order: 3
+  title: Starter site or subscription?
+  layout: table
+  columns: [What you pay for, Starter site, Website subscription]
+  items:
+    - name: Website
+      values: ["$1,200–$2,000 one time", "$0–$300 setup"]
+    - name: Monthly fee
+      values: ["No required care plan", "From $129 for at least 12 months"]
+    - name: First year
+      values: ["$1,200–$2,000 plus extras", "$1,548–$1,848 at $129/month, including setup"]
+    - name: Domain and hosting
+      values: ["Domain paid separately. Hosting is usually free.", "Both included"]
+    - name: Ongoing maintenance
+      values: ["Optional care plan or hourly updates", "Monitoring, backups and small edits included"]
+    - name: Ownership
+      values: ["You own the site once paid in full.", "You own the domain from day one. A site buyout is available after 12 months."]
+  note: The subscription example uses 12 payments of $129 plus setup. Higher monthly rates, optional services and any buyout would increase the total.
 
 care-plans:
-  order: 3
+  order: 4
   title: Care plans
   layout: cards
   items:
     - name: Essential Care
+      link: { url: /services/monthly-care-plans/ }
       price: from $79/mo
       includes:
         - Monitoring
@@ -84,6 +106,7 @@ care-plans:
         - Security updates
         - Small edits each month
     - name: Standard Care
+      link: { url: /services/monthly-care-plans/ }
       price: from $149/mo
       badge: Recommended
       includes:
@@ -91,63 +114,76 @@ care-plans:
         - Google profile updates
         - Monthly report
     - name: Growth Care
+      link: { url: /services/monthly-care-plans/ }
       price: from $299/mo
       includes:
         - 4 rounds of revisions
         - Local SEO
         - Review automation
-        - weekly reports
+        - Weekly reports
   note: 3-month minimum. Save 10% when paid yearly.
 
 growth-ai:
-  order: 4
+  order: 5
   title: Growth & AI services
   layout: table
   columns: [Service, Setup, Monthly]
   items:
     - name: Local SEO + AI search (GEO)
+      link: { url: /services/local-seo-google-business-profile/ }
       description: Help customers find you on Google, ChatGPT and Perplexity
       setup: "—"
       monthly: from $300/mo
     - name: AI phone receptionist
+      link: { url: /services/ai-phone-receptionist-booking/ }
       description: Answers missed calls and texts you the details
       setup: from $350
       monthly: from $129/mo
     - name: AI website chat assistant
+      link: { url: /services/ai-chat-assistant/ }
       setup: from $350
       monthly: from $59/mo
     - name: Review-request automation
+      link: { url: /services/review-reputation-automation/ }
       setup: from $300
       monthly: from $39/mo
     - name: Workflow automation
+      link: { url: /services/workflow-automation/ }
       description: Forms, CRM, reminders
       setup: from $750
       monthly: Custom
 
 add-ons:
-  order: 5
+  order: 6
   title: Add-ons & one-time services
   layout: table
   columns: [Service, Price]
   items:
     - name: Free mini digital audit
+      link: { url: /services/free-website-digital-audit/ }
       price: Free
     - name: Full digital audit + written plan
+      link: { url: /services/free-website-digital-audit/ }
       price: from $350
       priceNote: Credited toward your project
     - name: Google Business Profile setup
+      link: { url: /services/local-seo-google-business-profile/ }
       price: Free with a website
     - name: Extra page
       price: from $150
     - name: Copywriting
+      link: { url: /services/content-blog/ }
       price: from $100/page
     - name: Logo refresh
       price: from $400
     - name: Move from Wix, Squarespace or GoDaddy
+      link: { url: /services/website-redesign/ }
       price: from $500
     - name: Accessibility audit (WCAG 2.2 AA)
+      link: { url: /services/accessibility-audits-fixes/ }
       price: from $400
     - name: Accessibility fixes
+      link: { url: /services/accessibility-audits-fixes/ }
       price: Quoted after audit
     - name: Hourly work (outside a care plan)
       price: from $85/hr

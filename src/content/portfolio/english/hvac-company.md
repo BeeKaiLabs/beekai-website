@@ -5,7 +5,7 @@ location: "Central New York"
 weight: 4
 categories:
   - websites
-industry: home-services
+industry: trade-services
 services:
   - business-websites
   - ai-phone-receptionist-booking
@@ -22,13 +22,9 @@ solution: |
 
   The experience puts the most important actions within one tap. The phone number and a Call now button stay visible in the header, and the hero leads with "Fast, honest heating & AC repair," same-day service across Central NY, a Book a visit button and the company's Google rating. Service cards for Furnace Repair, AC Installation and Maintenance Plans explain what's offered at a glance, while a service area section, licensing and trust details and an emergency call-to-action help homeowners decide quickly.
 
-  An AI receptionist answers calls and website questions when the team is busy or after hours, books appointments straight into the schedule and sends the office an instant notification for every new service request, so no lead slips through the cracks.
+  For missed and after-hours calls, we’d connect an AI receptionist to the website’s scheduling system. It would answer common questions, offer available visit times and notify the office when a customer requests service.
 results: |
-  The result is a clear, conversion-focused website concept that brings Northside's services, reviews and booking options together in one place, balancing a professional look with fast, practical ways to get help.
-
-  The finished project demonstrates a complete approach to building a home services website, from brand interpretation and content organization to mobile-first design, online booking and AI-powered call handling.
-
-  Created as a portfolio and pitch concept, the website serves as a tangible example of how a local HVAC company can capture more calls, respond faster and win customers' trust before the first visit.
+  Homeowners could check whether Northside serves their area, call for urgent help or request a visit from their phone. The office could follow up on requests that came in while technicians were out on jobs.
 # No liveUrl: there is no live site, so there is no "View live site" button.
 status: "Concept" # Live | Concept | In progress
 featured: false

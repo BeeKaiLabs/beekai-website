@@ -37,6 +37,7 @@ const services = (await getServices()).filter((service) =>
   data.services.includes(service.id),
 );
 
+const isConcept = data.status === "Concept";
 const statusClass = {
   Live: "status-badge-live",
   Concept: "status-badge-concept",
@@ -73,19 +74,25 @@ const coverAlt = data.coverAlt || `${data.title} ${t("common.coverAltSuffix")}`;
 
 const details = [
   { label: t("common.challengeTitle"), value: ready(data.challenge) },
-  { label: t("common.solutionTitle"), value: ready(data.solution) },
-  { label: t("common.resultsTitle"), value: ready(data.results) },
+  {
+    label: t(isConcept ? "common.proposedSolutionTitle" : "common.solutionTitle"),
+    value: ready(data.solution),
+  },
+  {
+    label: t(data.status === "Live" ? "common.resultsTitle" : "common.expectedOutcomeTitle"),
+    value: ready(data.results),
+  },
 ].filter((item) => item.value);
 ---
 
 <PageHeader
-  eyebrow={categoryTitles.join(" · ")}
+  eyebrow={[...categoryTitles, data.status].join(" · ")}
   title={data.title}
   description={ready(data.summary)}>
   {
     data.liveUrl && (
       <CustomButton
-        label={`${t("common.viewLiveSite")}<span class="sr-only"> (${t("common.opensInNewTab")})</span>`}
+        label={`${t(isConcept ? "common.viewDemo" : "common.viewLiveSite")}<span class="sr-only"> (${t("common.opensInNewTab")})</span>`}
         url={data.liveUrl}
         hoverEffect="creative-fill"
         class="btn-accent effect-color-light"
@@ -159,7 +166,9 @@ const details = [
         {
           client && (
             <div>
-              <dt class="text-sm opacity-80">{t("common.clientLabel")}</dt>
+              <dt class="text-sm opacity-80">
+                {t(isConcept ? "common.exampleBusinessLabel" : "common.clientLabel")}
+              </dt>
               <dd class="font-secondary text-dark font-semibold">{client}</dd>
             </div>
           )
