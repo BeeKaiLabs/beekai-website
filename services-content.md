@@ -455,14 +455,14 @@ Google is still where most people search, but a growing share of customers, espe
 **Summary:** Learn to update your site and use your new tools with confidence.
 **Intro:** A great website is only useful if you can keep it up to date. We train you and your team to update content, manage bookings and use your new tools, in plain language and at your pace.
 **What's included:**
-- Live walkthrough (in person or online), recorded for later
+- Live online walkthrough, recorded for later
 - One-page "How to update your site" guide
 - Training on booking, ordering, AI tools or automations
 - Follow-up questions answered by email
 **Who it's for:** Owners and staff taking over day-to-day updates.
 **Price:** Owner training included with Booking & Ordering sites · Otherwise from $125/hr
 **FAQ:**
-- *Can you train our whole team?* Yes, in person or online.
+- *Can you train our whole team?* Yes. Your whole team can join the live online walkthrough. Anyone who misses it can watch the recording.
 - *What if I forget something later?* You keep the recording and guide, and care plans include help.
 **Related:** Monthly Care Plans · AI Readiness Consulting · Updates & Small Changes
 

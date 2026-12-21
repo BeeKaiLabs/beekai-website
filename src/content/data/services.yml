@@ -749,7 +749,7 @@
   metaDescription: "Recorded walkthroughs that teach you and your team to update your website and use booking, ordering, AI tools and automations with confidence. From $125/hr."
   intro: A great website is only useful if you can keep it up to date. We train you and your team to update content, manage bookings and use your new tools, in plain language and at your pace.
   includes:
-    - Live walkthrough (in person or online), recorded for later
+    - Live online walkthrough, recorded for later
     - One-page "How to update your site" guide
     - Training on booking, ordering, AI tools or automations
     - Follow-up questions answered by email
@@ -759,7 +759,7 @@
     - Otherwise from $125/hr
   faq:
     - question: Can you train our whole team?
-      answer: Yes, in person or online.
+      answer: Yes. Your whole team can join the live online walkthrough. Anyone who misses it can watch the recording.
     - question: What if I forget something later?
       answer: You keep the recording and guide, and care plans include help.
   related: [monthly-care-plans, ai-readiness-consulting, updates-small-changes]
