@@ -8,7 +8,7 @@ import {
 } from "@/lib/utils/i18nUtils";
 import { getEntryCTM } from "@/lib/contentParser.astro";
 import { getServiceGroups, getServices } from "@/lib/utils/siteData";
-import { markdownify, plainify } from "@/lib/utils/textConverter";
+import { markdownify } from "@/lib/utils/textConverter";
 import config from ".astro/config.generated.json";
 import CustomButton from "@/components/CustomButton.astro";
 import FeatureCard from "@/components/cards/FeatureCard.astro";
@@ -64,7 +64,7 @@ const exampleProject = example
   ? await getEntryCTM("portfolio", example, Astro.currentLocale)
   : undefined;
 
-// Structured data: the service, and an FAQPage for the FAQs shown on this page
+// The FAQ section renders its own structured data.
 const pageUrl = new URL(
   getLocaleUrlCTM(`/services/${service.id}/`, Astro.currentLocale),
   Astro.site,
@@ -84,22 +84,6 @@ const structuredData = [
       url: new URL("/", Astro.site).href,
     },
   },
-  ...(faq.length > 0
-    ? [
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faq.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: plainify(item.answer).trim(),
-            },
-          })),
-        },
-      ]
-    : []),
 ];
 
 const [priceMain, ...priceDetails] = price;
@@ -255,7 +239,7 @@ const [priceMain, ...priceDetails] = price;
   </section>
 
   <!-- 7. This service's FAQ -->
-  <FaqSection items={faq} />
+  <FaqSection items={faq} withSchema />
 
   <!-- 8. See an example -->
   {

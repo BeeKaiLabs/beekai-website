@@ -1,6 +1,7 @@
 ---
 import type { z } from "astro/zod";
 import { getSectionContent } from "@/lib/contentParser.astro";
+import { plainify } from "@/lib/utils/textConverter";
 import type { faqSectionSchema } from "@/sections.schema";
 import FaqList from "@/components/widgets/FaqList.astro";
 import SectionHeader from "@/components/widgets/SectionHeader.astro";
@@ -10,6 +11,7 @@ type FaqContent = NonNullable<z.infer<typeof faqSectionSchema>>;
 type Props = {
   content?: FaqContent;
   items: { question: string; answer: string }[];
+  withSchema?: boolean;
 };
 
 const { enable = true, title, description } =
@@ -19,14 +21,36 @@ const { enable = true, title, description } =
     Astro.currentLocale,
   );
 
-const { items } = Astro.props;
+const { items, withSchema = false } = Astro.props;
 
 if (!enable || items.length === 0) {
   return null;
 }
+
+const structuredData = withSchema && {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: plainify(item.answer).trim(),
+    },
+  })),
+};
 ---
 
 <section id="faq">
+  {
+    structuredData && (
+      <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+      />
+    )
+  }
   <div class="container space-y-12">
     <SectionHeader title={title} description={description} />
     <FaqList items={items} class="mx-auto max-w-3xl" />

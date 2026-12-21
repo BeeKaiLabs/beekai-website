@@ -1,5 +1,6 @@
 ---
-# FAQ block on service detail pages. The questions come from `faq` in src/content/data/service-groups.yml
+# Shared FAQ heading for pricing, the services overview and individual services.
+# Each page supplies its own questions and answers.
 enable: true
 title: "Questions & answers"
 ---
