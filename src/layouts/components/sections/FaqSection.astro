@@ -3,25 +3,37 @@ import type { z } from "astro/zod";
 import { getSectionContent } from "@/lib/contentParser.astro";
 import { plainify } from "@/lib/utils/textConverter";
 import type { faqSectionSchema } from "@/sections.schema";
+import Icons from "@/helpers/Icons.astro";
 import FaqList from "@/components/widgets/FaqList.astro";
 import SectionHeader from "@/components/widgets/SectionHeader.astro";
 
 type FaqContent = NonNullable<z.infer<typeof faqSectionSchema>>;
+type FaqItem = { question: string; answer: string };
 
 type Props = {
   content?: FaqContent;
-  items: { question: string; answer: string }[];
   withSchema?: boolean;
-};
+} & ({ items: FaqItem[] } | { groups: { title: string; items: FaqItem[] }[] });
 
-const { enable = true, title, description } =
-  await getSectionContent<FaqContent>(
-    "faq-section",
-    Astro.props.content,
-    Astro.currentLocale,
-  );
+const {
+  enable = true,
+  title,
+  description,
+} = await getSectionContent<FaqContent>(
+  "faq-section",
+  Astro.props.content,
+  Astro.currentLocale,
+);
 
-const { items, withSchema = false } = Astro.props;
+const { withSchema = false } = Astro.props;
+const groups =
+  "groups" in Astro.props
+    ? Astro.props.groups.filter((group) => group.items.length > 0)
+    : [];
+const items =
+  "items" in Astro.props
+    ? Astro.props.items
+    : groups.flatMap((group) => group.items);
 
 if (!enable || items.length === 0) {
   return null;
@@ -53,6 +65,34 @@ const structuredData = withSchema && {
   }
   <div class="container space-y-12">
     <SectionHeader title={title} description={description} />
-    <FaqList items={items} class="mx-auto max-w-3xl" />
+    {
+      groups.length > 1 ? (
+        <div class="border-border-light mx-auto max-w-3xl border-t">
+          {groups.map((group) => (
+            <details class="group/topic border-border-light border-b">
+              <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <h3 class="text-h4-sm md:text-h4 flex items-center gap-3 py-6">
+                  {group.title}
+                  <span class="text-text-default text-base">
+                    ({group.items.length})
+                  </span>
+                  <Icons
+                    icon="ChevronDown"
+                    class="ms-auto size-6 shrink-0 transition duration-300 group-open/topic:rotate-180"
+                    aria-hidden="true"
+                  />
+                </h3>
+              </summary>
+              <FaqList
+                items={group.items}
+                class="ms-4 *:last:border-b-0 md:ms-8"
+              />
+            </details>
+          ))}
+        </div>
+      ) : (
+        <FaqList items={items} class="mx-auto max-w-3xl" />
+      )
+    }
   </div>
 </section>
