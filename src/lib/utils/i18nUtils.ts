@@ -301,8 +301,8 @@ export const getLocaleUrlCTM = (
     getUrlWithoutLang(updatedUrl) as string,
   );
 
-  // Add trailing slash if needed
-  updatedUrl = trailingSlashChecker(updatedUrl);
+  // Apply the trailing slash to the path only, preserving the service query.
+  updatedUrl = updatedUrl.replace(/^[^?]+/, (path) => trailingSlashChecker(path));
 
   // Reconstruct the complete URL if the original URL is absolute, meaning it includes both a protocol and a hostname.
   if (isAbsoluteUrl) {

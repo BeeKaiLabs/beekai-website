@@ -6,6 +6,7 @@ import type { z } from "astro/zod";
 import type { contactFormSchema } from "@/sections.schema";
 import type { inputFieldSchema } from "@/sections.schema";
 import { getPrelineSelectConfig } from "@/lib/utils/preline";
+import { getServices } from "@/lib/utils/siteData";
 
 interface Props {
   form: z.infer<typeof contactFormSchema>;
@@ -70,6 +71,9 @@ let { form, appearance = "light" } = Astro.props;
 const thankYou = form.thankYou;
 const formName = form.formName || "contact";
 const isDark = appearance === "dark";
+const services = form.inputs.some((input) => input.name === "service")
+  ? await getServices()
+  : [];
 form = {
   ...form,
   inputs: combineRadio(form.inputs),
@@ -159,6 +163,11 @@ const noteStyles = {
               class="form-input form-select"
               {...(input.required && { required: true })}>
               <option value="">{input.placeholder || "Choose one"}</option>
+              {input.name === "service" && services.map((service) => (
+                <option data-service-id={service.id} value={service.data.title}>
+                  {service.data.title}
+                </option>
+              ))}
               {input.options?.map((option) => (
                 <option value={option}>{option}</option>
               ))}
@@ -615,6 +624,16 @@ const noteStyles = {
     ) as HTMLFormElement | null;
 
     if (form) setUpValidation(form);
+
+    // Match only catalog IDs. Submit the readable service name with the message.
+    const serviceId = new URLSearchParams(window.location.search).get("service");
+    const service = form?.querySelector<HTMLSelectElement>('select[name="service"]');
+    if (serviceId && service && !service.value) {
+      const option = Array.from(service.options).find(
+        (item) => item.dataset.serviceId === serviceId,
+      );
+      if (option) option.selected = true;
+    }
 
     // ---------- Thank-you panel ----------
     const thanks = document.getElementById("contact-thanks");

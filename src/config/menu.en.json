@@ -74,7 +74,7 @@
     },
     {
       "enable": true,
-      "name": "Get a Free Preview",
+      "name": "Free Website Preview",
       "url": "/free-preview/",
       "highlight": true,
       "highlightComment": "Shown in the orange accent color so it stands out"

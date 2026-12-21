@@ -55,6 +55,13 @@ const {
 } = service.data;
 
 const t = await useTranslations(Astro.currentLocale as string);
+const contactCta = group?.data.contactCta;
+const button = contactCta?.button?.url
+  ? {
+      ...contactCta.button,
+      url: `${contactCta.button.url}?service=${encodeURIComponent(service.id)}`,
+    }
+  : { label: t("common.previewButton"), url: "/free-preview/" };
 
 const sectionsAt = (placement: string) =>
   sections.filter((section) => section.placement === placement);
@@ -125,8 +132,7 @@ const [priceMain, ...priceDetails] = price;
     description={summary}>
     <div class="flex flex-wrap items-center justify-center gap-4">
       <CustomButton
-        label={t("navigation.buttonLabel")}
-        url="/free-preview/"
+        {...button}
         hoverEffect="creative-fill"
         class="btn-accent effect-color-light"
       />
@@ -303,6 +309,6 @@ const [priceMain, ...priceDetails] = price;
   }
 
   <!-- 10. How we work + CTA -->
-  <ProcessSection />
-  <CallToAction />
+  <ProcessSection useProposal={!!contactCta} />
+  <CallToAction content={contactCta && { ...contactCta, button }} />
 </Base>

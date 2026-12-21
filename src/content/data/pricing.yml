@@ -2,7 +2,7 @@
 # Each top-level key is one block on the page, shown in `order`.
 #
 # layout:
-#   cards  (default) one card per item, with a "Get a Free Preview" button
+#   cards  (default) one card per item, with the website preview button unless overridden
 #   wide   one wide card per item (button on the right on desktop)
 #   table  a table. `columns` are the header labels; each item fills `price`,
 #          or `setup` and `monthly` for services. Use `values` for two comparison columns.
@@ -95,6 +95,7 @@ website-comparison:
 care-plans:
   order: 4
   title: Care plans
+  button: { enable: true, label: Get in Touch, url: "/contact/?service=monthly-care-plans" }
   layout: cards
   items:
     - name: Essential Care

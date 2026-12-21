@@ -9,6 +9,7 @@ type ProcessContent = NonNullable<z.infer<typeof processSectionSchema>>;
 
 type Props = {
   content?: ProcessContent;
+  useProposal?: boolean;
 };
 
 const {
@@ -24,7 +25,9 @@ const {
 );
 
 // Steps come from src/content/data/process.yml
-const steps = await getProcessSteps();
+const steps = (await getProcessSteps()).map(({ data }) =>
+  Astro.props.useProposal && data.proposal ? data.proposal : data,
+);
 
 const isDark = appearance === "dark";
 
@@ -63,9 +66,9 @@ if (!enable) {
               </span>
               <div class="space-y-2 pt-3 lg:pt-0">
                 <h3 class:list={["text-h6", isDark && "text-light"]}>
-                  {step.data.title}
+                  {step.title}
                 </h3>
-                <p class="opacity-80">{step.data.description}</p>
+                <p class="opacity-80">{step.description}</p>
               </div>
             </li>
           ))

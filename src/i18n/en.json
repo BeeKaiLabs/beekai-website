@@ -43,6 +43,7 @@
     "draftLabel": "Draft",
     "byAuthor": "By",
     "backToServices": "All services",
+    "previewButton": "Get a Free Preview",
     "priceTimelineTitle": "Price & timeline",
     "seeAllPricing": "See all pricing",
     "exampleTitle": "See an example",
@@ -59,10 +60,9 @@
     "buttonLabel": "Contact Us"
   },
   "navigation": {
-    "buttonLabel": "<span class=\"lg:max-xl:hidden\">Get a </span>Free Preview",
-    "buttonLabelComment": "The header shows the shorter \"Free Preview\" between the lg and xl breakpoints (1024-1319px), where the full label would crowd the nav links. The mobile menu shows the full label.",
-    "buttonLabelMobile": "Free Preview",
-    "buttonLabelMobileComment": "Compact header button next to the hamburger menu, below the lg breakpoint (under 1024px)"
+    "buttonLabel": "Free Website Preview",
+    "buttonLabelMobile": "<span class=\"block sm:inline\">Free Website</span> Preview",
+    "buttonLabelMobileComment": "Two lines on small phones to fit between the logo and menu button."
   },
   "footer": {
     "description": "Websites, AI and automation for small businesses, public and nonprofit organizations.",
