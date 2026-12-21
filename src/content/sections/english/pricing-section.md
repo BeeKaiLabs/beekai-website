@@ -28,7 +28,7 @@ faq:
   - question: "How much does a website cost per month?"
     answer: "Our [Website Subscription](/services/website-subscription/) starts at $129 per month with a 12-month minimum and $0–$300 setup. It includes your domain, hosting, monitoring and small edits."
   - question: "Is it cheaper to pay monthly or buy a website outright?"
-    answer: "It depends on your quote and the support you need. A $1,200 Starter site costs less in the first year than 12 payments of $129 ($1,548 before setup). The subscription spreads payments out and includes ongoing care. [Compare first-year costs](#website-comparison)."
+    answer: "It depends on your quote and the support you need. A $1,200 Starter site costs less in the first year than 12 payments of $129 ($1,548 before setup). The subscription spreads payments out and includes ongoing care. [Compare first-year costs](/pricing/#website-comparison)."
   - question: "What happens after the first 12 months of a subscription?"
     answer: "The subscription continues month to month. You can keep it, switch to a care plan or buy out the site. Ask us about the buyout price and cancellation terms before you sign up."
   - question: "How much does an AI phone receptionist cost?"

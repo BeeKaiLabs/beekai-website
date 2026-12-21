@@ -62,6 +62,11 @@
       "url": "/pricing/"
     },
     {
+      "enable": true,
+      "name": "FAQ",
+      "url": "/faq/"
+    },
+    {
       "enable": false,
       "enableComment": "Blog link hidden from the footer for now. Set enable to true to show it again.",
       "name": "Blog",

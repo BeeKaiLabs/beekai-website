@@ -246,6 +246,8 @@ export const ctaSectionSchema = baseSectionSchema
   .extend({ note: z.string().optional() }) // Small reassurance line under the button
   .optional();
 
+const faqSchema = z.array(z.object({ question: z.string(), answer: z.string() }));
+
 export const pricingSectionSchema = baseSectionSchema
   .extend({
     callout: z.string().optional(), // Highlighted box above the first block
@@ -256,9 +258,7 @@ export const pricingSectionSchema = baseSectionSchema
         button: sharedButton.optional(),
       })
       .optional(),
-    faq: z
-      .array(z.object({ question: z.string(), answer: z.string() }))
-      .optional(),
+    faq: faqSchema.optional(),
   })
   .optional();
 
@@ -276,7 +276,8 @@ export const serviceGroupsSectionSchema = baseSectionSchema
         buttons: z.array(sharedButton).default([]),
       })
       .optional(),
-    roadmap: z.string().optional(), // Line at the bottom of the page
+    roadmap: z.string().optional(), // Line after the service groups
+    faq: faqSchema.optional(),
   })
   .optional();
 
