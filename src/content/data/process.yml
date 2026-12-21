@@ -7,6 +7,9 @@
   order: 2
   title: Free Preview & Plan
   description: We show you a concept and a clear quote.
+  proposal:
+    title: Proposal & Plan
+    description: We agree on the scope, timeline and price before work begins.
 - id: build
   order: 3
   title: Build

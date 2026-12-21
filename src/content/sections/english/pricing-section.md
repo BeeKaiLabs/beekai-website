@@ -7,7 +7,7 @@ title: ""
 callout: "🐝 **Founding client pricing:** We're offering our first 5 clients exclusive introductory pricing. Receive the lowest price in each range while helping us build our portfolio through project feedback and a featured case study."
 
 button:
-  # Shown on every package, monthly plan and care plan card. Refer to sharedButton in src/sections.schema.ts for all options.
+  # Default for website packages and subscriptions. Other blocks set their buttons in pricing.yml.
   enable: true
   label: "Get a Free Preview"
   url: "/free-preview/"
@@ -18,8 +18,8 @@ publicSector:
   text: "Working with a public or nonprofit organization? We offer custom quotes and can work with your procurement process."
   button:
     enable: true
-    label: "Get a Free Preview"
-    url: "/free-preview/"
+    label: "Get in Touch"
+    url: "/contact/"
 
 # Pricing FAQ, shown after the pricing blocks
 faq:

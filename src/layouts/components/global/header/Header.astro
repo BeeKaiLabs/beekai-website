@@ -81,7 +81,7 @@ const {
                 {...navigationButton}
                 label={navigationButton.label || t("navigation.buttonLabel")}
                 class:list={[
-                  "btn-accent",
+                  "btn-accent lg:max-xl:px-3 lg:max-xl:text-xs",
                   hasDarkBackground
                     ? "effect-color-light"
                     : "effect-color-dark",
@@ -103,7 +103,7 @@ const {
             {...navigationButton}
             label={t("navigation.buttonLabelMobile")}
             class:list={[
-              "btn-accent text-2xs ms-auto px-2.5 py-2 sm:me-2 sm:px-4 sm:py-2.5 sm:text-sm lg:hidden",
+              "btn-accent text-2xs ms-auto px-2.5 py-2 text-center leading-tight sm:me-2 sm:px-4 sm:py-2.5 sm:text-sm lg:hidden",
               hasDarkBackground ? "effect-color-light" : "effect-color-dark",
             ]}
           />

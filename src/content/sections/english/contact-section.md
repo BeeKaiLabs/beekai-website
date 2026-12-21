@@ -38,6 +38,10 @@ form:
       type: "tel"
       autocomplete: "tel"
       halfWidth: true
+    - label: "Which service are you interested in? (optional)"
+      name: "service" # Populated from services.yml and preselected by ?service=<id>
+      tag: "select"
+      placeholder: "Choose a service or leave blank"
     - label: "Message"
       tag: "textarea"
       rows: "4"

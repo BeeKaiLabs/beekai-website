@@ -1,6 +1,6 @@
 import { defineCollection } from "astro:content";
 import config from ".astro/config.generated.json";
-import { button, sectionsSchema } from "./sections.schema";
+import { button, ctaSectionSchema, sectionsSchema } from "./sections.schema";
 import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
@@ -47,6 +47,7 @@ const serviceGroupsCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     fullTitle: z.string(),
+    contactCta: ctaSectionSchema,
     summary: z.string(),
     headline: z.string(),
     intro: z.string(),
@@ -151,6 +152,9 @@ const processCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     description: z.string(),
+    proposal: z
+      .object({ title: z.string(), description: z.string() })
+      .optional(),
   }),
 });
 
@@ -173,6 +177,7 @@ const pricingCollection = defineCollection({
     order: z.number(),
     title: z.string(),
     note: z.string().optional(),
+    button: button.optional(),
     layout: z.enum(["cards", "wide", "table"]).default("cards"),
     columns: z.array(z.string()).optional(), // Table header labels
     items: z.array(

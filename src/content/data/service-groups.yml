@@ -2,6 +2,8 @@
 # the footer Services column, the homepage "What we do" cards and the /services page.
 # `id` is the URL anchor, for example /services/#ai-automation.
 # Each service has its own FAQ in services.yml.
+# The website group uses the default preview offer. Other groups share a contact CTA
+# across the service header and closing section. The service ID is added to the URL.
 # `title` and `fullTitle` are kept identical so group names match everywhere.
 # `summary` is the card text on the homepage "What we do" section.
 # `illustration` is the illustrated SVG on the homepage "What we do" cards (src/assets/images/services/<id>.svg).
@@ -20,6 +22,10 @@
   order: 2
   title: AI & Automation
   fullTitle: AI & Automation
+  contactCta:
+    title: What would you like to automate?
+    button: { enable: true, label: Discuss Your Project, url: /contact/ }
+    note: We reply within 1 business day.
   summary: AI receptionists, chat assistants and automations that save you hours every week.
   headline: Let AI handle the busywork
   intro: Practical AI tools and automations that save you hours every week, so you can focus on your customers.
@@ -29,6 +35,10 @@
   order: 3
   title: Integrations & Development
   fullTitle: Integrations & Development
+  contactCta:
+    title: What do you need your website or tools to do?
+    button: { enable: true, label: Discuss Your Project, url: /contact/ }
+    note: We reply within 1 business day.
   summary: Your tools connected, custom web apps, and professional QA and accessibility testing.
   headline: All your tools, working together
   intro: We connect the apps you already use, or build the ones you need.
@@ -38,6 +48,10 @@
   order: 4
   title: Local SEO & Growth
   fullTitle: Local SEO & Growth
+  contactCta:
+    title: How easily can customers find you?
+    button: { enable: true, label: Request a Free Audit, url: /contact/ }
+    note: Our mini audit is free, with no obligation.
   summary: Get found on Google, Maps and AI search like ChatGPT by customers near you.
   headline: Get found by customers near you
   intro: Search Engine Optimization (SEO) helps improve your website's visibility on search engines like Google, making it easier for potential customers to discover your business organically.
@@ -47,6 +61,10 @@
   order: 5
   title: Digital Consulting
   fullTitle: Digital Consulting
+  contactCta:
+    title: What would you like help figuring out?
+    button: { enable: true, label: Get in Touch, url: /contact/ }
+    note: We reply within 1 business day.
   summary: Audits, strategy and AI readiness, with simple plans you can act on.
   headline: Clear advice, practical plans
   intro: Not sure where to start? We'll review what you have and give you a simple, prioritized plan.
@@ -56,6 +74,10 @@
   order: 6
   title: Website Care & Support
   fullTitle: Website Care & Support
+  contactCta:
+    title: What does your website need?
+    button: { enable: true, label: Get in Touch, url: /contact/ }
+    note: We reply within 1 business day.
   summary: Updates, backups and support so your site keeps working.
   headline: We keep it running, so you don't have to
   intro: Ongoing support so your website stays fast, secure and up to date.

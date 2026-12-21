@@ -64,6 +64,7 @@ if (!enable) {
     {
       blocks.map((block) => {
         const { layout, items, columns = [] } = block.data;
+        const cardButton = block.data.button ?? button;
         const isThreeColumn = columns.length >= 3;
         const isComparison = items.some((item) => item.values);
         return (
@@ -75,7 +76,7 @@ if (!enable) {
             {layout === "cards" && (
               <div class:list={["grid gap-6", gridClass(items.length)]}>
                 {items.map((item) => (
-                  <PricingCard content={item} button={button} />
+                  <PricingCard content={item} button={cardButton} />
                 ))}
               </div>
             )}
@@ -83,7 +84,7 @@ if (!enable) {
             {layout === "wide" && (
               <div class="space-y-6">
                 {items.map((item) => (
-                  <PricingCard content={item} button={button} wide />
+                  <PricingCard content={item} button={cardButton} wide />
                 ))}
               </div>
             )}
