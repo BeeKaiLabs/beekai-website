@@ -34,12 +34,29 @@ if (!disableTagline && config.site.tagline) {
 resolvedTitle = removeWhitespace(resolvedTitle);
 resolvedDescription = removeWhitespace(resolvedDescription);
 
+const imageUrl = image && absoluteUrl(image, Astro);
+// A page with its own artwork should not inherit the default image's details.
+const { imageType, imageWidth, imageHeight, imageAlt } =
+  image === config.opengraph.image ? config.opengraph : Astro.props.content;
+
 // Page URL
 const pageUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!------------------------ Open Graph Meta Tags ------------------------>{
-  image && <meta property="og:image" content={absoluteUrl(image, Astro)} />
+  imageUrl && (
+    <>
+      <meta property="og:image" content={imageUrl} />
+      {imageType && <meta property="og:image:type" content={imageType} />}
+      {imageWidth && (
+        <meta property="og:image:width" content={String(imageWidth)} />
+      )}
+      {imageHeight && (
+        <meta property="og:image:height" content={String(imageHeight)} />
+      )}
+      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    </>
+  )
 }
 {resolvedTitle && <meta property="og:title" content={resolvedTitle} />}
 {
@@ -68,4 +85,5 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site);
   )
 }
 {twitterCard && <meta name="twitter:card" content={twitterCard} />}
-{image && <meta name="twitter:image" content={absoluteUrl(image, Astro)} />}
+{imageUrl && <meta name="twitter:image" content={imageUrl} />}
+{imageUrl && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
