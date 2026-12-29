@@ -118,7 +118,11 @@
 # Specific OpenGraph settings, using values from the [site] section where possible.
 # -----------------------------------------------------------------------------------------------------------------------------------
 [opengraph]
-  image       = "/images/og-image.jpg" # Image used in OpenGraph previews
+  image       = "/images/og-image.png" # Shared by Open Graph, Twitter/X and WebPage JSON-LD
+  imageType   = "image/png"
+  imageWidth  = 1200
+  imageHeight = 630
+  imageAlt    = "BeeKai Labs — Web · AI · Consulting. Orange and white wordmark on a dark honeycomb background."
   ogLocale    = "en_US" # Locale setting for OpenGraph
   ogType      = "website" # Type of content for OpenGraph protocol
   twitter     = "" # Twitter handle for Twitter Card meta tags
